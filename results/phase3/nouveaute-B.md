@@ -10,6 +10,6 @@
   - le correctif v5.1.1 (`99a0cf80`, diff lu) ne met `CT_OPAQUE` que dans la boucle de groupe ;
   - la sélection de voie produit toujours un saut dans v5.1.1 sous clang 18.1.3 / 20.1.2 en `-O1`/`-Oz` (Valgrind + assembleur, `TRI-constat-B.md`) ;
   - la passe responsable est identifiée (« X86 cmov Conversion », `root-cause/README.md`) ;
-  - un correctif d'une ligne est vérifié.
+  - un correctif de deux lignes est vérifié.
 - **Lu** : description et commentaires (page web) de #61, #11, #71, #66 ; descriptions de #54 et #63 ; diffs de `99a0cf80` et `7c83fa37` ; tags et commits de `main`. Détail : `upstream_state_2026-12-21.md`.
 - **Non lu (NON VÉRIFIÉ)** : #56 (404) ; merge requests et autres branches du dépôt (non parcourues) ; #41, #65.

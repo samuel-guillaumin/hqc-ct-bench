@@ -121,7 +121,7 @@ Le compilateur a vu que `message_mask` ne peut valoir que 0 ou -1 : il a remplac
 
 **Ce qui est nouveau par rapport aux tickets** (révisé après lecture de #61, #63, #71 et des diffs de v5.1.1 : `upstream_state_2026-12-21.md`) :
 - **Pas nouveau** : le saut de sélection de voie sous **Clang 18.1.8 `-O1`** est signalé dans **#61** (liboqs, sur v5.1.0, hqc-1/3/5). Clang 14 `-O1` y produit un `cmovne`.
-- **Nouveau** : #61 est **fermé (jalon v5.1.1)**, mais le correctif v5.1.1 (`99a0cf80`) ne met `CT_OPAQUE` que dans la boucle de groupe, et le saut de voie **subsiste dans la v5.1.1** (mesuré ici, Valgrind + assembleur). Il est étendu à clang-20 et à `-Oz`. Le correctif d'une ligne est vérifié (KAT, différentiel).
+- **Nouveau** : #61 est **fermé (jalon v5.1.1)**, mais le correctif v5.1.1 (`99a0cf80`) ne met `CT_OPAQUE` que dans la boucle de groupe, et le saut de voie **subsiste dans la v5.1.1** (mesuré ici, Valgrind + assembleur). Il est étendu à clang-20 et à `-Oz`. Le correctif de deux lignes est vérifié (KAT, différentiel).
 - Le classement devient : **fuite réelle induite par le compilateur, signalée dans un ticket fermé et incomplètement corrigée ; hors options officielles** (#54 en discussion) ; exploitabilité non démontrée.
 - Pages web de #61, #11, #71 et #66 lues ensuite directement : le mainteneur a **confirmé** #61 et l'a rattaché à #71 (fermé) ; l'item correspondant de #11 est **coché**. Le point est donc accepté et considéré comme réglé, ce qui rend le reliquat v5.1.1 plus pertinent encore. #56 reste inaccessible (404).
 

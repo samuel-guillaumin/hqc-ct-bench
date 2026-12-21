@@ -12,7 +12,7 @@ Nous identifions la passe responsable dans chaque cas :
 - B : passe « X86 cmov Conversion » de LLVM ;
 - A : `forwprop2` après déroulage complet chez GCC.
 
-Pour B, nous proposons un correctif d'une ligne, validé par le banc, par les KAT officiels et par un test différentiel. Aucune mesure de temps n'a été faite : aucune exploitabilité n'est revendiquée.
+Pour B, nous proposons un correctif de deux lignes, validé par le banc, par les KAT officiels et par un test différentiel. Aucune mesure de temps n'a été faite : aucune exploitabilité n'est revendiquée.
 
 ## 1. Problème
 
