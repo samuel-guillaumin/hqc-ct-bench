@@ -1,0 +1,25 @@
+# binary: /home/user/hqc_build/bin2/hqcfix85777a69-avx-hqc1/clang-20-Oz/harness
+bef35f04788b9973e042a1b2a0656621c90d606beeee3869812dff4c8c1c5415  /home/user/hqc_build/bin2/hqcfix85777a69-avx-hqc1/clang-20-Oz/harness
+# build: build: clang-20 -Oz -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mbmi -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-fix-85777a69/src/common -I/home/user/hqc_build/src/hqc-fix-85777a69/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/common -I/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/common/hqc-1 -I/home/user/hqc_build...
+# compiler: compiler: Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+# excerpt: reed_muller.c:235
+----- around objdump line 2877
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:234
+    3031:	cmp    %rsi,%rdx
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:235
+    3034:	jne    303d <reed_muller_decode+0x266>
+    3036:	movzwl 0x20(%rsp,%rsi,2),%edi
+    303b:	jmp    303f <reed_muller_decode+0x268>
+    303d:	xor    %edi,%edi
+    303f:	or     %edi,%ecx
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:233
+    3041:	inc    %rsi
+    3044:	jmp    302b <reed_muller_decode+0x254>
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:237
+    3046:	not    %ecx
+    3048:	shr    $0x8,%ecx
+    304b:	and    $0x80,%ecx
+    3051:	or     %ecx,%eax
+reed_muller_decode():
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:287
+    3053:	mov    %al,(%r14,%r12,1)

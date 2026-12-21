@@ -1,0 +1,8 @@
+/mnt/c/Users/user/Desktop/hqc_crypto/results/phase3/root-cause/bisect_clang-20_O1.txt
+)
+command: clang-20 -std=c99 -O1 -mavx -mavx2 -mbmi -mpclmul -mllvm -opt-bisect-limit=N -c lane_select.c
+passes reported by opt-bisect: 136 ; jcc with all passes: 2
+
+N  jcc  pass(N)
+0  1  (none: N=0)
+108  2  (108) X86 cmov Conversion on function (lane_select)

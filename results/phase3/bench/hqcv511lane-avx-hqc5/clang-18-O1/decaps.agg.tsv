@@ -1,0 +1,4 @@
+class	function	file:line	total_count	contexts
+branch	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:106	26331	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:91	396	decrypt,keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:111	393	decrypt,keygen

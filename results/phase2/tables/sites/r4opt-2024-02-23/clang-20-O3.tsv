@@ -1,0 +1,4 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+R	branch	compute_elp	reed_solomon.c:0	decaps	decrypt	29	compute_elp < reed_solomon_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+R	branch	compute_error_values	reed_solomon.c:0	decaps	decrypt	92	compute_error_values < reed_solomon_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+R	branch	compute_z_poly	reed_solomon.c:382	decaps	decrypt	1	compute_z_poly < reed_solomon_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main

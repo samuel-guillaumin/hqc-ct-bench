@@ -1,0 +1,41 @@
+﻿gcc-13-O2-v5.1                                    0/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul)
+gcc-13-O2-v5.1-fno-strict-aliasing               20/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul -fno-strict-aliasing)
+gcc-13-O2-fix85777a69                            20/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul)
+gcc-13-Os-v5.1                                    0/20 match   (-Os -mavx -mavx2 -mbmi -mpclmul)
+gcc-13-Os-v5.1-fno-strict-aliasing               20/20 match   (-Os -mavx -mavx2 -mbmi -mpclmul -fno-strict-aliasing)
+gcc-13-Os-fix85777a69                            20/20 match   (-Os -mavx -mavx2 -mbmi -mpclmul)
+gcc-13-O3-v5.1                                   20/20 match   (-O3 -mavx -mavx2 -mbmi -mpclmul)
+gcc-13-O3-v5.1-fno-strict-aliasing               20/20 match   (-O3 -mavx -mavx2 -mbmi -mpclmul -fno-strict-aliasing)
+gcc-13-O3-fix85777a69                            20/20 match   (-O3 -mavx -mavx2 -mbmi -mpclmul)
+gcc-13-O2-v5.1-Wstrict-aliasing=1                 0/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul -Wstrict-aliasing=1)
+gcc-15-O2-v5.1                                    1/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul)
+gcc-15-O2-v5.1-fno-strict-aliasing               20/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul -fno-strict-aliasing)
+gcc-15-O2-fix85777a69                            20/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul)
+gcc-15-Os-v5.1                                    0/20 match   (-Os -mavx -mavx2 -mbmi -mpclmul)
+gcc-15-Os-v5.1-fno-strict-aliasing               20/20 match   (-Os -mavx -mavx2 -mbmi -mpclmul -fno-strict-aliasing)
+gcc-15-Os-fix85777a69                            20/20 match   (-Os -mavx -mavx2 -mbmi -mpclmul)
+gcc-15-O3-v5.1                                   20/20 match   (-O3 -mavx -mavx2 -mbmi -mpclmul)
+gcc-15-O3-v5.1-fno-strict-aliasing               20/20 match   (-O3 -mavx -mavx2 -mbmi -mpclmul -fno-strict-aliasing)
+gcc-15-O3-fix85777a69                            20/20 match   (-O3 -mavx -mavx2 -mbmi -mpclmul)
+gcc-15-O2-v5.1-Wstrict-aliasing=1                 0/20 match   (-O2 -mavx -mavx2 -mbmi -mpclmul -Wstrict-aliasing=1)
+--- warnings of the -Wstrict-aliasing=1 builds:
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/hqc-1/reed_solomon.c:380:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/hqc-1/reed_solomon.c:742:39: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:230:37: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:249:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:273:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:28:36: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:304:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:305:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:331:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:332:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:374:36: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:375:36: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:376:36: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:377:36: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:382:26: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:383:26: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:384:26: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:385:26: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:432:26: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c:433:26: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]

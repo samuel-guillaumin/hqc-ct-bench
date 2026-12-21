@@ -1,0 +1,24 @@
+﻿date (UTC): 2026-12-04T22:37:29Z
+Ubuntu 24.04.5 LTS
+== gcc-15
+not in configured apt sources
+== gcc-16
+not in configured apt sources
+== clang-19
+clang-19:
+  Installed: (none)
+  Candidate: 1:19.1.1-1ubuntu1~24.04.2
+  Version table:
+     1:19.1.1-1ubuntu1~24.04.2 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages
+available
+== clang-20
+clang-20:
+  Installed: (none)
+  Candidate: 1:20.1.2-0ubuntu1~24.04.3
+  Version table:
+     1:20.1.2-0ubuntu1~24.04.3 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages
+available

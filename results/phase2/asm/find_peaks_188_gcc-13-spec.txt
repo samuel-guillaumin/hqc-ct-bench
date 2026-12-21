@@ -1,0 +1,65 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-13-spec/harness
+7cca1fa1c1292cb84492f141ffe728aed9858196d84515dec1127c0e9a046531  /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-13-spec/harness
+# build: build: gcc-13 -O3 -funroll-all-loops -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1...
+# compiler: compiler: gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# excerpt: reed_muller.c:188
+----- around objdump line 9031
+    8dcd:	sete   %r12b
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    8dd1:	test   %ecx,%ecx
+    8dd3:	jne    921a <reed_muller_decode+0x23da>
+    8dd9:	mov    $0x20,%eax
+_mm256_cmpgt_epi16():
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx2intrin.h:268
+    8dde:	vpcmpgtw %ymm1,%ymm6,%ymm0
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    8de2:	test   %r12d,%r12d
+    8de5:	mov    $0x10,%r10d
+    8deb:	cmove  %r10d,%eax
+    8def:	xor    %edi,%edi
+    8df1:	vptest %ymm0,%ymm0
+    8df6:	cltq
+    8df8:	cmovne %rax,%rdi
+    8dfc:	xor    %rdi,%rax
+----- around objdump line 9039
+    8dde:	vpcmpgtw %ymm1,%ymm6,%ymm0
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    8de2:	test   %r12d,%r12d
+    8de5:	mov    $0x10,%r10d
+    8deb:	cmove  %r10d,%eax
+    8def:	xor    %edi,%edi
+    8df1:	vptest %ymm0,%ymm0
+    8df6:	cltq
+    8df8:	cmovne %rax,%rdi
+    8dfc:	xor    %rdi,%rax
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:191
+    8dff:	mov    %rax,%r15
+    8e02:	shr    $0x4,%r15
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:196
+    8e06:	lea    -0x1(%r15),%esi
+    8e0a:	lea    -0x2(%r15),%ecx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:200
+    8e0e:	mov    %r15d,%r9d
+----- around objdump line 9516
+    9219:	ret
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    921a:	test   %r13d,%r13d
+    921d:	jne    9229 <reed_muller_decode+0x23e9>
+    921f:	mov    $0x30,%eax
+    9224:	jmp    8dde <reed_muller_decode+0x1f9e>
+    9229:	test   %ebx,%ebx
+    922b:	jne    9237 <reed_muller_decode+0x23f7>
+    922d:	mov    $0x40,%eax
+    9232:	jmp    8dde <reed_muller_decode+0x1f9e>
+    9237:	xor    $0x1,%eax
+    923a:	mov    $0x20,%r11d
+    9240:	shl    $0x4,%eax
+    9243:	test   %r14d,%r14d
+    9246:	cmove  %r11d,%eax
+    924a:	xor    $0x70,%eax
+    924d:	jmp    8dde <reed_muller_decode+0x1f9e>
+reed_muller_decode():

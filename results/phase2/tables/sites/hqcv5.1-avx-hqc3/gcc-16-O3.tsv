@@ -1,0 +1,9 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+R	branch	find_peaks	reed_muller.c:188	decaps	decrypt	150	find_peaks < reed_muller_decode < code_decode < hqc_pke_decrypt < hqc_kem_decaps_internal.isra.0 < hqc_kem_decaps < main
+S	branch	keccak_inc_squeeze	fips202.c:491	keygen	keygen	107	keccak_inc_squeeze < shake256_inc_squeeze < vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen
+S	branch	vect_generate_random_support1	vector.c:108	decaps,keygen	decrypt,keygen	8761	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen < main
+S	branch	vect_generate_random_support1	vector.c:109	decaps,keygen	decrypt,keygen	393	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen < main
+S	branch	vect_generate_random_support1	vector.c:93	decaps,keygen	decrypt,keygen	809	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen < main
+S	memidx	keccak_inc_squeeze	fips202.c:494	keygen	keygen	102	keccak_inc_squeeze < shake256_inc_squeeze < vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen
+S	memidx	vect_generate_random_support1	vector.c:109	decaps,keygen	decrypt,keygen	1514	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen < main
+S	memidx	vect_generate_random_support1	vector.c:113	decaps,keygen	decrypt,keygen	801	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal.isra.0 < hqc_kem_keygen < main

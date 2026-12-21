@@ -1,0 +1,45 @@
+# HQC v5.1.1 upstream, clang-20 spec flags (no B)
+# object: /home/user/hqc_build/repro_phase3/v511/clang-20-spec.o (55ed189146c2eaa6)
+# objdump -d -l -M intel --no-show-raw-insn, instructions attributed to reed_muller.c:231-238 (find_peaks, static, inlined into its caller)
+0000000000000000 <encode>:
+0000000000000080 <expand_and_sum>:
+0000000000000370 <reed_muller_encode>:
+0000000000000430 <reed_muller_decode>:
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:234
+ b11:	vmovq  xmm2,rax
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:234
+ b1a:	vpbroadcastq ymm1,xmm2
+ b1f:	vpcmpeqq ymm2,ymm1,YMMWORD PTR [rip+0x0]        # b28 <reed_muller_decode+0x6f8>
+ b28:	vpcmpeqq ymm3,ymm1,YMMWORD PTR [rip+0x0]        # b31 <reed_muller_decode+0x701>
+ b31:	vpackssdw ymm2,ymm3,ymm2
+ b35:	vpcmpeqq ymm3,ymm1,YMMWORD PTR [rip+0x0]        # b3e <reed_muller_decode+0x70e>
+ b3e:	vpcmpeqq ymm1,ymm1,YMMWORD PTR [rip+0x0]        # b47 <reed_muller_decode+0x717>
+ b47:	vpackssdw ymm1,ymm1,ymm3
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:234
+ b54:	vpermq ymm2,ymm2,0xd8
+ b5a:	vpermq ymm1,ymm1,0xd8
+ b60:	vpackssdw ymm1,ymm1,ymm2
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:234
+ b68:	vpermq ymm1,ymm1,0xd8
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235
+ b6e:	vpxor  xmm2,xmm2,xmm2
+ b72:	vpblendvb ymm0,ymm2,ymm0,ymm1
+ b78:	vmovaps ymm1,YMMWORD PTR [rsp+0x260]
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235
+ b99:	vextracti128 xmm1,ymm0,0x1
+ b9f:	vpor   xmm0,xmm0,xmm1
+ ba3:	vpshufd xmm1,xmm0,0xee
+ ba8:	vpor   xmm0,xmm0,xmm1
+ bac:	vpshufd xmm1,xmm0,0x55
+ bb1:	vpor   xmm0,xmm0,xmm1
+ bb5:	vmovaps ymm1,YMMWORD PTR [rsp+0x280]
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235
+ bc4:	vpsrld xmm1,xmm0,0x10
+ bc9:	vpor   xmm0,xmm1,xmm0
+ bcd:	vmovd  eax,xmm0
+ bd1:	vmovaps ymm0,YMMWORD PTR [rsp+0x240]
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:237
+ be3:	not    eax
+ be5:	shr    eax,0x8
+ be8:	and    eax,0x80
+ bed:	or     eax,ecx

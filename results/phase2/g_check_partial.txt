@@ -1,0 +1,9 @@
+date (UTC): 2026-12-04T23:03:59Z
+gcc-13 ref (-O3 -funroll-all-loops -std=c99): identical .text in 12 objects, different in 0
+gcc-13 avx (-O3 -funroll-all-loops -std=c99 -mavx -mavx2 -mpclmul): identical .text in 12 objects, different in 0
+gcc-14 ref (-O3 -funroll-all-loops -std=c99): identical .text in 12 objects, different in 0
+gcc-14 avx (-O3 -funroll-all-loops -std=c99 -mavx -mavx2 -mpclmul): identical .text in 12 objects, different in 0
+clang-18 ref (-O3 -funroll-all-loops -std=c99): identical .text in 12 objects, different in 0
+clang-18 avx (-O3 -funroll-all-loops -std=c99 -mavx -mavx2 -mpclmul): identical .text in 12 objects, different in 0
+clang-20 ref (-O3 -funroll-all-loops -std=c99): identical .text in 12 objects, different in 0
+clang-20 avx (-O3 -funroll-all-loops -std=c99 -mavx -mavx2 -mpclmul): identical .text in 12 objects, different in 0

@@ -1,0 +1,394 @@
+date (UTC): 2026-12-21T00:24:23Z
+
+################ Ubuntu clang version 18.1.3 (1ubuntu1)
+## (1) LLVM IR after the middle-end, -O1 (function body)
+define dso_local zeroext i16 @lane_select(ptr nocapture noundef readonly %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = and i32 %1, 15
+  %4 = zext nneg i32 %3 to i64
+  br label %6
+
+5:                                                ; preds = %6
+  ret i16 %13
+
+6:                                                ; preds = %2, %6
+  %7 = phi i64 [ 0, %2 ], [ %14, %6 ]
+  %8 = phi i16 [ 0, %2 ], [ %13, %6 ]
+  %9 = icmp eq i64 %7, %4
+  %10 = getelementptr inbounds i16, ptr %0, i64 %7
+  %11 = load i16, ptr %10, align 2, !tbaa !5
+  %12 = select i1 %9, i16 %11, i16 0
+  %13 = or i16 %12, %8
+  %14 = add nuw nsw i64 %7, 1
+  %15 = icmp eq i64 %14, 16
+  br i1 %15, label %5, label %6, !llvm.loop !9
+}
+BISECT: running pass (1) Annotation2MetadataPass on [module]
+BISECT: running pass (2) ForceFunctionAttrsPass on [module]
+BISECT: running pass (3) AssignmentTrackingPass on [module]
+BISECT: running pass (4) InferFunctionAttrsPass on [module]
+BISECT: running pass (5) LowerExpectIntrinsicPass on lane_select
+BISECT: running pass (6) SimplifyCFGPass on lane_select
+BISECT: running pass (7) SROAPass on lane_select
+BISECT: running pass (8) EarlyCSEPass on lane_select
+BISECT: running pass (9) OpenMPOptPass on [module]
+BISECT: running pass (10) IPSCCPPass on [module]
+BISECT: running pass (11) CalledValuePropagationPass on [module]
+BISECT: running pass (12) GlobalOptPass on [module]
+BISECT: running pass (13) PromotePass on lane_select
+BISECT: running pass (14) InstCombinePass on lane_select
+BISECT: running pass (15) SimplifyCFGPass on lane_select
+BISECT: running pass (16) InvalidateAnalysisPass<llvm::AAManager> on lane_select
+BISECT: running pass (17) InlinerPass on (lane_select)
+BISECT: running pass (18) PostOrderFunctionAttrsPass on (lane_select)
+BISECT: running pass (19) SROAPass on lane_select
+BISECT: running pass (20) EarlyCSEPass on lane_select
+BISECT: running pass (21) SimplifyCFGPass on lane_select
+BISECT: running pass (22) InstCombinePass on lane_select
+BISECT: running pass (23) LibCallsShrinkWrapPass on lane_select
+BISECT: running pass (24) SimplifyCFGPass on lane_select
+BISECT: running pass (25) ReassociatePass on lane_select
+BISECT: running pass (26) LoopSimplifyPass on lane_select
+BISECT: running pass (27) LCSSAPass on lane_select
+BISECT: running pass (28) LoopInstSimplifyPass on <unnamed loop>
+BISECT: running pass (29) LoopSimplifyCFGPass on <unnamed loop>
+BISECT: running pass (30) LICMPass on <unnamed loop>
+BISECT: running pass (31) LoopRotatePass on <unnamed loop>
+BISECT: running pass (32) LICMPass on <unnamed loop>
+BISECT: running pass (33) SimpleLoopUnswitchPass on <unnamed loop>
+BISECT: running pass (34) SimplifyCFGPass on lane_select
+BISECT: running pass (35) InstCombinePass on lane_select
+BISECT: running pass (36) LoopSimplifyPass on lane_select
+BISECT: running pass (37) LCSSAPass on lane_select
+BISECT: running pass (38) LoopIdiomRecognizePass on <unnamed loop>
+BISECT: running pass (39) IndVarSimplifyPass on <unnamed loop>
+BISECT: running pass (40) LoopDeletionPass on <unnamed loop>
+BISECT: running pass (41) LoopFullUnrollPass on <unnamed loop>
+BISECT: running pass (42) SROAPass on lane_select
+BISECT: running pass (43) MemCpyOptPass on lane_select
+BISECT: running pass (44) SCCPPass on lane_select
+BISECT: running pass (45) BDCEPass on lane_select
+BISECT: running pass (46) InstCombinePass on lane_select
+BISECT: running pass (47) ADCEPass on lane_select
+BISECT: running pass (48) SimplifyCFGPass on lane_select
+BISECT: running pass (49) InstCombinePass on lane_select
+BISECT: running pass (50) PostOrderFunctionAttrsPass on (lane_select)
+BISECT: running pass (51) InvalidateAnalysisPass<llvm::ShouldNotRunFunctionPassesAnalysis> on lane_select
+BISECT: running pass (52) DeadArgumentEliminationPass on [module]
+BISECT: running pass (53) GlobalOptPass on [module]
+BISECT: running pass (54) GlobalDCEPass on [module]
+BISECT: running pass (55) EliminateAvailableExternallyPass on [module]
+BISECT: running pass (56) ReversePostOrderFunctionAttrsPass on [module]
+BISECT: running pass (57) RecomputeGlobalsAAPass on [module]
+BISECT: running pass (58) Float2IntPass on lane_select
+BISECT: running pass (59) LowerConstantIntrinsicsPass on lane_select
+BISECT: running pass (60) LoopSimplifyPass on lane_select
+BISECT: running pass (61) LCSSAPass on lane_select
+BISECT: running pass (62) LoopRotatePass on <unnamed loop>
+BISECT: running pass (63) LoopDeletionPass on <unnamed loop>
+BISECT: running pass (64) LoopDistributePass on lane_select
+BISECT: running pass (65) InjectTLIMappings on lane_select
+BISECT: running pass (66) LoopVectorizePass on lane_select
+BISECT: running pass (67) InferAlignmentPass on lane_select
+BISECT: running pass (68) LoopLoadEliminationPass on lane_select
+BISECT: running pass (69) InstCombinePass on lane_select
+BISECT: running pass (70) SimplifyCFGPass on lane_select
+BISECT: running pass (71) VectorCombinePass on lane_select
+BISECT: running pass (72) InstCombinePass on lane_select
+BISECT: running pass (73) LoopUnrollPass on lane_select
+BISECT: running pass (74) WarnMissedTransformationsPass on lane_select
+BISECT: running pass (75) SROAPass on lane_select
+BISECT: running pass (76) InferAlignmentPass on lane_select
+BISECT: running pass (77) InstCombinePass on lane_select
+BISECT: running pass (78) LoopSimplifyPass on lane_select
+BISECT: running pass (79) LCSSAPass on lane_select
+BISECT: running pass (80) LICMPass on <unnamed loop>
+BISECT: running pass (81) AlignmentFromAssumptionsPass on lane_select
+BISECT: running pass (82) LoopSinkPass on lane_select
+BISECT: running pass (83) InstSimplifyPass on lane_select
+BISECT: running pass (84) DivRemPairsPass on lane_select
+BISECT: running pass (85) TailCallElimPass on lane_select
+BISECT: running pass (86) SimplifyCFGPass on lane_select
+BISECT: running pass (87) GlobalDCEPass on [module]
+BISECT: running pass (88) ConstantMergePass on [module]
+BISECT: running pass (89) CGProfilePass on [module]
+BISECT: running pass (90) RelLookupTableConverterPass on [module]
+BISECT: running pass (91) Canonicalize Freeze Instructions in Loops on loop
+BISECT: running pass (92) Loop Strength Reduction on loop
+BISECT: running pass (93) Merge contiguous icmps into a memcmp on function (lane_select)
+BISECT: running pass (94) Expand memcmp() to load/stores on function (lane_select)
+BISECT: running pass (95) Constant Hoisting on function (lane_select)
+BISECT: running pass (96) Partially inline calls to library functions on function (lane_select)
+BISECT: running pass (97) TLS Variable Hoist on function (lane_select)
+BISECT: running pass (98) X86 Partial Reduction on function (lane_select)
+BISECT: running pass (99) CodeGen Prepare on function (lane_select)
+BISECT: running pass (100) X86 DAG->DAG Instruction Selection on function (lane_select)
+BISECT: running pass (101) Local Dynamic TLS Access Clean-up on function (lane_select)
+BISECT: running pass (102) X86 Domain Reassignment Pass on function (lane_select)
+BISECT: running pass (103) Early Tail Duplication on function (lane_select)
+BISECT: running pass (104) Optimize machine instruction PHIs on function (lane_select)
+BISECT: running pass (105) Remove dead machine instructions on function (lane_select)
+BISECT: running pass (106) Early If-Conversion on function (lane_select)
+BISECT: NOT running pass (107) X86 cmov Conversion on function (lane_select)
+BISECT: NOT running pass (108) Early Machine Loop Invariant Code Motion on function (lane_select)
+BISECT: NOT running pass (109) Machine Common Subexpression Elimination on function (lane_select)
+BISECT: NOT running pass (110) Machine code sinking on function (lane_select)
+BISECT: NOT running pass (111) Peephole Optimizations on function (lane_select)
+BISECT: NOT running pass (112) Remove dead machine instructions on function (lane_select)
+BISECT: NOT running pass (113) Live Range Shrink on function (lane_select)
+BISECT: NOT running pass (114) X86 LEA Optimize on function (lane_select)
+BISECT: NOT running pass (115) X86 Optimize Call Frame on function (lane_select)
+BISECT: NOT running pass (116) X86 Avoid Store Forwarding Blocks on function (lane_select)
+BISECT: NOT running pass (117) Two-Address instruction pass on function (lane_select)
+BISECT: NOT running pass (118) Machine Instruction Scheduler on function (lane_select)
+BISECT: NOT running pass (119) Stack Slot Coloring on function (lane_select)
+BISECT: NOT running pass (120) Machine Copy Propagation Pass on function (lane_select)
+BISECT: NOT running pass (121) Machine Loop Invariant Code Motion on function (lane_select)
+BISECT: NOT running pass (122) Fixup Statepoint Caller Saved on function (lane_select)
+BISECT: NOT running pass (123) PostRA Machine Sink on function (lane_select)
+BISECT: NOT running pass (124) Shrink Wrapping analysis on function (lane_select)
+BISECT: NOT running pass (125) Machine Late Instructions Cleanup Pass on function (lane_select)
+BISECT: NOT running pass (126) Control Flow Optimizer on function (lane_select)
+BISECT: NOT running pass (127) Tail Duplication on function (lane_select)
+BISECT: NOT running pass (128) Machine Copy Propagation Pass on function (lane_select)
+BISECT: NOT running pass (129) Post RA top-down list latency scheduler on function (lane_select)
+BISECT: NOT running pass (130) Branch Probability Basic Block Placement on function (lane_select)
+BISECT: NOT running pass (131) X86 Execution Dependency Fix on function (lane_select)
+BISECT: NOT running pass (132) BreakFalseDeps on function (lane_select)
+BISECT: NOT running pass (133) X86 Byte/Word Instruction Fixup on function (lane_select)
+BISECT: NOT running pass (134) X86 Atom pad short functions on function (lane_select)
+BISECT: NOT running pass (135) X86 LEA Fixup on function (lane_select)
+## (2a) asm, -O1, opt-bisect-limit=106 (everything up to, but not including, X86 cmov Conversion = pass 107): jcc=1
+0000000000000000 <lane_select>:
+   0:	and    esi,0xf
+   3:	xor    ecx,ecx
+   5:	xor    eax,eax
+   7:	jmp    a <lane_select+0xa>
+   9:	ret
+   a:	xor    edx,edx
+   c:	mov    r8,rsi
+   f:	sub    r8,rcx
+  12:	cmove  dx,WORD PTR [rdi+rcx*2]
+  17:	or     edx,eax
+  19:	mov    ax,dx
+  1c:	inc    rcx
+  1f:	mov    rdx,rcx
+  22:	sub    rdx,0x10
+  26:	je     9 <lane_select+0x9>
+  28:	jmp    a <lane_select+0xa>
+## (2b) asm, -O1, all passes: jcc=2
+0000000000000000 <lane_select>:
+   0:	and    esi,0xf
+   3:	xor    ecx,ecx
+   5:	xor    eax,eax
+   7:	jmp    1f <lane_select+0x1f>
+   9:	nop    DWORD PTR [rax+0x0]
+  10:	movzx  edx,WORD PTR [rdi+rcx*2]
+  14:	or     eax,edx
+  16:	inc    rcx
+  19:	cmp    rcx,0x10
+  1d:	je     28 <lane_select+0x28>
+  1f:	cmp    rsi,rcx
+  22:	je     10 <lane_select+0x10>
+  24:	xor    edx,edx
+  26:	jmp    14 <lane_select+0x14>
+  28:	ret
+## (3) pass disabled with -mllvm -x86-cmov-converter=false
+  -O1: repro jcc=1 (1 = loop test only) ; v5.1.1 reed_muller.c lane-line jcc: default=1 disabled=0
+  -Oz: repro jcc=1 (1 = loop test only) ; v5.1.1 reed_muller.c lane-line jcc: default=1 disabled=0
+
+################ Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+## (1) LLVM IR after the middle-end, -O1 (function body)
+define dso_local zeroext i16 @lane_select(ptr nocapture noundef readonly %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = and i32 %1, 15
+  %4 = zext nneg i32 %3 to i64
+  br label %6
+
+5:                                                ; preds = %6
+  ret i16 %13
+
+6:                                                ; preds = %2, %6
+  %7 = phi i64 [ 0, %2 ], [ %14, %6 ]
+  %8 = phi i16 [ 0, %2 ], [ %13, %6 ]
+  %9 = icmp eq i64 %7, %4
+  %10 = getelementptr inbounds nuw i16, ptr %0, i64 %7
+  %11 = load i16, ptr %10, align 2, !tbaa !5
+  %12 = select i1 %9, i16 %11, i16 0
+  %13 = or i16 %12, %8
+  %14 = add nuw nsw i64 %7, 1
+  %15 = icmp eq i64 %14, 16
+  br i1 %15, label %5, label %6, !llvm.loop !9
+}
+BISECT: running pass (1) Annotation2MetadataPass on [module]
+BISECT: running pass (2) ForceFunctionAttrsPass on [module]
+BISECT: running pass (3) AssignmentTrackingPass on [module]
+BISECT: running pass (4) InferFunctionAttrsPass on [module]
+BISECT: running pass (5) LowerExpectIntrinsicPass on lane_select
+BISECT: running pass (6) SimplifyCFGPass on lane_select
+BISECT: running pass (7) SROAPass on lane_select
+BISECT: running pass (8) EarlyCSEPass on lane_select
+BISECT: running pass (9) OpenMPOptPass on [module]
+BISECT: running pass (10) IPSCCPPass on [module]
+BISECT: running pass (11) CalledValuePropagationPass on [module]
+BISECT: running pass (12) GlobalOptPass on [module]
+BISECT: running pass (13) PromotePass on lane_select
+BISECT: running pass (14) InstCombinePass on lane_select
+BISECT: running pass (15) SimplifyCFGPass on lane_select
+BISECT: running pass (16) InvalidateAnalysisPass<llvm::AAManager> on lane_select
+BISECT: running pass (17) InlinerPass on (lane_select)
+BISECT: running pass (18) PostOrderFunctionAttrsPass on (lane_select)
+BISECT: running pass (19) SROAPass on lane_select
+BISECT: running pass (20) EarlyCSEPass on lane_select
+BISECT: running pass (21) SimplifyCFGPass on lane_select
+BISECT: running pass (22) InstCombinePass on lane_select
+BISECT: running pass (23) LibCallsShrinkWrapPass on lane_select
+BISECT: running pass (24) SimplifyCFGPass on lane_select
+BISECT: running pass (25) ReassociatePass on lane_select
+BISECT: running pass (26) LoopSimplifyPass on lane_select
+BISECT: running pass (27) LCSSAPass on lane_select
+BISECT: running pass (28) LoopInstSimplifyPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (29) LoopSimplifyCFGPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (30) LICMPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (31) LoopRotatePass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (32) LICMPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (33) SimpleLoopUnswitchPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (34) SimplifyCFGPass on lane_select
+BISECT: running pass (35) InstCombinePass on lane_select
+BISECT: running pass (36) LoopSimplifyPass on lane_select
+BISECT: running pass (37) LCSSAPass on lane_select
+BISECT: running pass (38) LoopIdiomRecognizePass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (39) IndVarSimplifyPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (40) LoopDeletionPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (41) LoopFullUnrollPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (42) SROAPass on lane_select
+BISECT: running pass (43) MemCpyOptPass on lane_select
+BISECT: running pass (44) SCCPPass on lane_select
+BISECT: running pass (45) BDCEPass on lane_select
+BISECT: running pass (46) InstCombinePass on lane_select
+BISECT: running pass (47) ADCEPass on lane_select
+BISECT: running pass (48) SimplifyCFGPass on lane_select
+BISECT: running pass (49) InstCombinePass on lane_select
+BISECT: running pass (50) PostOrderFunctionAttrsPass on (lane_select)
+BISECT: running pass (51) CoroAnnotationElidePass on (lane_select)
+BISECT: running pass (52) InvalidateAnalysisPass<llvm::ShouldNotRunFunctionPassesAnalysis> on lane_select
+BISECT: running pass (53) DeadArgumentEliminationPass on [module]
+BISECT: running pass (54) GlobalOptPass on [module]
+BISECT: running pass (55) GlobalDCEPass on [module]
+BISECT: running pass (56) EliminateAvailableExternallyPass on [module]
+BISECT: running pass (57) ReversePostOrderFunctionAttrsPass on [module]
+BISECT: running pass (58) RecomputeGlobalsAAPass on [module]
+BISECT: running pass (59) Float2IntPass on lane_select
+BISECT: running pass (60) LowerConstantIntrinsicsPass on lane_select
+BISECT: running pass (61) LoopSimplifyPass on lane_select
+BISECT: running pass (62) LCSSAPass on lane_select
+BISECT: running pass (63) LoopRotatePass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (64) LoopDeletionPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (65) LoopDistributePass on lane_select
+BISECT: running pass (66) InjectTLIMappings on lane_select
+BISECT: running pass (67) LoopVectorizePass on lane_select
+BISECT: running pass (68) InferAlignmentPass on lane_select
+BISECT: running pass (69) LoopLoadEliminationPass on lane_select
+BISECT: running pass (70) InstCombinePass on lane_select
+BISECT: running pass (71) SimplifyCFGPass on lane_select
+BISECT: running pass (72) VectorCombinePass on lane_select
+BISECT: running pass (73) InstCombinePass on lane_select
+BISECT: running pass (74) LoopUnrollPass on lane_select
+BISECT: running pass (75) WarnMissedTransformationsPass on lane_select
+BISECT: running pass (76) SROAPass on lane_select
+BISECT: running pass (77) InferAlignmentPass on lane_select
+BISECT: running pass (78) InstCombinePass on lane_select
+BISECT: running pass (79) LoopSimplifyPass on lane_select
+BISECT: running pass (80) LCSSAPass on lane_select
+BISECT: running pass (81) LICMPass on loop %<unnamed loop> in function lane_select
+BISECT: running pass (82) AlignmentFromAssumptionsPass on lane_select
+BISECT: running pass (83) LoopSinkPass on lane_select
+BISECT: running pass (84) InstSimplifyPass on lane_select
+BISECT: running pass (85) DivRemPairsPass on lane_select
+BISECT: running pass (86) TailCallElimPass on lane_select
+BISECT: running pass (87) SimplifyCFGPass on lane_select
+BISECT: running pass (88) GlobalDCEPass on [module]
+BISECT: running pass (89) ConstantMergePass on [module]
+BISECT: running pass (90) CGProfilePass on [module]
+BISECT: running pass (91) RelLookupTableConverterPass on [module]
+BISECT: running pass (92) Canonicalize Freeze Instructions in Loops on loop
+BISECT: running pass (93) Loop Strength Reduction on loop
+BISECT: running pass (94) Merge contiguous icmps into a memcmp on function (lane_select)
+BISECT: running pass (95) Expand memcmp() to load/stores on function (lane_select)
+BISECT: running pass (96) Constant Hoisting on function (lane_select)
+BISECT: running pass (97) Partially inline calls to library functions on function (lane_select)
+BISECT: running pass (98) X86 Partial Reduction on function (lane_select)
+BISECT: running pass (99) CodeGen Prepare on function (lane_select)
+BISECT: running pass (100) X86 DAG->DAG Instruction Selection on function (lane_select)
+BISECT: running pass (101) Local Dynamic TLS Access Clean-up on function (lane_select)
+BISECT: running pass (102) X86 Domain Reassignment Pass on function (lane_select)
+BISECT: running pass (103) Early Tail Duplication on function (lane_select)
+BISECT: running pass (104) Optimize machine instruction PHIs on function (lane_select)
+BISECT: running pass (105) Merge disjoint stack slots on function (lane_select)
+BISECT: running pass (106) Remove dead machine instructions on function (lane_select)
+BISECT: running pass (107) Early If-Conversion on function (lane_select)
+BISECT: NOT running pass (108) X86 cmov Conversion on function (lane_select)
+BISECT: NOT running pass (109) Early Machine Loop Invariant Code Motion on function (lane_select)
+BISECT: NOT running pass (110) Machine Common Subexpression Elimination on function (lane_select)
+BISECT: NOT running pass (111) Machine code sinking on function (lane_select)
+BISECT: NOT running pass (112) Peephole Optimizations on function (lane_select)
+BISECT: NOT running pass (113) Remove dead machine instructions on function (lane_select)
+BISECT: NOT running pass (114) Live Range Shrink on function (lane_select)
+BISECT: NOT running pass (115) X86 LEA Optimize on function (lane_select)
+BISECT: NOT running pass (116) X86 Optimize Call Frame on function (lane_select)
+BISECT: NOT running pass (117) X86 Avoid Store Forwarding Blocks on function (lane_select)
+BISECT: NOT running pass (118) Two-Address instruction pass on function (lane_select)
+BISECT: NOT running pass (119) Machine Instruction Scheduler on function (lane_select)
+BISECT: NOT running pass (120) Stack Slot Coloring on function (lane_select)
+BISECT: NOT running pass (121) Machine Copy Propagation Pass on function (lane_select)
+BISECT: NOT running pass (122) Machine Loop Invariant Code Motion on function (lane_select)
+BISECT: NOT running pass (123) Fixup Statepoint Caller Saved on function (lane_select)
+BISECT: NOT running pass (124) PostRA Machine Sink on function (lane_select)
+BISECT: NOT running pass (125) Shrink Wrapping analysis on function (lane_select)
+BISECT: NOT running pass (126) Machine Late Instructions Cleanup Pass on function (lane_select)
+BISECT: NOT running pass (127) Control Flow Optimizer on function (lane_select)
+BISECT: NOT running pass (128) Tail Duplication on function (lane_select)
+BISECT: NOT running pass (129) Machine Copy Propagation Pass on function (lane_select)
+BISECT: NOT running pass (130) Post RA top-down list latency scheduler on function (lane_select)
+BISECT: NOT running pass (131) Branch Probability Basic Block Placement on function (lane_select)
+BISECT: NOT running pass (132) X86 Execution Dependency Fix on function (lane_select)
+BISECT: NOT running pass (133) BreakFalseDeps on function (lane_select)
+BISECT: NOT running pass (134) X86 Byte/Word Instruction Fixup on function (lane_select)
+BISECT: NOT running pass (135) X86 Atom pad short functions on function (lane_select)
+BISECT: NOT running pass (136) X86 LEA Fixup on function (lane_select)
+## (2a) asm, -O1, opt-bisect-limit=107 (everything up to, but not including, X86 cmov Conversion = pass 108): jcc=1
+0000000000000000 <lane_select>:
+   0:	and    esi,0xf
+   3:	xor    ecx,ecx
+   5:	xor    eax,eax
+   7:	jmp    a <lane_select+0xa>
+   9:	ret
+   a:	xor    edx,edx
+   c:	mov    r8,rsi
+   f:	sub    r8,rcx
+  12:	cmove  dx,WORD PTR [rdi+rcx*2]
+  17:	or     edx,eax
+  19:	mov    ax,dx
+  1c:	inc    rcx
+  1f:	mov    rdx,rcx
+  22:	sub    rdx,0x10
+  26:	je     9 <lane_select+0x9>
+  28:	jmp    a <lane_select+0xa>
+## (2b) asm, -O1, all passes: jcc=2
+0000000000000000 <lane_select>:
+   0:	and    esi,0xf
+   3:	xor    ecx,ecx
+   5:	xor    eax,eax
+   7:	jmp    1f <lane_select+0x1f>
+   9:	nop    DWORD PTR [rax+0x0]
+  10:	movzx  edx,WORD PTR [rdi+rcx*2]
+  14:	or     eax,edx
+  16:	inc    rcx
+  19:	cmp    rcx,0x10
+  1d:	je     28 <lane_select+0x28>
+  1f:	cmp    rsi,rcx
+  22:	je     10 <lane_select+0x10>
+  24:	xor    edx,edx
+  26:	jmp    14 <lane_select+0x14>
+  28:	ret
+## (3) pass disabled with -mllvm -x86-cmov-converter=false
+  -O1: repro jcc=1 (1 = loop test only) ; v5.1.1 reed_muller.c lane-line jcc: default=1 disabled=0
+  -Oz: repro jcc=1 (1 = loop test only) ; v5.1.1 reed_muller.c lane-line jcc: default=1 disabled=0

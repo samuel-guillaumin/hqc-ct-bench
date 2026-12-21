@@ -1,0 +1,222 @@
+target	category	class	function	file:line	n_configs	configs
+hqcfix85777a69-avx-hqc1	R	branch	find_peaks	reed_muller.c:235	4	clang-18-O1 clang-18-Oz clang-20-O1 clang-20-Oz
+hqcfix85777a69-avx-hqc1	S	branch	is_equal	vector.c:34	4	gcc-13-spec gcc-13-cmake gcc-14-spec gcc-14-cmake
+hqcfix85777a69-avx-hqc1	S	branch	keccak_inc_squeeze	fips202.c:491	26	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O3 gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O3 clang-18-spec clang-20-O1 clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcfix85777a69-avx-hqc1	S	branch	keccak_inc_squeeze	fips202.c:501	14	gcc-13-O0 gcc-13-O3 gcc-14-Os gcc-15-O0 gcc-16-O0 clang-18-O0 clang-18-O1 clang-18-O3 clang-18-spec clang-20-O1 clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcfix85777a69-avx-hqc1	S	branch	keccak_inc_squeeze	fips202.c:504	1	gcc-13-O3
+hqcfix85777a69-avx-hqc1	S	branch	shake256_inc_squeeze	fips202.c:541	6	gcc-13-spec gcc-13-cmake gcc-14-spec gcc-14-cmake gcc-15-spec gcc-16-spec
+hqcfix85777a69-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:108	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcfix85777a69-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:109	11	gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-Os clang-20-Os
+hqcfix85777a69-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:93	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcfix85777a69-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:94	3	gcc-13-O3 gcc-15-O0 gcc-15-spec
+hqcfix85777a69-avx-hqc1	S	memidx	is_equal	vector.c:34	3	gcc-13-O3 gcc-13-spec gcc-13-cmake
+hqcfix85777a69-avx-hqc1	S	memidx	keccak_inc_squeeze	fips202.c:494	12	gcc-13-O1 gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O2 gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-16-O3 gcc-16-spec clang-18-O1 clang-20-O1
+hqcfix85777a69-avx-hqc1	S	memidx	vect_generate_random_support1	vector.c:108	4	clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcfix85777a69-avx-hqc1	S	memidx	vect_generate_random_support1	vector.c:109	22	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O2 gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O2 gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O2 clang-18-O3 clang-18-spec clang-18-cmake clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcfix85777a69-avx-hqc1	S	memidx	vect_generate_random_support1	vector.c:113	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.0.0-ref-hqc1	E	branch	vect_write_support_to_vector	vector.c:153	8	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	E	memidx	vect_write_support_to_vector	vector.c:141	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+hqcv5.0.0-ref-hqc1	K	branch	vect_write_support_to_vector	vector.c:153	8	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	K	memidx	vect_write_support_to_vector	vector.c:141	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+hqcv5.0.0-ref-hqc1	M	branch	gf_carryless_mul	gf.c:121	2	clang-18-O1 clang-20-O1
+hqcv5.0.0-ref-hqc1	M	branch	gf_carryless_mul	gf.c:132	2	clang-18-O1 clang-20-O1
+hqcv5.0.0-ref-hqc1	R	branch	compute_error_values	reed_solomon.c:0	2	clang-18-O3 clang-20-O3
+hqcv5.0.0-ref-hqc1	R	branch	compute_error_values	reed_solomon.c:285	3	clang-18-O2 clang-18-Os clang-20-Os
+hqcv5.0.0-ref-hqc1	R	branch	compute_error_values	reed_solomon.c:317	2	clang-18-Os clang-20-Os
+hqcv5.0.0-ref-hqc1	R	branch	compute_z_poly	reed_solomon.c:240	4	clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	R	branch	find_peaks	reed_muller.c:156	7	gcc-13-O0 gcc-14-O0 gcc-14-Os gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.0.0-ref-hqc1	R	branch	find_peaks	reed_muller.c:157	6	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.0.0-ref-hqc1	R	branch	find_peaks	reed_muller.c:158	2	clang-18-O0 clang-20-O0
+hqcv5.0.0-ref-hqc1	R	branch	find_peaks	reed_muller.c:161	4	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0
+hqcv5.0.0-ref-hqc1	S	branch	vect_generate_random_support1	vector.c:70	24	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	S	branch	vect_generate_random_support1	vector.c:81	30	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	S	branch	vect_generate_random_support1	vector.c:86	24	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	S	branch	vect_generate_random_support1	vector.c:87	9	gcc-13-O0 gcc-14-O0 gcc-14-O3 gcc-15-O0 gcc-15-O3 gcc-16-O0 gcc-16-O3 clang-18-O0 clang-20-O0
+hqcv5.0.0-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:79	24	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:83	24	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+hqcv5.0.0-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:86	6	gcc-15-O2 gcc-16-O2 clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+hqcv5.0.0-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:87	9	gcc-14-O3 gcc-15-O2 gcc-15-O3 gcc-16-O2 gcc-16-O3 clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+hqcv5.0.0-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:88	1	gcc-13-O3
+hqcv5.1-avx-hqc1	R	branch	find_peaks	reed_muller.c:188	15	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O3 clang-18-spec clang-18-cmake
+hqcv5.1-avx-hqc1	R	branch	find_peaks	reed_muller.c:232	4	clang-18-O1 clang-18-Oz clang-20-O1 clang-20-Oz
+hqcv5.1-avx-hqc1	S	branch	is_equal	vector.c:34	4	gcc-13-spec gcc-13-cmake gcc-14-spec gcc-14-cmake
+hqcv5.1-avx-hqc1	S	branch	keccak_inc_squeeze	fips202.c:491	15	gcc-13-O1 gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O2 gcc-15-cmake clang-18-O1 clang-18-spec clang-20-O0 clang-20-O1 clang-20-cmake
+hqcv5.1-avx-hqc1	S	branch	keccak_inc_squeeze	fips202.c:501	7	gcc-14-O0 gcc-15-O0 clang-18-O1 clang-18-spec clang-20-O0 clang-20-O1 clang-20-cmake
+hqcv5.1-avx-hqc1	S	branch	shake256_inc_squeeze	fips202.c:541	4	gcc-13-cmake gcc-14-spec gcc-14-cmake gcc-15-cmake
+hqcv5.1-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:108	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:109	11	gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-Os clang-20-Os
+hqcv5.1-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:93	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc1	S	branch	vect_generate_random_support1	vector.c:94	2	gcc-14-O1 gcc-14-cmake
+hqcv5.1-avx-hqc1	S	memidx	is_equal	vector.c:34	3	gcc-13-O3 gcc-13-spec gcc-13-cmake
+hqcv5.1-avx-hqc1	S	memidx	keccak_inc_squeeze	fips202.c:494	4	gcc-13-O1 gcc-14-O1 gcc-14-spec clang-18-spec
+hqcv5.1-avx-hqc1	S	memidx	vect_generate_random_support1	vector.c:108	4	clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc1	S	memidx	vect_generate_random_support1	vector.c:109	22	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O2 gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O2 gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O2 clang-18-O3 clang-18-spec clang-18-cmake clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc1	S	memidx	vect_generate_random_support1	vector.c:113	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc3	R	branch	find_peaks	reed_muller.c:188	15	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O3 clang-18-spec clang-18-cmake
+hqcv5.1-avx-hqc3	R	branch	find_peaks	reed_muller.c:232	4	clang-18-O1 clang-18-Oz clang-20-O1 clang-20-Oz
+hqcv5.1-avx-hqc3	S	branch	is_equal	vector.c:34	4	gcc-13-spec gcc-13-cmake gcc-14-spec gcc-14-cmake
+hqcv5.1-avx-hqc3	S	branch	keccak_inc_squeeze	fips202.c:491	32	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-spec gcc-14-O0 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-18-cmake clang-20-O0 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec
+hqcv5.1-avx-hqc3	S	branch	keccak_inc_squeeze	fips202.c:501	17	gcc-13-O0 gcc-14-O0 gcc-14-Os gcc-15-O0 gcc-16-O0 gcc-16-Os clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-18-cmake clang-20-O0 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-avx-hqc3	S	branch	shake256_inc_squeeze	fips202.c:541	6	gcc-13-spec gcc-14-cmake gcc-15-spec gcc-15-cmake gcc-16-spec gcc-16-cmake
+hqcv5.1-avx-hqc3	S	branch	vect_generate_random_support1	vector.c:108	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc3	S	branch	vect_generate_random_support1	vector.c:109	11	gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-Os clang-20-Os
+hqcv5.1-avx-hqc3	S	branch	vect_generate_random_support1	vector.c:93	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc3	S	branch	vect_generate_random_support1	vector.c:94	7	gcc-13-spec gcc-14-O0 gcc-14-O2 gcc-14-O3 gcc-15-O1 gcc-15-O3 clang-20-spec
+hqcv5.1-avx-hqc3	S	memidx	is_equal	vector.c:34	3	gcc-13-O3 gcc-13-spec gcc-13-cmake
+hqcv5.1-avx-hqc3	S	memidx	keccak_inc_squeeze	fips202.c:494	17	gcc-13-O1 gcc-13-spec gcc-14-O2 gcc-14-O3 gcc-14-cmake gcc-15-O1 gcc-15-cmake gcc-16-O1 gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O1 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-avx-hqc3	S	memidx	vect_generate_random_support1	vector.c:108	4	clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc3	S	memidx	vect_generate_random_support1	vector.c:109	22	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O2 gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O2 gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O2 clang-18-O3 clang-18-spec clang-18-cmake clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc3	S	memidx	vect_generate_random_support1	vector.c:113	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	R	branch	find_peaks	reed_muller.c:188	15	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O3 clang-18-spec clang-18-cmake
+hqcv5.1-avx-hqc5	R	branch	find_peaks	reed_muller.c:232	4	clang-18-O1 clang-18-Oz clang-20-O1 clang-20-Oz
+hqcv5.1-avx-hqc5	S	branch	is_equal	vector.c:34	4	gcc-13-spec gcc-13-cmake gcc-14-spec gcc-14-cmake
+hqcv5.1-avx-hqc5	S	branch	keccak_inc_squeeze	fips202.c:491	21	gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O2 gcc-14-Os gcc-15-O2 gcc-15-spec gcc-16-O0 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O3 clang-18-Oz clang-20-O0 clang-20-O1 clang-20-O2 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	branch	keccak_inc_squeeze	fips202.c:501	10	gcc-13-Os gcc-14-Os gcc-16-O0 gcc-16-Os clang-18-O3 clang-20-O0 clang-20-O1 clang-20-O2 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	branch	shake256_inc_squeeze	fips202.c:541	4	gcc-13-spec gcc-13-cmake gcc-15-spec gcc-16-spec
+hqcv5.1-avx-hqc5	S	branch	vect_generate_random_support1	vector.c:108	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	branch	vect_generate_random_support1	vector.c:109	11	gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-Os clang-20-Os
+hqcv5.1-avx-hqc5	S	branch	vect_generate_random_support1	vector.c:93	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	branch	vect_generate_random_support1	vector.c:94	4	gcc-13-O2 gcc-15-spec gcc-16-spec clang-20-O0
+hqcv5.1-avx-hqc5	S	memidx	is_equal	vector.c:34	3	gcc-13-O3 gcc-13-spec gcc-13-cmake
+hqcv5.1-avx-hqc5	S	memidx	keccak_inc_squeeze	fips202.c:494	12	gcc-13-spec gcc-13-cmake gcc-14-O2 gcc-15-O2 gcc-15-spec gcc-16-O3 gcc-16-spec clang-18-O3 clang-18-Oz clang-20-O1 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	memidx	vect_generate_random_support1	vector.c:108	4	clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	memidx	vect_generate_random_support1	vector.c:109	22	gcc-13-O3 gcc-13-spec gcc-13-cmake gcc-14-O3 gcc-14-spec gcc-14-cmake gcc-15-O2 gcc-15-O3 gcc-15-spec gcc-15-cmake gcc-16-O2 gcc-16-O3 gcc-16-spec gcc-16-cmake clang-18-O2 clang-18-O3 clang-18-spec clang-18-cmake clang-20-O2 clang-20-O3 clang-20-spec clang-20-cmake
+hqcv5.1-avx-hqc5	S	memidx	vect_generate_random_support1	vector.c:113	44	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-13-cmake gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-14-cmake gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-15-cmake gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec gcc-16-cmake clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-Oz clang-18-spec clang-18-cmake clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-Oz clang-20-spec clang-20-cmake
+hqcv5.1-ref-hqc1	E	branch	vect_write_support_to_vector	vector.c:156	4	clang-18-O1 clang-18-Os clang-20-O1 clang-20-Os
+hqcv5.1-ref-hqc1	E	memidx	vect_write_support_to_vector	vector.c:144	6	clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc1	K	branch	vect_write_support_to_vector	vector.c:156	10	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc1	K	memidx	vect_write_support_to_vector	vector.c:144	6	clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc1	M	branch	gf_carryless_mul	gf.c:118	2	clang-18-O1 clang-20-O1
+hqcv5.1-ref-hqc1	M	branch	gf_carryless_mul	gf.c:129	2	clang-18-O1 clang-20-O1
+hqcv5.1-ref-hqc1	R	branch	find_peaks	reed_muller.c:155	7	gcc-13-O0 gcc-14-O0 gcc-14-Os gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc1	R	branch	find_peaks	reed_muller.c:156	6	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc1	R	branch	find_peaks	reed_muller.c:157	2	clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc1	R	branch	find_peaks	reed_muller.c:160	4	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0
+hqcv5.1-ref-hqc1	S	branch	is_equal	vector.c:25	3	gcc-14-spec gcc-15-spec gcc-16-spec
+hqcv5.1-ref-hqc1	S	branch	vect_generate_random_support1	vector.c:80	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc1	S	branch	vect_generate_random_support1	vector.c:88	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:89	14	gcc-13-O3 gcc-13-spec gcc-14-O3 gcc-14-spec gcc-15-O3 gcc-15-spec gcc-16-O3 gcc-16-spec clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc1	S	memidx	vect_generate_random_support1	vector.c:93	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc3	E	branch	vect_write_support_to_vector	vector.c:156	10	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc3	E	memidx	vect_write_support_to_vector	vector.c:144	6	clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc3	K	branch	vect_write_support_to_vector	vector.c:156	10	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc3	K	memidx	vect_write_support_to_vector	vector.c:144	6	clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc3	M	branch	gf_carryless_mul	gf.c:118	2	clang-18-O1 clang-20-O1
+hqcv5.1-ref-hqc3	M	branch	gf_carryless_mul	gf.c:129	2	clang-18-O1 clang-20-O1
+hqcv5.1-ref-hqc3	R	branch	find_peaks	reed_muller.c:155	7	gcc-13-O0 gcc-14-O0 gcc-14-Os gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc3	R	branch	find_peaks	reed_muller.c:156	6	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc3	R	branch	find_peaks	reed_muller.c:157	2	clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc3	R	branch	find_peaks	reed_muller.c:160	4	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0
+hqcv5.1-ref-hqc3	S	branch	is_equal	vector.c:25	3	gcc-14-spec gcc-15-spec gcc-16-spec
+hqcv5.1-ref-hqc3	S	branch	vect_generate_random_support1	vector.c:80	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc3	S	branch	vect_generate_random_support1	vector.c:88	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc3	S	memidx	vect_generate_random_support1	vector.c:89	14	gcc-13-O3 gcc-13-spec gcc-14-O3 gcc-14-spec gcc-15-O3 gcc-15-spec gcc-16-O3 gcc-16-spec clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc3	S	memidx	vect_generate_random_support1	vector.c:93	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc5	E	branch	vect_write_support_to_vector	vector.c:156	10	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc5	E	memidx	vect_write_support_to_vector	vector.c:144	6	clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc5	K	branch	vect_write_support_to_vector	vector.c:156	4	clang-18-O1 clang-18-Os clang-20-O1 clang-20-Os
+hqcv5.1-ref-hqc5	K	memidx	vect_write_support_to_vector	vector.c:144	6	clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc5	M	branch	gf_carryless_mul	gf.c:118	2	clang-18-O1 clang-20-O1
+hqcv5.1-ref-hqc5	M	branch	gf_carryless_mul	gf.c:129	2	clang-18-O1 clang-20-O1
+hqcv5.1-ref-hqc5	R	branch	find_peaks	reed_muller.c:155	7	gcc-13-O0 gcc-14-O0 gcc-14-Os gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc5	R	branch	find_peaks	reed_muller.c:156	6	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc5	R	branch	find_peaks	reed_muller.c:157	2	clang-18-O0 clang-20-O0
+hqcv5.1-ref-hqc5	R	branch	find_peaks	reed_muller.c:160	4	gcc-13-O0 gcc-14-O0 gcc-15-O0 gcc-16-O0
+hqcv5.1-ref-hqc5	S	branch	is_equal	vector.c:25	3	gcc-14-spec gcc-15-spec gcc-16-spec
+hqcv5.1-ref-hqc5	S	branch	vect_generate_random_support1	vector.c:80	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc5	S	branch	vect_generate_random_support1	vector.c:88	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+hqcv5.1-ref-hqc5	S	memidx	vect_generate_random_support1	vector.c:89	14	gcc-13-O3 gcc-13-spec gcc-14-O3 gcc-14-spec gcc-15-O3 gcc-15-spec gcc-16-O3 gcc-16-spec clang-18-O2 clang-18-O3 clang-18-spec clang-20-O2 clang-20-O3 clang-20-spec
+hqcv5.1-ref-hqc5	S	memidx	vect_generate_random_support1	vector.c:93	36	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-13-spec gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-14-spec gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-15-spec gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os gcc-16-spec clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-18-spec clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os clang-20-spec
+kyber512-272125f	O	branch	pqcrystals_kyber512_ref_poly_frommsg	poly.c:178	4	clang-18-O1 clang-18-Os clang-20-O1 clang-20-Os
+kyber512-272125f	O	branch	rej_uniform	indcpa.c:138	30	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+kyber512-272125f	O	branch	rej_uniform	indcpa.c:140	30	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+kyber512-4ecce06	D	varlat	pqcrystals_kyber512_ref_poly_compress	poly.c:28	4	gcc-13-Os gcc-14-Os gcc-15-Os gcc-16-Os
+kyber512-4ecce06	D	varlat	pqcrystals_kyber512_ref_poly_compress	poly.c:30	2	clang-18-O0 clang-20-O0
+kyber512-4ecce06	D	varlat	pqcrystals_kyber512_ref_poly_tomsg	poly.c:188	4	gcc-13-Os gcc-14-Os gcc-15-Os gcc-16-Os
+kyber512-4ecce06	D	varlat	pqcrystals_kyber512_ref_poly_tomsg	poly.c:190	2	clang-18-O0 clang-20-O0
+kyber512-4ecce06	D	varlat	pqcrystals_kyber512_ref_polyvec_compress	polyvec.c:48	4	gcc-13-Os gcc-14-Os gcc-15-Os gcc-16-Os
+kyber512-4ecce06	D	varlat	pqcrystals_kyber512_ref_polyvec_compress	polyvec.c:50	2	clang-18-O0 clang-20-O0
+kyber512-4ecce06	O	branch	pqcrystals_kyber512_ref_poly_frommsg	poly.c:167	4	clang-18-O1 clang-18-Os clang-20-O1 clang-20-Os
+kyber512-4ecce06	O	branch	rej_uniform	indcpa.c:135	30	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+kyber512-4ecce06	O	branch	rej_uniform	indcpa.c:137	30	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+pqclean-hqc128	E	branch	PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight	vector.c:108	8	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+pqclean-hqc128	E	branch	single_bit_mask	vector.c:33	16	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+pqclean-hqc128	K	branch	PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight	vector.c:108	8	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+pqclean-hqc128	K	branch	single_bit_mask	vector.c:33	16	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+pqclean-hqc128	M	branch	base_mul	gf2x.c:50	7	gcc-13-O1 gcc-13-O2 gcc-14-O1 gcc-15-O1 gcc-15-O2 gcc-16-O1 gcc-16-O2
+pqclean-hqc128	M	branch	base_mul	gf2x.c:52	2	clang-18-O1 clang-20-O1
+pqclean-hqc128	M	branch	base_mul	gf2x.c:62	7	gcc-13-O1 gcc-13-O2 gcc-14-O1 gcc-15-O1 gcc-15-O2 gcc-16-O1 gcc-16-O2
+pqclean-hqc128	M	branch	base_mul	gf2x.c:64	6	clang-18-O1 clang-18-O2 clang-18-O3 clang-20-O1 clang-20-O2 clang-20-O3
+pqclean-hqc128	M	branch	gf_carryless_mul	gf.c:87	2	clang-18-O1 clang-20-O1
+pqclean-hqc128	M	branch	gf_carryless_mul	gf.c:98	2	clang-18-O1 clang-20-O1
+pqclean-hqc128	M	memidx	base_mul	gf2x.c:52	7	gcc-13-O1 gcc-13-O2 gcc-14-O1 gcc-15-O1 gcc-15-O2 gcc-16-O1 gcc-16-O2
+pqclean-hqc128	M	memidx	base_mul	gf2x.c:64	7	gcc-13-O1 gcc-13-O2 gcc-14-O1 gcc-15-O1 gcc-15-O2 gcc-16-O1 gcc-16-O2
+pqclean-hqc128	R	branch	compute_elp	reed_solomon.c:0	1	clang-20-O3
+pqclean-hqc128	R	branch	compute_elp	reed_solomon.c:132	7	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-Os
+pqclean-hqc128	R	branch	compute_error_values	reed_solomon.c:0	2	clang-18-O3 clang-20-O3
+pqclean-hqc128	R	branch	compute_error_values	reed_solomon.c:232	3	clang-18-O2 clang-18-Os clang-20-Os
+pqclean-hqc128	R	branch	compute_error_values	reed_solomon.c:264	2	clang-18-Os clang-20-Os
+pqclean-hqc128	R	branch	compute_z_poly	reed_solomon.c:184	4	clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4opt-2023-04-30	C	branch	crypto_kem_dec	kem.c:153	2	clang-18-Os clang-20-Os
+r4opt-2023-04-30	C	memidx	crypto_kem_dec	kem.c:153	2	clang-18-Os clang-20-Os
+r4opt-2023-04-30	D	varlat	vect_set_random_fixed_weight	vector.c:50	18	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O1 clang-20-O1
+r4opt-2023-04-30	D	varlat	vect_set_random_fixed_weight	vector.c:51	30	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-14-O0 gcc-14-O1 gcc-14-O2 gcc-14-O3 gcc-14-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4opt-2023-04-30	E	branch	vect_set_random_fixed_weight	vector.c:51	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+r4opt-2023-04-30	K	branch	vect_set_random_fixed_weight	vector.c:51	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+r4opt-2023-04-30	R	branch	compute_elp	reed_solomon.c:0	1	clang-20-O3
+r4opt-2023-04-30	R	branch	compute_elp	reed_solomon.c:330	5	clang-18-O1 clang-18-O2 clang-18-O3 clang-20-O1 clang-20-O2
+r4opt-2023-04-30	R	branch	compute_error_values	reed_solomon.c:0	2	clang-18-O3 clang-20-O3
+r4opt-2023-04-30	R	branch	compute_error_values	reed_solomon.c:430	3	clang-18-O1 clang-18-O2 clang-20-O1
+r4opt-2023-04-30	R	branch	compute_error_values	reed_solomon.c:462	2	clang-18-O1 clang-20-O1
+r4opt-2023-04-30	R	branch	compute_z_poly	reed_solomon.c:382	3	clang-20-O1 clang-20-O2 clang-20-O3
+r4opt-2023-04-30	R	branch	find_peaks	reed_muller.c:202	4	gcc-13-O3 gcc-14-O3 gcc-15-O3 gcc-16-O3
+r4opt-2023-04-30	R	branch	find_peaks	reed_muller.c:247	2	clang-18-O1 clang-20-O1
+r4opt-2024-02-23	C	branch	crypto_kem_dec	kem.c:153	2	clang-18-Os clang-20-Os
+r4opt-2024-02-23	C	memidx	crypto_kem_dec	kem.c:153	2	clang-18-Os clang-20-Os
+r4opt-2024-02-23	R	branch	compute_elp	reed_solomon.c:0	1	clang-20-O3
+r4opt-2024-02-23	R	branch	compute_elp	reed_solomon.c:330	5	clang-18-O1 clang-18-O2 clang-18-O3 clang-20-O1 clang-20-O2
+r4opt-2024-02-23	R	branch	compute_error_values	reed_solomon.c:0	2	clang-18-O3 clang-20-O3
+r4opt-2024-02-23	R	branch	compute_error_values	reed_solomon.c:430	3	clang-18-O1 clang-18-O2 clang-20-O1
+r4opt-2024-02-23	R	branch	compute_error_values	reed_solomon.c:462	2	clang-18-O1 clang-20-O1
+r4opt-2024-02-23	R	branch	compute_z_poly	reed_solomon.c:382	3	clang-20-O1 clang-20-O2 clang-20-O3
+r4opt-2024-02-23	R	branch	find_peaks	reed_muller.c:202	4	gcc-13-O3 gcc-14-O3 gcc-15-O3 gcc-16-O3
+r4opt-2024-02-23	R	branch	find_peaks	reed_muller.c:247	2	clang-18-O1 clang-20-O1
+r4ref-2023-04-30	C	branch	crypto_kem_dec(unsigned char*, unsigned char const*, unsigned char const*)	kem.cpp:151	2	clang-18-Os clang-20-Os
+r4ref-2023-04-30	C	memidx	crypto_kem_dec(unsigned char*, unsigned char const*, unsigned char const*)	kem.cpp:151	2	clang-18-Os clang-20-Os
+r4ref-2023-04-30	D	varlat	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:48	16	gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O1 clang-18-Os clang-20-O1 clang-20-Os
+r4ref-2023-04-30	D	varlat	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:49	25	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	E	branch	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:49	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+r4ref-2023-04-30	E	branch	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:76	8	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	E	memidx	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:64	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+r4ref-2023-04-30	K	branch	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:49	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+r4ref-2023-04-30	K	branch	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:76	8	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	K	memidx	vect_set_random_fixed_weight(shake256incctx*, unsigned long*, unsigned short)	vector.cpp:64	4	clang-18-O2 clang-18-O3 clang-20-O2 clang-20-O3
+r4ref-2023-04-30	M	branch	NTL::BytesFromGF2X(unsigned char*, NTL::GF2X const&, long)	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	M	branch	NTL::GF2X::normalize()	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	M	branch	NTL::add(NTL::GF2X&, NTL::GF2X const&, NTL::GF2X const&)	:	2	clang-18-O1 clang-20-O3
+r4ref-2023-04-30	M	branch	NTL::deg(NTL::GF2X const&)	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	M	branch	NTL::rem(NTL::GF2X&, NTL::GF2X const&, NTL::GF2XModulus const&)	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	M	branch	gf2x_mul_toom	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	M	branch	gf_carryless_mul	gf.cpp:124	2	clang-18-O1 clang-20-O1
+r4ref-2023-04-30	M	branch	gf_carryless_mul	gf.cpp:135	2	clang-18-O1 clang-20-O1
+r4ref-2023-04-30	M	branch	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:41	15	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+r4ref-2023-04-30	M	branch	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:42	15	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+r4ref-2023-04-30	M	branch	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:45	15	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+r4ref-2023-04-30	M	branch	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:47	15	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+r4ref-2023-04-30	M	memidx	NTL::BytesFromGF2X(unsigned char*, NTL::GF2X const&, long)	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	M	memidx	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:45	15	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+r4ref-2023-04-30	M	memidx	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:47	15	gcc-13-O0 gcc-13-O1 gcc-13-O2 gcc-13-O3 gcc-13-Os gcc-15-O0 gcc-15-O1 gcc-15-O2 gcc-15-O3 gcc-15-Os gcc-16-O0 gcc-16-O1 gcc-16-O2 gcc-16-O3 gcc-16-Os
+r4ref-2023-04-30	O	branch	memset	vg_replace_strmem.c:1386	1	clang-18-Os
+r4ref-2023-04-30	O	memidx	?	:	10	clang-18-O0 clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O0 clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	O	memidx	memset	vg_replace_strmem.c:1386	1	clang-18-Os
+r4ref-2023-04-30	O	other	vect_mul(unsigned long*, unsigned long const*, unsigned long const*)	gf2x.cpp:45	1	gcc-16-O1
+r4ref-2023-04-30	R	branch	compute_elp	reed_solomon.cpp:0	1	clang-20-O3
+r4ref-2023-04-30	R	branch	compute_elp	reed_solomon.cpp:204	7	clang-18-O1 clang-18-O2 clang-18-O3 clang-18-Os clang-20-O1 clang-20-O2 clang-20-Os
+r4ref-2023-04-30	R	branch	compute_error_values	reed_solomon.cpp:0	2	clang-18-O3 clang-20-O3
+r4ref-2023-04-30	R	branch	compute_error_values	reed_solomon.cpp:304	3	clang-18-O2 clang-18-Os clang-20-Os
+r4ref-2023-04-30	R	branch	compute_error_values	reed_solomon.cpp:336	2	clang-18-Os clang-20-Os
+r4ref-2023-04-30	R	branch	compute_z_poly	reed_solomon.cpp:256	4	clang-20-O1 clang-20-O2 clang-20-O3 clang-20-Os
+r4ref-2023-04-30	R	branch	find_peaks(short (*) [128])	reed_muller.cpp:155	5	gcc-13-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+r4ref-2023-04-30	R	branch	find_peaks(short (*) [128])	reed_muller.cpp:156	5	gcc-13-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+r4ref-2023-04-30	R	branch	find_peaks(short (*) [128])	reed_muller.cpp:157	5	gcc-13-O0 gcc-15-O0 gcc-16-O0 clang-18-O0 clang-20-O0
+r4ref-2023-04-30	R	branch	find_peaks(short (*) [128])	reed_muller.cpp:160	3	gcc-13-O0 gcc-15-O0 gcc-16-O0

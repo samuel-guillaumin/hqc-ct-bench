@@ -1,0 +1,7 @@
+downloaded (UTC): 2026-12-04T21:49:08Z
+https://sourceware.org/pub/valgrind/valgrind-3.22.0.tar.bz2
+  size: 16565502  sha256: c811db5add2c5f729944caf47c4e7a65dcaabb9461e472b578765dd7bf6d2d4c
+https://sourceware.org/pub/valgrind/valgrind-3.22.0.tar.bz2.asc
+  size: 488  sha256: b41c4d660811d7b9d57579cbbaa1bf63a5ce2fff1dce5651985eab32d70348ca
+https://kyberslash.cr.yp.to/valgrind-varlat-patch-20240730.tar.gz
+  size: 12264  sha256: 612193f7db46308c120f0e5c29c5ed4ff8a27b671fce9191053bc8dc57ea7740

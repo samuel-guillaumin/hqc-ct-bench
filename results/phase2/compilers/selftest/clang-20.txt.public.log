@@ -1,0 +1,15 @@
+==2625== Memcheck, a memory error detector
+==2625== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2625== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2625== Command: /home/user/hqc_build/selftest2/varlat_selftest_clang-20 public 17669
+==2625== 
+r=17285
+==2625== 
+==2625== HEAP SUMMARY:
+==2625==     in use at exit: 0 bytes in 0 blocks
+==2625==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==2625== 
+==2625== All heap blocks were freed -- no leaks are possible
+==2625== 
+==2625== For lists of detected and suppressed errors, rerun with: -s
+==2625== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

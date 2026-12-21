@@ -1,0 +1,6 @@
+﻿hqcv5.1-avx-hqc1       gcc-13-O2      native: 0/20 match  | memcheck: shared_secrets_match=0 | --tool=none: shared_secrets_match=0
+hqcv5.1-avx-hqc1       gcc-15-Os      native: 0/20 match  | memcheck: shared_secrets_match=0 | --tool=none: shared_secrets_match=0
+hqcv5.1-avx-hqc1       gcc-15-spec    native: 20/20 match  | memcheck: shared_secrets_match=1 | --tool=none: shared_secrets_match=1
+hqcv5.1-avx-hqc1       clang-18-O2    native: 20/20 match  | memcheck: shared_secrets_match=1 | --tool=none: shared_secrets_match=1
+r4opt-2024-02-23       gcc-13-O2      native: 1/20 match  | memcheck: shared_secrets_match=0 | --tool=none: shared_secrets_match=0
+r4opt-2024-02-23       gcc-13-O3      native: 20/20 match  | memcheck: shared_secrets_match=1 | --tool=none: shared_secrets_match=1

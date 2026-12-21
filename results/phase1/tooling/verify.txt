@@ -1,0 +1,22 @@
+### gpg: /usr/bin/gpg
+gpg (GnuPG) 2.4.4
+### signature packet (issuer key)
+gpg: directory '/home/user/.gnupg' created
+gpg: keybox '/home/user/.gnupg/pubring.kbx' created
+:signature packet: algo 1, keyid FC57E3CCACD99A78
+	version 4, created 1698773920, md5len 0, sigclass 0x00
+	digest algo 8, begin of digest dc c7
+	hashed subpkt 33 len 21 (issuer fpr v4 12768A96795990107A0D2FDFFC57E3CCACD99A78)
+	hashed subpkt 2 len 4 (sig created 2023-10-31)
+	subpkt 16 len 8 (issuer key ID FC57E3CCACD99A78)
+### patch archive listing
+drwxr-xr-x root/root         0 2024-08-08 19:37 valgrind-varlat-patch-20240730/
+-rw-r--r-- root/root     18092 2024-07-30 08:45 valgrind-varlat-patch-20240730/COPYING.GPL2
+-rw-r--r-- root/root      1517 2024-07-30 08:48 valgrind-varlat-patch-20240730/COPYING.bzip2-1.0.6
+-rw-r--r-- root/root      1290 2024-07-30 08:44 valgrind-varlat-patch-20240730/valgrind-3.22.0-varlat-memcheck-h-only.patch
+-rw-r--r-- root/root     24341 2024-07-30 08:53 valgrind-varlat-patch-20240730/valgrind-3.22.0-varlat.patch
+### extracted to /home/user/hqc_build/varlat-patch-20240730
+/home/user/hqc_build/varlat-patch-20240730/valgrind-varlat-patch-20240730/COPYING.bzip2-1.0.6  1517 bytes  sha256 c72cc9851b1d24cffd0fa6b26bcbe789fcc0236fd5991d83cf4bee4cafe174fa
+/home/user/hqc_build/varlat-patch-20240730/valgrind-varlat-patch-20240730/COPYING.GPL2  18092 bytes  sha256 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+/home/user/hqc_build/varlat-patch-20240730/valgrind-varlat-patch-20240730/valgrind-3.22.0-varlat.patch  24341 bytes  sha256 4b684f1b4a3456dcebea91d6daeb0eebe1e35492753b9412d74385a22c1bc612
+/home/user/hqc_build/varlat-patch-20240730/valgrind-varlat-patch-20240730/valgrind-3.22.0-varlat-memcheck-h-only.patch  1290 bytes  sha256 45308cc255fed4922d8c5a6d15a8b02af4c3993a479b87f2cf8a7eb2935bd515

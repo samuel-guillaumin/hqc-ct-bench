@@ -1,0 +1,50 @@
+﻿=== pqclean-hqc128 clang-18-O1  (run1, run2, run3, bench, phase1)
+  none: 0 stable sites, 0 unstable
+  keygen: 3 stable sites, 0 unstable
+  encaps: 5 stable sites, 0 unstable
+  decaps: 6 stable sites, 2 unstable
+    branch compute_error_values reed_solomon.c:232 [decrypt]  present in: phase1
+    branch compute_error_values reed_solomon.c:264 [decrypt]  present in: phase1
+=== r4opt-2023-04-30 clang-18-Os  (run1, run2, run3, bench, phase1)
+  none: 3 stable sites, 0 unstable
+  keygen: 3 stable sites, 4 unstable
+    branch crypto_kem_dec kem.c:153 [other]  present in: bench
+    memidx crypto_kem_dec kem.c:153 [other]  present in: bench
+    varlat vect_set_random_fixed_weight vector.c:51 [encrypt,keygen]  present in: bench
+    varlat vect_set_random_fixed_weight vector.c:51 [keygen]  present in: run1 run2 run3 phase1
+  encaps: 4 stable sites, 0 unstable
+  decaps: 6 stable sites, 0 unstable
+=== r4opt-2024-02-23 clang-18-Os  (run1, run2, run3, bench, phase1)
+  none: 3 stable sites, 2 unstable
+    branch crypto_kem_dec kem.c:153 [other]  present in: phase1
+    memidx crypto_kem_dec kem.c:153 [other]  present in: phase1
+  keygen: 3 stable sites, 0 unstable
+  encaps: 3 stable sites, 0 unstable
+  decaps: 5 stable sites, 0 unstable
+=== r4ref-2023-04-30 clang-18-O3  (run1, run2, run3, bench, phase1)
+  none: 1 stable sites, 0 unstable
+  keygen: 12 stable sites, 0 unstable
+  encaps: 11 stable sites, 2 unstable
+    memidx ? : [encrypt]  present in: run1 bench phase1
+    memidx ? : [encrypt,other]  present in: run2 run3
+  decaps: 13 stable sites, 5 unstable
+    branch NTL::add(NTL::GF2X&, NTL::GF2X const&, NTL::GF2X const&) : [decrypt]  present in: phase1
+    branch memset vg_replace_strmem.c:1386 [decrypt]  present in: phase1
+    memidx ? : [decrypt,encrypt,other]  present in: run1 run2 run3 bench
+    memidx ? : [decrypt,other]  present in: phase1
+    memidx memset vg_replace_strmem.c:1386 [decrypt]  present in: phase1
+=== r4ref-2023-04-30 clang-18-Os  (run1, run2, run3, bench, phase1)
+  none: 1 stable sites, 0 unstable
+  keygen: 11 stable sites, 0 unstable
+  encaps: 10 stable sites, 2 unstable
+    memidx ? : [encrypt]  present in: run2 run3
+    memidx ? : [encrypt,other]  present in: run1 bench phase1
+  decaps: 14 stable sites, 8 unstable
+    branch NTL::rem(NTL::GF2X&, NTL::GF2X const&, NTL::GF2XModulus const&) : [decrypt,encrypt]  present in: run1 run2 run3 bench
+    branch NTL::rem(NTL::GF2X&, NTL::GF2X const&, NTL::GF2XModulus const&) : [encrypt]  present in: phase1
+    branch memset vg_replace_strmem.c:1386 [decrypt,encrypt]  present in: bench
+    branch memset vg_replace_strmem.c:1386 [encrypt]  present in: run3
+    memidx ? : [decrypt,encrypt,other]  present in: run1 run2 run3 bench
+    memidx ? : [decrypt,other]  present in: phase1
+    memidx memset vg_replace_strmem.c:1386 [decrypt,encrypt]  present in: bench
+    memidx memset vg_replace_strmem.c:1386 [encrypt]  present in: run3

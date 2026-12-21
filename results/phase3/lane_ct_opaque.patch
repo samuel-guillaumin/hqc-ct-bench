@@ -1,0 +1,12 @@
+--- a/src/x86_64/avx256/reed_muller.c
++++ b/src/x86_64/avx256/reed_muller.c
+@@ -231,7 +231,8 @@
+     uint16_t lanes[16];
+     _mm256_storeu_si256((__m256i *)lanes, tmp);
+     for (uint32_t i = 0; i < 16; i++) {
+-        int32_t message_mask = (-(int32_t)(i == message % 16)) >> (sizeof(int32_t) * 8 - 1);
++        int32_t CT_VOLATILE message_mask = (-(int32_t)(i == message % 16)) >> (sizeof(int32_t) * 8 - 1);
++        CT_OPAQUE(message_mask);
+         result |= message_mask & lanes[i];
+     }
+     message |= (0x8000 & ~result) >> 8;

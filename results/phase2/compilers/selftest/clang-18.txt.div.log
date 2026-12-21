@@ -1,0 +1,19 @@
+==2210== Memcheck, a memory error detector
+==2210== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2210== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2210== Command: /home/user/hqc_build/selftest2/varlat_selftest_clang-18 div 17669
+==2210== 
+==2210== Variable-latency instruction operand of size 8 is secret/uninitialised
+==2210==    at 0x109330: main (varlat_selftest.c:39)
+==2210== 
+r=17285
+==2210== 
+==2210== HEAP SUMMARY:
+==2210==     in use at exit: 0 bytes in 0 blocks
+==2210==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==2210== 
+==2210== All heap blocks were freed -- no leaks are possible
+==2210== 
+==2210== Use --track-origins=yes to see where uninitialised values come from
+==2210== For lists of detected and suppressed errors, rerun with: -s
+==2210== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

@@ -1,0 +1,18 @@
+date (UTC): 2026-12-04T23:01:17Z
+cpu:  AMD Ryzen 7 5700X 8-Core Processor
+compiler: gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+valgrind: /home/user/opt/valgrind-3.22.0-varlat/bin/valgrind (valgrind-3.22.0) + KyberSlash varlat patch 20240730
+target: hqcv5.1-ref-hqc1  optset: O3  extra defs: none
+build: gcc-13 -O3 -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include  -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/lib/fips202 -o /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/gcc-13-O3/harness /mnt/c/Users/user/Desktop/hqc_crypto/tools/harness/ct_kem_harness.c /home/user/hqc_build/src/hqc-v5.1.0/src/common/code.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/common/crypto_memset.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-kem.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/common/symmetric.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf2x.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/hqc.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/parsing.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_solomon.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c  /home/user/hqc_build/src/hqc-v5.1.0/lib/fips202/fips202.c -Wl,--wrap=hash_i -Wl,--wrap=hqc_pke_keygen
+f0a1eb71175cf5bdffcdf0b08e2b63b90d35ea406049b0908bcafd203a0524ba  /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/gcc-13-O3/harness
+seconds: build=5 valgrind=9

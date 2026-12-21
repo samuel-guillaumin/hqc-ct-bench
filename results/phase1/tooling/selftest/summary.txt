@@ -1,0 +1,6 @@
+patched  div     exit=1  Variable-latency instruction operand of size 8 is secret/u
+patched  public  exit=0  
+patched  branch  exit=1  Conditional jump or move depe
+distro   div     exit=0  
+distro   public  exit=0  
+distro   branch  exit=1  Conditional jump or move depe

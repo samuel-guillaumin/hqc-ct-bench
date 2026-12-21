@@ -1,0 +1,1122 @@
+=================== CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+project(hqc VERSION 1.0 LANGUAGES C CXX)
+
+# Enable testing & export compile commands
+enable_testing()
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# -----------------------------------------------------------------------------
+# ARCHITECTURE SELECTION
+# -----------------------------------------------------------------------------
+set(HQC_ARCH "ref" CACHE STRING "Choose implementation: ref or x86_64")
+set_property(CACHE HQC_ARCH PROPERTY STRINGS ref x86_64)
+if(NOT HQC_ARCH STREQUAL "ref" AND NOT HQC_ARCH STREQUAL "x86_64")
+    message(FATAL_ERROR "HQC_ARCH must be 'ref' or 'x86_64'")
+endif()
+
+# -----------------------------------------------------------------------------
+# COMPILE-TIME MACROS
+# -----------------------------------------------------------------------------
+if(HQC_ARCH STREQUAL "ref")
+    add_compile_definitions(HQC_ARCH_REF=1)
+else()
+    add_compile_definitions(HQC_ARCH_X86_64=1)
+    add_compile_definitions(HQC_ARCH_X86_64_AVX256=1)
+endif()
+
+# -----------------------------------------------------------------------------
+# WARNING & OPTIMIZATION FLAGS (always on)
+# -----------------------------------------------------------------------------
+set(HQC_C_FLAGS
+        -Wall -Werror -Wextra -Wmissing-prototypes -Wpedantic -Wredundant-decls
+)
+
+# -----------------------------------------------------------------------------
+# ARCH-SPECIFIC OPTIMIZATIONS
+# -----------------------------------------------------------------------------
+if(HQC_ARCH STREQUAL "x86_64")
+    if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+        list(APPEND HQC_C_FLAGS
+                -funroll-loops
+                -mavx -mavx2 -mbmi -mpclmul
+        )
+    else()
+        list(APPEND HQC_C_FLAGS
+                -funroll-all-loops -mavx -mavx2 -mbmi -mpclmul
+        )
+    endif()
+endif()
+
+# -----------------------------------------------------------------------------
+# C STANDARD & SANITIZERS
+# -----------------------------------------------------------------------------
+set(HQC_C_STANDARD "99" CACHE STRING "Select a C standard")
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_STANDARD ${HQC_C_STANDARD})
+
+# Default build-type based optimization
+if(CMAKE_BUILD_TYPE MATCHES Debug)
+    list(APPEND HQC_C_FLAGS -O0)
+else()
+    list(APPEND HQC_C_FLAGS -O3)
+endif()
+
+set(HQC_SANITIZER "NONE" CACHE STRING "Select a sanitizer: NONE, ASAN, LSAN, MSAN, UBSAN")
+mark_as_advanced(HQC_SANITIZER)
+option(CLANG_FORMAT_ARCH "" "If non-empty, only format files under src/<this>; e.g. ref or x86_64")
+option(HQC_BUILD_TOOLS "Build developer tools under tools/" OFF)
+
+if(HQC_SANITIZER STREQUAL "ASAN")
+    list(REMOVE_ITEM HQC_C_FLAGS -O3 -O0)
+    list(APPEND HQC_C_FLAGS -O1 -g -fsanitize=address -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address)
+elseif(HQC_SANITIZER STREQUAL "LSAN")
+    list(REMOVE_ITEM HQC_C_FLAGS -O3 -O0)
+    list(APPEND HQC_C_FLAGS -O1 -g -fsanitize=leak -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=leak)
+elseif(HQC_SANITIZER STREQUAL "MSAN")
+    list(REMOVE_ITEM HQC_C_FLAGS -O3 -O0)
+    list(APPEND HQC_C_FLAGS -O1 -g -fsanitize=memory -fsanitize-memory-track-origins=2)
+    add_link_options(-fsanitize=memory)
+elseif(HQC_SANITIZER STREQUAL "UBSAN")
+    list(REMOVE_ITEM HQC_C_FLAGS -O3 -O0)
+    list(APPEND HQC_C_FLAGS -O1 -g -fsanitize=undefined)
+    add_link_options(-fsanitize=undefined)
+endif()
+
+foreach(hqc_c_flag IN LISTS HQC_C_FLAGS)
+    add_compile_options($<$<COMPILE_LANGUAGE:C>:${hqc_c_flag}>)
+endforeach()
+
+# -----------------------------------------------------------------------------
+# BUILD SUBDIRECTORIES
+# -----------------------------------------------------------------------------
+set(VARIANTS hqc-1 hqc-3 hqc-5)
+
+add_subdirectory(lib)
+add_subdirectory(src)
+add_subdirectory(tests)
+if(HQC_BUILD_TOOLS)
+    add_subdirectory(tools)
+endif()
+
+# -----------------------------------------------------------------------------
+# FORMAT, STATIC ANALYSIS, PACKAGING
+# -----------------------------------------------------------------------------
+find_program(CLANG_FORMAT_EXE NAMES clang-format-18 clang-format)
+if(CLANG_FORMAT_EXE)
+    file(GLOB_RECURSE ALL_SRC
+            src/*.c src/*.h
+            lib/*.c lib/*.h
+            tests/*.c tests/*.h tests/*.cpp
+    )
+    list(FILTER ALL_SRC EXCLUDE REGEX ".*/parameters\\.h$")
+    if(CLANG_FORMAT_ARCH)
+        list(FILTER ALL_SRC INCLUDE REGEX ".*/src/${CLANG_FORMAT_ARCH}/.*")
+    endif()
+    add_custom_target(check-format
+            COMMAND ${CLANG_FORMAT_EXE} --dry-run --Werror --style=file ${ALL_SRC}
+            COMMENT "Checking formatting with ${CLANG_FORMAT_EXE}"
+    )
+    add_custom_target(clang-format
+            COMMAND ${CLANG_FORMAT_EXE} -i --style=file ${ALL_SRC}
+            COMMENT "Reformatting all sources with ${CLANG_FORMAT_EXE}"
+    )
+endif()
+
+find_program(CPPCHECK_EXE NAMES cppcheck)
+if(CPPCHECK_EXE)
+    file(GLOB_RECURSE CPPCHECK_SRCS
+            src/*.c src/*.h
+            lib/*.c lib/*.h
+            tests/*.c tests/*.h tests/*.cpp
+    )
+    add_custom_target(cppcheck
+            COMMAND ${CPPCHECK_EXE}
+            --project=${CMAKE_BINARY_DIR}/compile_commands.json
+            --enable=all
+            --inconclusive
+            --suppress=missingIncludeSystem
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+            COMMENT "Running cppcheck via compile_commands.json"
+            VERBATIM
+    )
+endif()
+
+if(EXISTS "${CMAKE_SOURCE_DIR}/packaging/build_nist_release.sh")
+    add_custom_target(package-release
+            COMMAND bash "${CMAKE_SOURCE_DIR}/packaging/build_nist_release.sh"
+            WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+            COMMENT "Assembling NIST Release under packaging/Release"
+    )
+endif()
+=================== lib/CMakeLists.txt
+# lib/CMakeLists.txt
+# Build all third-party libraries in lib/
+
+# FIPS202 implementation
+file(GLOB FIPS202_SRCS
+        "${CMAKE_CURRENT_SOURCE_DIR}/fips202/fips202.c"
+)
+add_library(fips202 STATIC ${FIPS202_SRCS})
+
+target_include_directories(fips202 PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/fips202
+)
+=================== packaging/build_nist_release.sh
+#!/usr/bin/env bash
+# packaging/build_nist_release.sh
+# Assemble NIST‐style release under <repo-root>/build-package:
+#  - Reference_Implementation/{hqc-1,hqc-3,hqc-5}
+#  - Optimized_Implementation/{hqc-1,hqc-3,hqc-5} (only AVX256)
+#  - KATs (ref → Reference_Implementation, avx256 → Optimized_Implementation)
+#  - Supporting_Documentation placeholder
+#  - …and all the docs, sources, Makefiles, LICENSE, libs, helpers, etc.
+
+set -euo pipefail
+shopt -s nullglob
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$SCRIPT_DIR/.."
+UTILS_DIR="$SCRIPT_DIR/utils"
+DIST_DIR="$REPO_ROOT/build-package"
+
+# Clean previous release
+if [ -d "$DIST_DIR" ]; then
+  echo "Removing existing $DIST_DIR/"
+  rm -rf "$DIST_DIR"
+fi
+
+# Create top‐level
+mkdir -p \
+  "$DIST_DIR" \
+  "$DIST_DIR/Reference_Implementation" \
+  "$DIST_DIR/Optimized_Implementation" \
+  "$DIST_DIR/KATs" \
+  "$DIST_DIR/Supporting_Documentation"
+
+# Copy top‐level README if present
+[ -f "$UTILS_DIR/README" ] && cp "$UTILS_DIR/README" "$DIST_DIR/README"
+
+# Copy CHANGELOG if present
+[ -f "$UTILS_DIR/CHANGELOG.md" ] && cp "$UTILS_DIR/CHANGELOG.md" "$DIST_DIR/CHANGELOG.md"
+
+VARIANTS=(hqc-1 hqc-3 hqc-5)
+
+generate_impl() {
+  local ARCH="$1"         # for docs: "ref" or "x86_64"
+  local SRC_ARCH="$2"     # where to pull code: "ref" or "x86_64"
+  local OUT_DIR="$3"      # "Reference_Implementation" or "Optimized_Implementation"
+  local README_IN="$4"
+  local MAKEFILE_IN="$5"
+  local MICRO_ARCH="${6-}"  # e.g. "avx256" for optimized
+
+  echo "=== Populating $OUT_DIR ==="
+  [ -f "$UTILS_DIR/$README_IN" ] && cp "$UTILS_DIR/$README_IN" "$DIST_DIR/$OUT_DIR/README"
+
+  for VAR in "${VARIANTS[@]}"; do
+    NUM=${VAR#hqc-}
+    DST="$DIST_DIR/$OUT_DIR/$VAR"
+    mkdir -p "$DST/doc" "$DST/src" "$DST/lib"
+
+    # Documentation + Doxygen
+    cp "$UTILS_DIR/docs/biblio.bib"           "$DST/doc/"
+    cp "$UTILS_DIR/docs/$ARCH/main_page.txt"  "$DST/doc/"
+    cp "$UTILS_DIR/doxygen/doxygen.conf"      "$DST/"
+
+    # Makefile → replace xxx with variant number
+    cp "$UTILS_DIR/make/$MAKEFILE_IN" "$DST/Makefile"
+    chmod +x "$DST/Makefile"
+    sed -i "s/xxx/$NUM/g" "$DST/Makefile"
+
+    # 1) common code
+    cp "$REPO_ROOT/src/common/"*.c "$REPO_ROOT/src/common/"*.h "$DST/src/"
+
+    # 2) exactly one hqc-kem.h for this VAR
+    cp "$REPO_ROOT/src/common/$VAR/hqc-kem.h" "$DST/src/"
+
+    if [ "$SRC_ARCH" = "ref" ]; then
+      # reference: core + per-variant
+      cp "$REPO_ROOT/src/ref/"*.c "$REPO_ROOT/src/ref/"*.h "$DST/src/"
+      cp "$REPO_ROOT/src/ref/$VAR/"* "$DST/src/"
+    else
+      # optimized: x86_64/common + micro-arch + per-variant
+      cp "$REPO_ROOT/src/x86_64/common/"*.c "$REPO_ROOT/src/x86_64/common/"*.h "$DST/src/"
+      cp "$REPO_ROOT/src/x86_64/common/$VAR/"* "$DST/src/"
+      cp "$REPO_ROOT/src/x86_64/$MICRO_ARCH/"*.c "$REPO_ROOT/src/x86_64/$MICRO_ARCH/"*.h "$DST/src/"
+      cp "$REPO_ROOT/src/x86_64/$MICRO_ARCH/$VAR/"* "$DST/src/"
+    fi
+
+    # helpers, license, libs
+    cp "$UTILS_DIR/helpers/main_hqc.c" "$DST/src/"
+    cp "$UTILS_DIR/helpers/main_kat.c" "$DST/src/"
+    [ -f "$REPO_ROOT/LICENSE" ] && cp "$REPO_ROOT/LICENSE" "$DST/"
+    for entry in "$REPO_ROOT/lib/"*; do
+      [[ $(basename "$entry") != CMakeLists.txt ]] && cp -r "$entry" "$DST/lib/"
+    done
+  done
+}
+
+# Build Reference (full ref)
+generate_impl ref  ref    Reference_Implementation  README_ref    Makefile_ref
+
+# Build Optimized (only AVX256)
+generate_impl x86_64 x86_64 Optimized_Implementation README_x86_64 Makefile_x86_64 avx256
+
+# Copy KATs
+echo "Copying KATs…"
+rm -rf "$DIST_DIR/KATs"
+mkdir -p \
+  "$DIST_DIR/KATs/Reference_Implementation" \
+  "$DIST_DIR/KATs/Optimized_Implementation"
+
+cp -r "$REPO_ROOT/kats/ref/"*            "$DIST_DIR/KATs/Reference_Implementation/"
+cp -r "$REPO_ROOT/kats/x86_64/avx256/"*  "$DIST_DIR/KATs/Optimized_Implementation/"
+
+echo "Release assembled in $DIST_DIR/"
+=================== packaging/utils/make/Makefile_ref
+CC:=gcc
+
+CFLAGS:=-O3 -std=c99 -funroll-all-loops -pedantic -Wall -Wextra
+
+SHA3_SRC:=lib/fips202/fips202.c
+SHA3_INCLUDE:=-I lib/fips202
+RNG_SRC:=lib/nist-rng/rng.c
+RNG_INCLUDE:=-I lib/nist-rng
+RNG_CFLAGS:=-Wno-sign-compare -Wno-error=sign-compare
+KAT_CFLAGS:=-Wno-unused-result -Wno-error=unused-result
+
+SRC:=src/
+INCLUDE:=-I src
+LIB:=$(SHA3_INCLUDE) $(RNG_INCLUDE)
+
+MAIN_HQC:=src/main_hqc.c
+MAIN_KAT:=src/main_kat.c
+
+HQC_OBJS:=vector.o reed_muller.o reed_solomon.o fft.o gf.o gf2x.o code.o parsing.o hqc.o hqc-kem.o symmetric.o crypto_memset.o rng.o
+HQC_OBJS_VERBOSE:=vector.o reed_muller.o reed_solomon-verbose.o fft.o gf.o gf2x.o code-verbose.o parsing.o hqc-verbose.o hqc-kem-verbose.o symmetric.o crypto_memset.o rng.o
+LIB_OBJS:= fips202.o
+
+BIN:=bin
+BUILD:=bin/build
+
+folders:
+	@/bin/echo -e "\n### Creating folders"
+	mkdir -p $(BUILD)
+
+fips202.o: | folders
+	@/bin/echo -e "\n### Compiling fips202"
+	$(CC) $(CFLAGS) -c $(SHA3_SRC) $(SHA3_INCLUDE) -o $(BUILD)/$@
+
+rng.o: | folders
+	@/bin/echo -e "\n### Compiling rng"
+	$(CC) $(CFLAGS) $(RNG_CFLAGS) -c $(RNG_SRC) $(LIB) -o $(BUILD)/$@
+
+%.o: $(SRC)/%.c | folders
+	@/bin/echo -e "\n### Compiling $@"
+	$(CC) $(CFLAGS) -c $< $(INCLUDE) $(LIB) -o $(BUILD)/$@
+
+%-verbose.o: $(SRC)/%.c | folders
+	@/bin/echo -e "\n### Compiling $@ (verbose mode)"
+	$(CC) $(CFLAGS) -c $< $(INCLUDE) $(LIB) -D VERBOSE -o $(BUILD)/$@
+
+hqc-xxx: $(HQC_OBJS) $(LIB_OBJS) | folders
+	@/bin/echo -e "\n### Compiling hqc-xxx"
+	$(CC) $(CFLAGS) $(MAIN_HQC) $(addprefix $(BUILD)/, $^) $(INCLUDE) $(LIB) -lcrypto -o $(BIN)/$@
+
+hqc-xxx-kat: $(HQC_OBJS) $(LIB_OBJS) | folders
+	@/bin/echo -e "\n### Compiling hqc-xxx KAT"
+	$(CC) $(CFLAGS) $(KAT_CFLAGS) $(MAIN_KAT) $(addprefix $(BUILD)/, $^) $(INCLUDE) $(LIB) -lcrypto -o $(BIN)/$@
+
+hqc-xxx-verbose: $(HQC_OBJS_VERBOSE) $(LIB_OBJS) | folders
+	@/bin/echo -e "\n### Compiling hqc-xxx (verbose mode)"
+	$(CC) $(CFLAGS) $(MAIN_HQC) $(addprefix $(BUILD)/, $^) $(INCLUDE) $(LIB) -D VERBOSE -lcrypto -o $(BIN)/$@
+
+
+clean:
+	rm -f PQCkemKAT_*
+	rm -f vgcore.*
+	rm -rf ./bin
+=================== packaging/utils/make/Makefile_x86_64
+CC:=gcc
+
+CFLAGS:=-O3 -std=c99 -funroll-all-loops -mavx -mavx2 -mpclmul -pedantic -Wall -Wextra
+
+SHA3_SRC:=lib/fips202/fips202.c
+SHA3_INCLUDE:=-I lib/fips202
+RNG_SRC:=lib/nist-rng/rng.c
+RNG_INCLUDE:=-I lib/nist-rng
+RNG_CFLAGS:=-Wno-sign-compare -Wno-error=sign-compare
+KAT_CFLAGS:=-Wno-unused-result -Wno-error=unused-result
+
+SRC:=src/
+INCLUDE:=-I src
+LIB:=$(SHA3_INCLUDE) $(RNG_INCLUDE)
+
+MAIN_HQC:=src/main_hqc.c
+MAIN_KAT:=src/main_kat.c
+
+HQC_OBJS:=vector.o reed_muller.o reed_solomon.o fft.o gf.o gf2x.o code.o parsing.o hqc.o hqc-kem.o symmetric.o crypto_memset.o rng.o
+HQC_OBJS_VERBOSE:=vector.o reed_muller.o reed_solomon-verbose.o fft.o gf.o gf2x.o code-verbose.o parsing.o hqc-verbose.o hqc-kem-verbose.o symmetric.o crypto_memset.o rng.o
+LIB_OBJS:= fips202.o
+
+BIN:=bin
+BUILD:=bin/build
+
+folders:
+	@/bin/echo -e "\n### Creating folders"
+	mkdir -p $(BUILD)
+
+fips202.o: | folders
+	@/bin/echo -e "\n### Compiling fips202"
+	$(CC) $(CFLAGS) -c $(SHA3_SRC) $(SHA3_INCLUDE) -o $(BUILD)/$@
+
+rng.o: | folders
+	@/bin/echo -e "\n### Compiling rng"
+	$(CC) $(CFLAGS) $(RNG_CFLAGS) -c $(RNG_SRC) $(LIB) -o $(BUILD)/$@
+
+%.o: $(SRC)/%.c | folders
+	@/bin/echo -e "\n### Compiling $@"
+	$(CC) $(CFLAGS) -c $< $(INCLUDE) $(LIB) -o $(BUILD)/$@
+
+%-verbose.o: $(SRC)/%.c | folders
+	@/bin/echo -e "\n### Compiling $@ (verbose mode)"
+	$(CC) $(CFLAGS) -c $< $(INCLUDE) $(LIB) -D VERBOSE -o $(BUILD)/$@
+
+hqc-xxx: $(HQC_OBJS) $(LIB_OBJS) | folders
+	@/bin/echo -e "\n### Compiling hqc-xxx"
+	$(CC) $(CFLAGS) $(MAIN_HQC) $(addprefix $(BUILD)/, $^) $(INCLUDE) $(LIB) -lcrypto -o $(BIN)/$@
+
+hqc-xxx-kat: $(HQC_OBJS) $(LIB_OBJS) | folders
+	@/bin/echo -e "\n### Compiling hqc-xxx KAT"
+	$(CC) $(CFLAGS) $(KAT_CFLAGS) $(MAIN_KAT) $(addprefix $(BUILD)/, $^) $(INCLUDE) $(LIB) -lcrypto -o $(BIN)/$@
+
+hqc-xxx-verbose: $(HQC_OBJS_VERBOSE) $(LIB_OBJS) | folders
+	@/bin/echo -e "\n### Compiling hqc-xxx (verbose mode)"
+	$(CC) $(CFLAGS) $(MAIN_HQC) $(addprefix $(BUILD)/, $^) $(INCLUDE) $(LIB) -D VERBOSE -lcrypto -o $(BIN)/$@
+
+
+clean:
+	rm -f PQCkemKAT_*
+	rm -f vgcore.*
+	rm -rf ./bin
+=================== src/CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+project(hqc-src C)
+
+# List of HQC parameter variants
+set(VARIANTS "hqc-1;hqc-3;hqc-5" CACHE INTERNAL "List of variants")
+
+# 1) cross-arch common sources
+file(GLOB COMMON_SOURCES
+        "${CMAKE_SOURCE_DIR}/src/common/*.c"
+)
+
+# 2) arch-common: shared across variants (top-level .c)
+if(HQC_ARCH STREQUAL "ref")
+    set(ARCH_COMMON_DIR "${CMAKE_SOURCE_DIR}/src/ref")
+else()
+    set(ARCH_COMMON_DIR "${CMAKE_SOURCE_DIR}/src/x86_64/common")
+endif()
+file(GLOB ARCH_COMMON_TOP_SOURCES
+        "${ARCH_COMMON_DIR}/*.c"
+)
+
+# 3) arch-specific implementation sources
+if(HQC_ARCH STREQUAL "ref")
+    set(PLATFORM_DIR "${CMAKE_SOURCE_DIR}/src/ref")
+else()
+    set(PLATFORM_DIR "${CMAKE_SOURCE_DIR}/src/x86_64/${HQC_X86_IMPL}")
+endif()
+file(GLOB PLATFORM_SOURCES
+        "${PLATFORM_DIR}/*.c"
+)
+
+# 4) build one static library per variant
+foreach(var IN LISTS VARIANTS)
+    string(REPLACE "-" "_" safe ${var})
+
+    if(HQC_ARCH STREQUAL "ref")
+        set(VAR_DIR "${CMAKE_SOURCE_DIR}/src/ref/${var}")
+    else()
+        set(VAR_DIR "${CMAKE_SOURCE_DIR}/src/x86_64/${HQC_X86_IMPL}/${var}")
+    endif()
+    file(GLOB VARIANT_SOURCES
+            "${VAR_DIR}/*.c"
+    )
+
+    file(GLOB ARCH_COMMON_VARIANT_SOURCES
+            "${ARCH_COMMON_DIR}/${var}/*.c"
+    )
+
+    add_library(${safe}_${HQC_ARCH} STATIC
+            ${COMMON_SOURCES}
+            ${ARCH_COMMON_TOP_SOURCES}
+            ${ARCH_COMMON_VARIANT_SOURCES}
+            ${PLATFORM_SOURCES}
+            ${VARIANT_SOURCES}
+    )
+
+    target_include_directories(${safe}_${HQC_ARCH} PUBLIC
+            "${CMAKE_SOURCE_DIR}/src/common"
+            "${CMAKE_SOURCE_DIR}/src/common/${var}"
+            "${ARCH_COMMON_DIR}"
+            "${ARCH_COMMON_DIR}/${var}"
+            "${PLATFORM_DIR}"
+            "${VAR_DIR}"
+            "${CMAKE_SOURCE_DIR}/lib/fips202"
+    )
+
+    target_link_libraries(${safe}_${HQC_ARCH} PUBLIC
+            fips202
+    )
+endforeach()
+=================== tests/CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+include(CTest)
+
+# Must be passed in from top-level
+if(NOT DEFINED HQC_ARCH)
+    message(FATAL_ERROR "HQC_ARCH must be set (ref or x86_64)")
+endif()
+
+# -------------------------
+# external MUnit framework
+# -------------------------
+add_library(munit STATIC
+    ${CMAKE_SOURCE_DIR}/tests/external/munit/munit.c
+)
+target_include_directories(munit PUBLIC
+    ${CMAKE_SOURCE_DIR}/tests/external/munit
+)
+
+# Force C11 for munit (to support _Atomic) and disable extensions
+set_target_properties(munit PROPERTIES
+    C_STANDARD           11
+    C_STANDARD_REQUIRED  ON
+    C_EXTENSIONS         OFF
+)
+
+# Disable warnings-as-errors and specific warnings in munit
+target_compile_options(munit PRIVATE
+    -Wno-error
+    -Wno-newline-eof
+    $<$<C_COMPILER_ID:Clang>:-Wno-c11-extensions>
+    $<$<C_COMPILER_ID:GNU>:-Wno-gnu>
+)
+
+set(VARIANTS "hqc-1;hqc-3;hqc-5" CACHE INTERNAL "List of HQC variants")
+
+# Where KAT diffs and verbose outputs go
+set(TEST_OUTPUT_DIR "${CMAKE_BINARY_DIR}/test_outputs")
+file(MAKE_DIRECTORY "${TEST_OUTPUT_DIR}")
+
+add_subdirectory(unit)
+add_subdirectory(api)
+add_subdirectory(kats)
+add_subdirectory(bench)
+=================== tests/api/CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+include(CTest)
+
+file(GLOB API_TEST_SRCS
+        "${CMAKE_CURRENT_SOURCE_DIR}/test_*.c"
+)
+
+set(API_MAIN_SRC "${CMAKE_CURRENT_SOURCE_DIR}/tests_main.c")
+set(TEST_RANDOMBYTES_SRC "${CMAKE_SOURCE_DIR}/tests/common/randombytes.c")
+
+foreach(variant IN LISTS VARIANTS)
+    string(REPLACE "-" "_" safe_var ${variant})
+    set(exe "test_api_${safe_var}")
+
+    add_executable(${exe}
+            ${API_MAIN_SRC}
+            ${API_TEST_SRCS}
+            ${TEST_RANDOMBYTES_SRC}
+    )
+
+    target_link_libraries(${exe} PRIVATE
+            munit
+            ${safe_var}_${HQC_ARCH}
+            fips202
+    )
+
+    target_compile_definitions(${exe} PRIVATE
+            $<$<STREQUAL:${HQC_ARCH},x86_64>:AVX2_MODE>
+            $<$<NOT:$<STREQUAL:${HQC_ARCH},x86_64>>:REF_MODE>
+    )
+
+    target_include_directories(${exe} PRIVATE
+            ${CMAKE_SOURCE_DIR}/src/common
+            ${CMAKE_SOURCE_DIR}/src/${HQC_ARCH}/${variant}
+            ${CMAKE_SOURCE_DIR}/lib/fips202
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_SOURCE_DIR}/tests
+            ${CMAKE_SOURCE_DIR}/tests/external/munit
+    )
+
+    add_test(NAME ${exe} COMMAND ${exe})
+    set_tests_properties(${exe} PROPERTIES LABELS "api")
+endforeach()
+=================== tests/bench/CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+include(CTest)
+
+file(GLOB BENCH_SRCS CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmark_*.c"
+)
+set(TEST_RANDOMBYTES_SRC "${CMAKE_SOURCE_DIR}/tests/common/randombytes.c")
+
+foreach(variant IN LISTS VARIANTS)
+    string(REPLACE "-" "_" safe_var ${variant})
+
+    foreach(src IN LISTS BENCH_SRCS)
+        get_filename_component(name ${src} NAME_WE)
+        set(exe "${name}_${safe_var}")
+
+        add_executable(${exe} ${src} ${TEST_RANDOMBYTES_SRC})
+        target_link_libraries(${exe} PRIVATE
+                ${safe_var}_${HQC_ARCH}
+                fips202
+        )
+        target_compile_definitions(${exe} PRIVATE
+                $<$<STREQUAL:${HQC_ARCH},x86_64>:AVX2_MODE>
+                $<$<NOT:$<STREQUAL:${HQC_ARCH},x86_64>>:REF_MODE>
+        )
+        target_include_directories(${exe} PRIVATE
+                ${CMAKE_SOURCE_DIR}/tests/bench
+                ${CMAKE_SOURCE_DIR}/src/common
+                ${CMAKE_SOURCE_DIR}/src/${HQC_ARCH}/${variant}
+                ${CMAKE_SOURCE_DIR}/lib/fips202
+        )
+
+    endforeach()
+endforeach()
+=================== tests/kats/CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+include(CTest)
+
+if(NOT DEFINED HQC_ARCH)
+    message(FATAL_ERROR "HQC_ARCH must be set (ref or x86_64)")
+endif()
+
+find_package(OpenSSL REQUIRED)
+
+set(TEST_OUTPUT_DIR "${CMAKE_BINARY_DIR}/test_outputs")
+file(MAKE_DIRECTORY "${TEST_OUTPUT_DIR}")
+
+set(NIST_RNG_SRC "${CMAKE_SOURCE_DIR}/lib/nist-rng/rng.c")
+set_source_files_properties(${NIST_RNG_SRC} PROPERTIES
+        COMPILE_OPTIONS "-Wno-error=sign-compare;-Wno-sign-compare"
+)
+
+if(HQC_ARCH STREQUAL "x86_64")
+    set(IMPL_DIR        "${CMAKE_SOURCE_DIR}/src/${HQC_ARCH}/${HQC_X86_IMPL}")
+    set(ARCH_COMMON_DIR "${CMAKE_SOURCE_DIR}/src/${HQC_ARCH}/common")
+    set(KAT_GOLD_DIR    "${CMAKE_SOURCE_DIR}/kats/${HQC_ARCH}/${HQC_X86_IMPL}")
+    set(IMD_GOLD_DIR    "${CMAKE_SOURCE_DIR}/kats/${HQC_ARCH}/${HQC_X86_IMPL}")
+else()
+    set(IMPL_DIR        "${CMAKE_SOURCE_DIR}/src/ref")
+    set(ARCH_COMMON_DIR "${CMAKE_SOURCE_DIR}/src/ref")
+    set(KAT_GOLD_DIR    "${CMAKE_SOURCE_DIR}/kats/${HQC_ARCH}")
+    set(IMD_GOLD_DIR    "${CMAKE_SOURCE_DIR}/kats/${HQC_ARCH}")
+endif()
+
+file(GLOB KAT_SRCS
+        "${CMAKE_CURRENT_SOURCE_DIR}/test_kat.c"
+)
+file(GLOB IMD_SRCS
+        "${CMAKE_CURRENT_SOURCE_DIR}/test_intermediates_values.c"
+)
+
+foreach(variant IN LISTS VARIANTS)
+    string(REPLACE "-" "_" safe_var ${variant})
+
+    #─────────────────────────────────────────────────────
+    # 1) KAT tests
+    #─────────────────────────────────────────────────────
+    foreach(src IN LISTS KAT_SRCS)
+        get_filename_component(name ${src} NAME_WE)
+        set(exe "${name}_${safe_var}")
+
+        file(GLOB COMMON_SRCS
+                "${CMAKE_SOURCE_DIR}/src/common/*.c"
+                "${CMAKE_SOURCE_DIR}/src/common/*/*.c"
+        )
+        list(FILTER COMMON_SRCS EXCLUDE REGEX ".*/randombytes\\.c$")
+        list(APPEND COMMON_SRCS "${NIST_RNG_SRC}")
+
+        file(GLOB IMPL_SRCS
+                "${IMPL_DIR}/*.c"
+        )
+        file(GLOB ARCH_COMMON_SRCS
+                "${ARCH_COMMON_DIR}/*.c"
+                "${ARCH_COMMON_DIR}/${variant}/*.c"
+        )
+        file(GLOB VARIANT_SRCS
+                "${IMPL_DIR}/${variant}/*.c"
+                "${IMPL_DIR}/${variant}/*/*.c"
+        )
+
+        add_executable(${exe}
+                ${src}
+                ${COMMON_SRCS}
+                ${ARCH_COMMON_SRCS}
+                ${IMPL_SRCS}
+                ${VARIANT_SRCS}
+        )
+        target_compile_options(${exe} PRIVATE
+                -Wno-unused-result
+                -Wno-error=unused-result
+                -Wno-missing-prototypes
+        )
+        target_link_libraries(${exe} PRIVATE fips202 OpenSSL::Crypto)
+        target_compile_definitions(${exe} PRIVATE
+                $<$<STREQUAL:${HQC_ARCH},ref>:REF_MODE>
+                $<$<AND:$<STREQUAL:${HQC_ARCH},x86_64>,$<STREQUAL:${HQC_X86_IMPL},avx256>>:AVX2_MODE>
+        )
+        target_include_directories(${exe} PRIVATE
+                ${CMAKE_SOURCE_DIR}/tests/kats
+                ${CMAKE_SOURCE_DIR}/src/common
+                ${CMAKE_SOURCE_DIR}/src/common/${variant}
+                ${ARCH_COMMON_DIR}
+                ${ARCH_COMMON_DIR}/${variant}
+                ${IMPL_DIR}
+                ${IMPL_DIR}/${variant}
+                ${CMAKE_SOURCE_DIR}/lib/fips202
+                ${CMAKE_SOURCE_DIR}/lib/nist-rng
+        )
+
+        file(GLOB GOLD_RSP
+                "${KAT_GOLD_DIR}/${variant}/PQCkemKAT_*.rsp"
+        )
+        list(GET GOLD_RSP 0 GOLD_FILE)
+        get_filename_component(GOLD_NAME ${GOLD_FILE} NAME)
+
+        add_test(NAME ${exe}
+                COMMAND /bin/sh -c
+                "mkdir -p '${TEST_OUTPUT_DIR}/${exe}' && cd '${TEST_OUTPUT_DIR}/${exe}' && \
+               '$<TARGET_FILE:${exe}>' && \
+               diff -u '${GOLD_FILE}' '${GOLD_NAME}'"
+        )
+        set_tests_properties(${exe} PROPERTIES LABELS "kats")
+    endforeach()
+
+    #─────────────────────────────────────────────────────
+    # 2) Intermediate-values tests
+    #─────────────────────────────────────────────────────
+    foreach(src IN LISTS IMD_SRCS)
+        get_filename_component(name ${src} NAME_WE)
+        set(exe "${name}_${safe_var}")
+
+        file(GLOB COMMON_SRCS
+                "${CMAKE_SOURCE_DIR}/src/common/*.c"
+                "${CMAKE_SOURCE_DIR}/src/common/*/*.c"
+        )
+        list(FILTER COMMON_SRCS EXCLUDE REGEX ".*/randombytes\\.c$")
+        list(APPEND COMMON_SRCS "${NIST_RNG_SRC}")
+
+        file(GLOB IMPL_SRCS
+                "${IMPL_DIR}/*.c"
+        )
+        file(GLOB ARCH_COMMON_SRCS
+                "${ARCH_COMMON_DIR}/*.c"
+                "${ARCH_COMMON_DIR}/${variant}/*.c"
+        )
+        file(GLOB VARIANT_SRCS
+                "${IMPL_DIR}/${variant}/*.c"
+                "${IMPL_DIR}/${variant}/*/*.c"
+        )
+
+        add_executable(${exe}
+                ${src}
+                ${COMMON_SRCS}
+                ${ARCH_COMMON_SRCS}
+                ${IMPL_SRCS}
+                ${VARIANT_SRCS}
+        )
+        target_compile_options(${exe} PRIVATE
+                -Wno-unused-result
+                -Wno-error=unused-result
+                -Wno-missing-prototypes
+        )
+        target_compile_definitions(${exe} PRIVATE
+                VERBOSE
+                $<$<STREQUAL:${HQC_ARCH},ref>:REF_MODE>
+                $<$<AND:$<STREQUAL:${HQC_ARCH},x86_64>,$<STREQUAL:${HQC_X86_IMPL},avx256>>:AVX2_MODE>
+        )
+        target_include_directories(${exe} PRIVATE
+                ${CMAKE_SOURCE_DIR}/tests/kats
+                ${CMAKE_SOURCE_DIR}/src/common
+                ${CMAKE_SOURCE_DIR}/src/common/${variant}
+                ${ARCH_COMMON_DIR}
+                ${ARCH_COMMON_DIR}/${variant}
+                ${IMPL_DIR}
+                ${IMPL_DIR}/${variant}
+                ${CMAKE_SOURCE_DIR}/lib/fips202
+                ${CMAKE_SOURCE_DIR}/lib/nist-rng
+        )
+        target_link_libraries(${exe} PRIVATE
+                fips202
+                OpenSSL::Crypto
+        )
+
+        set(GOLD_FILE_IMD
+                "${IMD_GOLD_DIR}/${variant}/intermediates_values"
+        )
+        if(NOT EXISTS "${GOLD_FILE_IMD}")
+            message(FATAL_ERROR
+                    "Could not find golden intermediates file: ${GOLD_FILE_IMD}"
+            )
+        endif()
+        get_filename_component(GOLD_IMD_NAME ${GOLD_FILE_IMD} NAME)
+
+        add_test(NAME ${exe}
+                COMMAND /bin/sh -c
+                "mkdir -p '${TEST_OUTPUT_DIR}/${exe}' && cd '${TEST_OUTPUT_DIR}/${exe}' && \
+               '$<TARGET_FILE:${exe}>' > '${GOLD_IMD_NAME}' && \
+               diff -u '${GOLD_FILE_IMD}' '${GOLD_IMD_NAME}'"
+        )
+        set_tests_properties(${exe} PROPERTIES LABELS "kats")
+    endforeach()
+
+endforeach()
+
+#─────────────────────────────────────────────────────
+# 3) Reed-Solomon code TV tests
+#─────────────────────────────────────────────────────
+if(HQC_ARCH STREQUAL "x86_64")
+    foreach(variant IN LISTS VARIANTS)
+        string(REPLACE "-" "_" safe_var ${variant})
+        set(exe_tv "test_reed_solomon_tv_${safe_var}")
+
+        file(GLOB COMMON_SRCS
+                "${CMAKE_SOURCE_DIR}/src/common/*.c"
+                "${CMAKE_SOURCE_DIR}/src/common/*/*.c"
+        )
+        file(GLOB IMPL_SRCS
+                "${IMPL_DIR}/*.c"
+        )
+        file(GLOB ARCH_COMMON_SRCS
+                "${ARCH_COMMON_DIR}/*.c"
+                "${ARCH_COMMON_DIR}/${variant}/*.c"
+        )
+        file(GLOB VARIANT_SRCS
+                "${IMPL_DIR}/${variant}/*.c"
+                "${IMPL_DIR}/${variant}/*/*.c"
+        )
+
+        list(FILTER COMMON_SRCS  EXCLUDE REGEX ".*/hqc-kem\\.c$")
+        list(FILTER VARIANT_SRCS EXCLUDE REGEX ".*/reed_solomon\\.c$")
+
+        add_executable(${exe_tv}
+                ${CMAKE_SOURCE_DIR}/tests/kats/test_reed_solomon_tv.c
+                ${COMMON_SRCS}
+                ${ARCH_COMMON_SRCS}
+                ${IMPL_SRCS}
+                ${VARIANT_SRCS}
+        )
+
+        target_compile_definitions(${exe_tv} PRIVATE
+                RS_IMPL_INCLUDE=\"${IMPL_DIR}/${variant}/reed_solomon.c\"
+                $<$<STREQUAL:${HQC_ARCH},x86_64>:AVX2_MODE>
+        )
+        target_compile_options(${exe_tv} PRIVATE
+                -Wno-unused-result -Wno-error=unused-result -Wno-missing-prototypes
+        )
+        target_include_directories(${exe_tv} PRIVATE
+                ${CMAKE_SOURCE_DIR}/tests/kats
+                ${CMAKE_SOURCE_DIR}/src/common
+                ${CMAKE_SOURCE_DIR}/src/common/${variant}
+                ${ARCH_COMMON_DIR}
+                ${ARCH_COMMON_DIR}/${variant}
+                ${IMPL_DIR}
+                ${IMPL_DIR}/${variant}
+                ${CMAKE_SOURCE_DIR}/lib/fips202
+                ${CMAKE_SOURCE_DIR}/lib/nist-rng
+        )
+        target_link_libraries(${exe_tv} PRIVATE fips202)
+
+        set(GOLD_RS_TV "${CMAKE_SOURCE_DIR}/kats/rs/${variant}/rs.tv")
+        if(NOT EXISTS "${GOLD_RS_TV}")
+            message(FATAL_ERROR "Could not find golden RS TV: ${GOLD_RS_TV}")
+        endif()
+
+        add_test(NAME ${exe_tv}
+                COMMAND /bin/sh -c
+                "mkdir -p '${TEST_OUTPUT_DIR}/${exe_tv}' && cd '${TEST_OUTPUT_DIR}/${exe_tv}' && \
+           '$<TARGET_FILE:${exe_tv}>' '${GOLD_RS_TV}' && \
+           diff -u '${GOLD_RS_TV}' rs.rsp"
+        )
+        set_tests_properties(${exe_tv} PROPERTIES LABELS "kats")
+    endforeach()
+
+elseif(HQC_ARCH STREQUAL "ref")
+    foreach(variant IN LISTS VARIANTS)
+        string(REPLACE "-" "_" safe_var ${variant})
+        set(exe_tv_ref "test_reed_solomon_tv_${safe_var}")
+
+        file(GLOB COMMON_SRCS
+                "${CMAKE_SOURCE_DIR}/src/common/*.c"
+                "${CMAKE_SOURCE_DIR}/src/common/*/*.c"
+        )
+
+        file(GLOB ARCH_COMMON_SRCS
+                "${ARCH_COMMON_DIR}/*.c"
+                "${ARCH_COMMON_DIR}/${variant}/*.c"
+        )
+
+        file(GLOB IMPL_SRCS
+                "${IMPL_DIR}/*.c"
+        )
+
+        file(GLOB VARIANT_SRCS
+                "${IMPL_DIR}/${variant}/*.c"
+                "${IMPL_DIR}/${variant}/*/*.c"
+        )
+
+        list(FILTER COMMON_SRCS      EXCLUDE REGEX ".*/hqc-kem\\.c$")
+        list(FILTER ARCH_COMMON_SRCS EXCLUDE REGEX ".*/reed_solomon\\.c$")
+        list(FILTER IMPL_SRCS        EXCLUDE REGEX ".*/reed_solomon\\.c$")
+
+        add_executable(${exe_tv_ref}
+                ${CMAKE_SOURCE_DIR}/tests/kats/test_reed_solomon_tv.c
+                ${COMMON_SRCS}
+                ${ARCH_COMMON_SRCS}
+                ${IMPL_SRCS}
+                ${VARIANT_SRCS}
+        )
+
+        target_compile_definitions(${exe_tv_ref} PRIVATE
+                RS_IMPL_INCLUDE=\"${IMPL_DIR}/reed_solomon.c\"
+                REF_MODE
+        )
+        target_compile_options(${exe_tv_ref} PRIVATE
+                -Wno-unused-result -Wno-error=unused-result -Wno-missing-prototypes
+        )
+        target_include_directories(${exe_tv_ref} PRIVATE
+                ${CMAKE_SOURCE_DIR}/tests/kats
+                ${CMAKE_SOURCE_DIR}/src/common
+                ${CMAKE_SOURCE_DIR}/src/common/${variant}
+                ${ARCH_COMMON_DIR}
+                ${ARCH_COMMON_DIR}/${variant}
+                ${IMPL_DIR}
+                ${IMPL_DIR}/${variant}
+                ${CMAKE_SOURCE_DIR}/lib/fips202
+                ${CMAKE_SOURCE_DIR}/lib/nist-rng
+        )
+        target_link_libraries(${exe_tv_ref} PRIVATE fips202)
+
+        set(GOLD_RS_TV "${CMAKE_SOURCE_DIR}/kats/rs/${variant}/rs.tv")
+        if(NOT EXISTS "${GOLD_RS_TV}")
+            message(FATAL_ERROR "Could not find golden RS TV: ${GOLD_RS_TV}")
+        endif()
+
+        add_test(NAME ${exe_tv_ref}
+                COMMAND /bin/sh -c
+                "mkdir -p '${TEST_OUTPUT_DIR}/${exe_tv_ref}' && cd '${TEST_OUTPUT_DIR}/${exe_tv_ref}' && \
+           '$<TARGET_FILE:${exe_tv_ref}>' '${GOLD_RS_TV}' && \
+           diff -u '${GOLD_RS_TV}' rs.rsp"
+        )
+        set_tests_properties(${exe_tv_ref} PROPERTIES LABELS "kats")
+    endforeach()
+endif()
+=================== tests/unit/CMakeLists.txt
+cmake_minimum_required(VERSION 3.21)
+project(hqc_unit_tests C CXX)
+
+enable_testing()
+
+if(NOT DEFINED HQC_ARCH)
+    message(FATAL_ERROR "HQC_ARCH must be set (ref or x86_64)")
+endif()
+if(HQC_ARCH STREQUAL "x86_64" AND NOT DEFINED HQC_X86_IMPL)
+    message(FATAL_ERROR "HQC_X86_IMPL must be set when HQC_ARCH=x86_64")
+endif()
+if(NOT DEFINED VARIANTS)
+    message(FATAL_ERROR "VARIANTS (e.g. \"hqc-1;hqc-3;hqc-5\") must be set by tests/CMakeLists.txt")
+endif()
+
+option(HQC_ENABLE_NTL_TESTS "Enable NTL verification tests" ON)
+
+set(TESTS_DIR     ${CMAKE_SOURCE_DIR}/tests/unit)
+set(GF_TEST_SRC   ${TESTS_DIR}/test_gf.c)
+set(RS_TEST_SRC   ${TESTS_DIR}/test_reed_solomon.c)
+set(VEC_TEST_SRC  ${TESTS_DIR}/test_vector.c)
+set(SYM_TEST_SRC  ${TESTS_DIR}/test_symmetric.c)
+set(MAIN_TEST_SRC ${TESTS_DIR}/tests_main.c)
+set(GF2X_NTL_SRC  ${TESTS_DIR}/test_vect_mul.cpp)
+set(TEST_RANDOMBYTES_SRC ${CMAKE_SOURCE_DIR}/tests/common/randombytes.c)
+
+set(COMMON_INCLUDES
+        ${CMAKE_SOURCE_DIR}/src/common
+        ${CMAKE_SOURCE_DIR}/lib/fips202
+        ${CMAKE_SOURCE_DIR}/tests/external/munit
+        ${CMAKE_SOURCE_DIR}/tests
+)
+
+set(HQC_NTL_FOUND OFF)
+if(HQC_ENABLE_NTL_TESTS)
+    find_path(NTL_INCLUDE_DIR NAMES NTL/GF2X.h)
+    find_library(NTL_LIBRARY NAMES ntl)
+    find_library(GMP_LIBRARY NAMES gmp)
+
+    if(NOT NTL_INCLUDE_DIR OR NOT NTL_LIBRARY OR NOT GMP_LIBRARY)
+        message(WARNING "NTL/GMP not found. NTL-based tests will be skipped. Install NTL/GMP or set HQC_ENABLE_NTL_TESTS=OFF to silence this.")
+        set(HQC_NTL_FOUND OFF)
+    else()
+        set(HQC_NTL_FOUND ON)
+    endif()
+endif()
+
+foreach(param_variant IN LISTS VARIANTS)
+    string(REPLACE "-" "_" safe_param ${param_variant})
+
+    if(HQC_ARCH STREQUAL "ref")
+        set(lib_target    ${safe_param}_ref)
+        set(exe_name      test_unit_${safe_param}_ref)
+
+        set(PARAM_INCLUDES
+                ${CMAKE_SOURCE_DIR}/src/common/${param_variant}
+                ${CMAKE_SOURCE_DIR}/src/ref
+                ${CMAKE_SOURCE_DIR}/src/ref/${param_variant}
+        )
+    else()
+        set(lib_target    ${safe_param}_${HQC_ARCH})
+        set(exe_name      test_unit_${safe_param}_${HQC_X86_IMPL})
+
+        set(PARAM_INCLUDES
+                ${CMAKE_SOURCE_DIR}/src/common/${param_variant}
+                ${CMAKE_SOURCE_DIR}/src/x86_64/common
+                ${CMAKE_SOURCE_DIR}/src/x86_64/common/${param_variant}
+                ${CMAKE_SOURCE_DIR}/src/x86_64/${HQC_X86_IMPL}
+        )
+    endif()
+
+    set(unit_sources
+            ${GF_TEST_SRC}
+            ${RS_TEST_SRC}
+            ${VEC_TEST_SRC}
+            ${SYM_TEST_SRC}
+            ${MAIN_TEST_SRC}
+            ${TEST_RANDOMBYTES_SRC}
+    )
+    if(HQC_NTL_FOUND)
+        list(APPEND unit_sources ${GF2X_NTL_SRC})
+    endif()
+
+    add_executable(${exe_name} ${unit_sources})
+
+    target_link_libraries(${exe_name} PRIVATE
+            munit
+            ${lib_target}
+            fips202
+    )
+
+    target_compile_definitions(${exe_name} PRIVATE
+            $<$<STREQUAL:${HQC_ARCH},x86_64>:AVX2_MODE>
+            $<$<NOT:$<STREQUAL:${HQC_ARCH},x86_64>>:REF_MODE>
+            $<$<STREQUAL:${HQC_ARCH},x86_64>:HQC_X86_IMPL=${HQC_X86_IMPL}>
+    )
+
+    target_include_directories(${exe_name} PRIVATE
+            ${COMMON_INCLUDES}
+            ${PARAM_INCLUDES}
+    )
+
+    if(HQC_NTL_FOUND)
+        target_include_directories(${exe_name} PRIVATE
+                ${NTL_INCLUDE_DIR}
+        )
+        target_link_libraries(${exe_name} PRIVATE
+                ${NTL_LIBRARY}
+                ${GMP_LIBRARY}
+        )
+        target_compile_definitions(${exe_name} PRIVATE
+                HQC_HAVE_NTL=1
+        )
+        set_target_properties(${exe_name} PROPERTIES
+                CXX_STANDARD 17
+                CXX_STANDARD_REQUIRED ON
+                CXX_EXTENSIONS OFF
+        )
+        if(HQC_ARCH STREQUAL "x86_64")
+            target_compile_options(${exe_name} PRIVATE
+                    -mavx -mavx2 -mbmi -mpclmul
+            )
+        endif()
+    endif()
+
+    add_test(NAME ${exe_name} COMMAND ${exe_name})
+    set_tests_properties(${exe_name} PROPERTIES LABELS "unit")
+endforeach()
+=================== tools/CMakeLists.txt
+option(HQC_BUILD_RS_TOOL "Build the Reed-Solomon developer tool" ON)
+
+if(HQC_BUILD_RS_TOOL)
+    add_subdirectory(rs)
+endif()
+=================== tools/kat_generator.sh
+#!/bin/sh
+
+CURRENT_DIR=$(pwd)
+
+# ref
+rm -rf build-ref
+cmake -S . -B build-ref -DCMAKE_BUILD_TYPE=Release -DHQC_ARCH=ref
+cmake --build build-ref
+make
+
+$CURRENT_DIR/build-ref/tests/kats/test_kat_hqc_1
+mv $CURRENT_DIR/PQCkemKAT_32.req $CURRENT_DIR/kats/ref/hqc-1/
+mv $CURRENT_DIR/PQCkemKAT_32.rsp $CURRENT_DIR/kats/ref/hqc-1/
+
+$CURRENT_DIR/build-ref/tests/kats/test_kat_hqc_3
+mv $CURRENT_DIR/PQCkemKAT_32.req $CURRENT_DIR/kats/ref/hqc-3/
+mv $CURRENT_DIR/PQCkemKAT_32.rsp $CURRENT_DIR/kats/ref/hqc-3/
+
+$CURRENT_DIR/build-ref/tests/kats/test_kat_hqc_5
+mv $CURRENT_DIR/PQCkemKAT_32.req $CURRENT_DIR/kats/ref/hqc-5/
+mv $CURRENT_DIR/PQCkemKAT_32.rsp $CURRENT_DIR/kats/ref/hqc-5/
+
+$CURRENT_DIR/build-ref/tests/kats/test_intermediates_values_hqc_1 > $CURRENT_DIR/kats/ref/hqc-1/intermediates_values
+$CURRENT_DIR/build-ref/tests/kats/test_intermediates_values_hqc_3 > $CURRENT_DIR/kats/ref/hqc-3/intermediates_values
+$CURRENT_DIR/build-ref/tests/kats/test_intermediates_values_hqc_5 > $CURRENT_DIR/kats/ref/hqc-5/intermediates_values
+
+# x86_64
+rm -rf build-avx256
+cmake -S . -B build-avx256 -DCMAKE_BUILD_TYPE=Release -DHQC_ARCH=x86_64 -DHQC_X86_IMPL=avx256
+cmake --build build-avx256
+make
+
+$CURRENT_DIR/build-avx256/tests/kats/test_kat_hqc_1
+mv $CURRENT_DIR/PQCkemKAT_32.req $CURRENT_DIR/kats/x86_64/avx256/hqc-1/
+mv $CURRENT_DIR/PQCkemKAT_32.rsp $CURRENT_DIR/kats/x86_64/avx256/hqc-1/
+
+$CURRENT_DIR/build-avx256/tests/kats/test_kat_hqc_3
+mv $CURRENT_DIR/PQCkemKAT_32.req $CURRENT_DIR/kats/x86_64/avx256/hqc-3/
+mv $CURRENT_DIR/PQCkemKAT_32.rsp $CURRENT_DIR/kats/x86_64/avx256/hqc-3/
+
+$CURRENT_DIR/build-avx256/tests/kats/test_kat_hqc_5
+mv $CURRENT_DIR/PQCkemKAT_32.req $CURRENT_DIR/kats/x86_64/avx256/hqc-5/
+mv $CURRENT_DIR/PQCkemKAT_32.rsp $CURRENT_DIR/kats/x86_64/avx256/hqc-5/
+
+$CURRENT_DIR/build-avx256/tests/kats/test_intermediates_values_hqc_1 > $CURRENT_DIR/kats/x86_64/avx256/hqc-1/intermediates_values
+$CURRENT_DIR/build-avx256/tests/kats/test_intermediates_values_hqc_3 > $CURRENT_DIR/kats/x86_64/avx256/hqc-3/intermediates_values
+$CURRENT_DIR/build-avx256/tests/kats/test_intermediates_values_hqc_5 > $CURRENT_DIR/kats/x86_64/avx256/hqc-5/intermediates_values
+=================== tools/rs/CMakeLists.txt
+add_executable(rs_constants
+    main.c
+    constants.c
+    verify.c
+    ${CMAKE_SOURCE_DIR}/src/ref/gf.c
+)
+
+target_include_directories(rs_constants PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/src/ref/hqc-1
+    ${CMAKE_SOURCE_DIR}/src/common/hqc-1
+)

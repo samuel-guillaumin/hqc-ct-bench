@@ -1,0 +1,4 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+O	branch	pqcrystals_kyber512_ref_poly_frommsg	poly.c:167	decaps,encaps	other	512	pqcrystals_kyber512_ref_poly_frommsg < pqcrystals_kyber512_ref_indcpa_enc < pqcrystals_kyber512_ref_enc_derand < pqcrystals_kyber512_ref_enc < main
+O	branch	rej_uniform	indcpa.c:135	keygen	keygen	628	rej_uniform < pqcrystals_kyber512_ref_gen_matrix < pqcrystals_kyber512_ref_indcpa_keypair_derand < pqcrystals_kyber512_ref_keypair_derand < pqcrystals_kyber512_ref_keypair < main
+O	branch	rej_uniform	indcpa.c:137	keygen	keygen	626	rej_uniform < pqcrystals_kyber512_ref_gen_matrix < pqcrystals_kyber512_ref_indcpa_keypair_derand < pqcrystals_kyber512_ref_keypair_derand < pqcrystals_kyber512_ref_keypair < main

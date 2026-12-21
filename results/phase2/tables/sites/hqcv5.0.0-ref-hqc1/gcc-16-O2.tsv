@@ -1,0 +1,8 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+S	branch	vect_generate_random_support1	vector.c:70	decaps,keygen	decrypt,keygen	195	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	branch	vect_generate_random_support1	vector.c:81	decaps,keygen	decrypt,keygen	198	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	branch	vect_generate_random_support1	vector.c:86	decaps,keygen	decrypt,keygen	2286	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:79	decaps,keygen	decrypt,keygen	192	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:83	decaps,keygen	decrypt,keygen	192	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:86	decaps,keygen	decrypt,keygen	504	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:87	decaps,keygen	decrypt,keygen	579	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main

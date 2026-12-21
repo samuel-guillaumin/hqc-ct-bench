@@ -1,0 +1,93 @@
+﻿commit 85777a6933af6884a89e9dae318de55997d59784
+Author: Loïc Bidoux <<email redacted>>
+Date:   Mon Nov 9 20:40:16 2026 +0400
+
+    Fix defects in RM find_peaks
+
+ src/common/ct_opaque.h                 | 21 +++++++++++++++++++++
+ src/ref/reed_solomon.c                 | 18 +-----------------
+ src/x86_64/avx256/hqc-1/reed_solomon.c | 17 +----------------
+ src/x86_64/avx256/hqc-3/reed_solomon.c | 17 +----------------
+ src/x86_64/avx256/hqc-5/reed_solomon.c | 17 +----------------
+ src/x86_64/avx256/reed_muller.c        | 13 ++++++++-----
+ 6 files changed, 33 insertions(+), 70 deletions(-)
+commit 85777a6933af6884a89e9dae318de55997d59784
+Author: Loïc Bidoux <<email redacted>>
+Date:   Mon Nov 9 20:40:16 2026 +0400
+
+    Fix defects in RM find_peaks
+
+diff --git a/src/common/ct_opaque.h b/src/common/ct_opaque.h
+new file mode 100644
+index 0000000..15dcd8d
+--- /dev/null
++++ b/src/common/ct_opaque.h
+@@ -0,0 +1,21 @@
++/**
++ * @file ct_opaque.h
++ * @brief Optimization barrier for constant-time masks
++ *
++ * A mask such as -(x & 1) is known to the compiler to be 0 or all ones, so it can turn mask & y into a select, and the
++ * select into a branch on x. Passing the mask through CT_OPAQUE before using it hides its value from the optimizer.
++ * Declare the variable with CT_VOLATILE, so that the fallback without inline assembly keeps it opaque too.
++ */
++
++#ifndef HQC_CT_OPAQUE_H
++#define HQC_CT_OPAQUE_H
++
++#if defined(__GNUC__) || defined(__clang__)
++#define CT_VOLATILE                               ///< Not needed: CT_OPAQUE hides the value
++#define CT_OPAQUE(var) __asm__("" : "+r"(var) :)  ///< Hides the value of var from the optimizer, emits no code
++#else
++#define CT_VOLATILE     volatile  ///< Fallback: the value is kept opaque by volatile
++#define CT_OPAQUE(var)            ///< Fallback: no-op
++#endif
++
++#endif  // HQC_CT_OPAQUE_H
+diff --git a/src/x86_64/avx256/reed_muller.c b/src/x86_64/avx256/reed_muller.c
+index 1935f6c..34f0646 100644
+--- a/src/x86_64/avx256/reed_muller.c
++++ b/src/x86_64/avx256/reed_muller.c
+@@ -7,6 +7,7 @@
+ #include <stdint.h>
+ #include <string.h>
+ #include <x86intrin.h>
++#include "ct_opaque.h"
+ #include "data_structures.h"
+ #include "parameters.h"
+ 
+@@ -163,8 +164,8 @@ inline int32_t find_peaks(rm_expanded_cdw128_t *transform) {
+ 
+     // do binary search for the highest value that is lower than the maximum
+     int32_t lower = 1;
+-    // this gives 64, 128 or 256 for MULTIPLICITY = 2, 4, 6
+-    int32_t width = 1 << (5 + MULTIPLICITY / 2);
++    // the search must reach at least 32 * MULTIPLICITY (half the duplicated RM distance) so that the peak stays unique
++    int32_t width = 1 << (6 + MULTIPLICITY / 2);
+ 
+     while (width > 1) {
+         width >>= 1;
+@@ -184,7 +185,8 @@ inline int32_t find_peaks(rm_expanded_cdw128_t *transform) {
+     size_t message = 0x70;
+     for (int32_t i = 7; i >= 0; i--) {
+         bitmap = _mm256_cmpgt_epi16(abs_rows[i], bound);
+-        int message_mask = (-(int16_t)(_mm256_testz_si256(bitmap, bitmap) == 0)) >> 15;
++        int CT_VOLATILE message_mask = (-(int16_t)(_mm256_testz_si256(bitmap, bitmap) == 0)) >> 15;
++        CT_OPAQUE(message_mask);
+         message ^= message_mask & (message ^ (unsigned)i << 4);
+     }
+     // build 'active_row' = abs_rows[index], using constant-time row selection.
+@@ -226,10 +228,11 @@ inline int32_t find_peaks(rm_expanded_cdw128_t *transform) {
+         tmp = _mm256_or_si256(tmp, _mm256_and_si256(vect_mask, transform->mm[i]));
+     }
+     uint16_t result = 0;
++    uint16_t lanes[16];
++    _mm256_storeu_si256((__m256i *)lanes, tmp);
+     for (uint32_t i = 0; i < 16; i++) {
+-        uint16_t *ptr = (uint16_t *)&tmp;
+         int32_t message_mask = (-(int32_t)(i == message % 16)) >> (sizeof(int32_t) * 8 - 1);
+-        result |= message_mask & ptr[i];
++        result |= message_mask & lanes[i];
+     }
+     message |= (0x8000 & ~result) >> 8;
+     return message;

@@ -1,0 +1,4 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+S	branch	vect_generate_random_support1	vector.c:80	decaps,keygen	decrypt,keygen	536	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal < hqc_kem_keygen < main
+S	branch	vect_generate_random_support1	vector.c:88	decaps,keygen	decrypt,keygen	18216	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal < hqc_kem_keygen < main
+S	memidx	vect_generate_random_support1	vector.c:93	decaps,keygen	decrypt,keygen	528	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal < hqc_kem_keygen < main

@@ -1,0 +1,6 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+D	varlat	pqcrystals_kyber512_ref_poly_compress	poly.c:28	decaps,encaps	other	512	pqcrystals_kyber512_ref_poly_compress < pack_ciphertext < pqcrystals_kyber512_ref_indcpa_enc < pqcrystals_kyber512_ref_enc_derand < pqcrystals_kyber512_ref_enc < main
+D	varlat	pqcrystals_kyber512_ref_poly_tomsg	poly.c:188	decaps	other	256	pqcrystals_kyber512_ref_poly_tomsg < pqcrystals_kyber512_ref_indcpa_dec < pqcrystals_kyber512_ref_dec < main
+D	varlat	pqcrystals_kyber512_ref_polyvec_compress	polyvec.c:48	decaps,encaps	other	1024	pqcrystals_kyber512_ref_polyvec_compress < pack_ciphertext < pqcrystals_kyber512_ref_indcpa_enc < pqcrystals_kyber512_ref_enc_derand < pqcrystals_kyber512_ref_enc < main
+O	branch	rej_uniform	indcpa.c:135	keygen	keygen	642	rej_uniform < pqcrystals_kyber512_ref_gen_matrix < pqcrystals_kyber512_ref_indcpa_keypair_derand < pqcrystals_kyber512_ref_keypair_derand < pqcrystals_kyber512_ref_keypair < main
+O	branch	rej_uniform	indcpa.c:137	keygen	keygen	640	rej_uniform < pqcrystals_kyber512_ref_gen_matrix < pqcrystals_kyber512_ref_indcpa_keypair_derand < pqcrystals_kyber512_ref_keypair_derand < pqcrystals_kyber512_ref_keypair < main

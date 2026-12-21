@@ -1,0 +1,8 @@
+class	function	file:line	total_count	contexts
+branch	find_peaks	reed_muller.c:188	124	decrypt
+branch	is_equal	vector.c:34	825	decrypt,keygen
+branch	vect_generate_random_support1	vector.c:108	1269	decrypt,keygen
+branch	vect_generate_random_support1	vector.c:93	201	decrypt,keygen
+memidx	is_equal	vector.c:34	84	decrypt,keygen
+memidx	vect_generate_random_support1	vector.c:109	279	decrypt,keygen
+memidx	vect_generate_random_support1	vector.c:113	198	decrypt,keygen

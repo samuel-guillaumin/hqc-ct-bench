@@ -1,0 +1,23 @@
+Title:           
+Subject:         
+Keywords:        
+Author:          
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.26
+CreationDate:    Mon Nov  9 15:22:25 2026 CET
+ModDate:         Mon Nov  9 15:22:25 2026 CET
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           72
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       2027078 bytes
+Optimized:       yes
+PDF version:     1.5
+45be0bc16b6a44836a5f6d9f7bafbaf39e368d0bceac6aa1fea64d1320471b2f  /mnt/c/Users/user/Desktop/hqc_crypto/docs/sources/hqc_specifications_v5.1.pdf

@@ -1,0 +1,6 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+D	varlat	vect_set_random_fixed_weight	vector.c:51	decaps,encaps,keygen	encrypt,keygen,sk-parse	1071	vect_set_random_fixed_weight < hqc_pke_keygen < crypto_kem_keypair < main
+E	branch	vect_set_random_fixed_weight	vector.c:51	decaps,encaps	encrypt	582	vect_set_random_fixed_weight < hqc_pke_encrypt < crypto_kem_enc < main
+K	branch	vect_set_random_fixed_weight	vector.c:51	decaps,keygen	keygen,sk-parse	489	vect_set_random_fixed_weight < hqc_pke_keygen < crypto_kem_keypair < main
+R	branch	compute_elp	reed_solomon.c:330	decaps	decrypt	29	compute_elp < reed_solomon_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+R	branch	compute_error_values	reed_solomon.c:0	decaps	decrypt	92	compute_error_values < reed_solomon_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main

@@ -1,0 +1,6 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+R	branch	find_peaks	reed_muller.c:156	decaps	decrypt	5888	find_peaks < reed_muller_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+R	branch	find_peaks	reed_muller.c:157	decaps	decrypt	5888	find_peaks < reed_muller_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+R	branch	find_peaks	reed_muller.c:161	decaps	decrypt	46	find_peaks < reed_muller_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+S	branch	vect_generate_random_support1	vector.c:81	decaps,keygen	decrypt,keygen	199	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	branch	vect_generate_random_support1	vector.c:87	decaps,keygen	decrypt,keygen	6488	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main

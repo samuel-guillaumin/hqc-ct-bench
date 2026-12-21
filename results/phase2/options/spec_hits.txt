@@ -1,0 +1,17 @@
+p1   l23       • Santosh Ghosh (Intel, USA)
+p20  l855    Intel processors, one can set w = 256 to take advantage of the vectorized instruction set
+p21  l891    (pclmul for carry-less multiplier).
+p45  l1825   Benchmark platform. Benchmarks were performed on a machine running Ubuntu 22.04.2
+p45  l1826   LTS with 32 GB of memory and an Intel® Core™ i7-11850H CPU @ 2.50GHz. For all
+p45  l1828   were compiled using gcc (version 15.2.0). For each parameter set, the results have been
+p45  l1830   bias from background tasks running on the benchmark platform, each instance have been
+p45  l1833   Constant time. The optimized implementation has been implemented in constant time
+p45  l1834   hence it is expected that it does not leak any sensitive data whenever compiled on the afore-
+p45  l1835   mentioned benchmark platform with the compiler and compiler flags mentioned hereafter.
+p45  l1838   The performances of our reference implementation on the aforementioned benchmark plat-
+p45  l1840   compiled using the flags -O3 -std=c99 -funroll-all-loops -pedantic -Wall -Wextra.
+p45  l1848         Table 10: Performances (in kiloCycles) of the reference implementation of HQC
+p45  l1854   The performances of our optimized implementation on the aforementioned benchmark plat-
+p45  l1856   have been compiled using the flags -O3 -std=c99 -funroll-all-loops -mavx -mavx2 -
+p45  l1857   mpclmul -pedantic -Wall -Wextra.
+p46  l1868         Table 11: Performance (in kiloCycles) of the optimized implementation of HQC

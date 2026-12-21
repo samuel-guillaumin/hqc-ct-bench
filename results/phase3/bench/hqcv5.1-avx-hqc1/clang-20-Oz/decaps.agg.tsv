@@ -1,0 +1,5 @@
+class	function	file:line	total_count	contexts
+branch	find_peaks	/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:232	736	decrypt
+branch	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108	6831	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:93	201	decrypt,keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:113	198	decrypt,keygen

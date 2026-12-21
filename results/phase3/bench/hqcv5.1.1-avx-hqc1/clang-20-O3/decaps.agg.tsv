@@ -1,0 +1,9 @@
+class	function	file:line	total_count	contexts
+branch	keccak_inc_squeeze	/home/user/hqc_build/src/hqc-v5.1.1/lib/fips202/fips202.c:491	77	decrypt,keygen
+branch	keccak_inc_squeeze	/home/user/hqc_build/src/hqc-v5.1.1/lib/fips202/fips202.c:501	2	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:106	2056	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:91	203	decrypt,keygen
+memidx	keccak_inc_squeeze	/home/user/hqc_build/src/hqc-v5.1.1/lib/fips202/fips202.c:494	68	keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:106	108	decrypt,keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:107	507	decrypt,keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:111	200	decrypt,keygen

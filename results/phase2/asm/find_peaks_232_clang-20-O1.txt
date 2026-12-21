@@ -1,0 +1,45 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/clang-20-O1/harness
+11d867dc62ec378f7cf169c9c10e5d4b5d28a4e8d4ae319442cbb59ca6c9686a  /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/clang-20-O1/harness
+# build: build: clang-20 -O1 -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mbmi -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_...
+# compiler: compiler: Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+# excerpt: reed_muller.c:232
+----- around objdump line 3592
+    3d72:	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    3d80:	movzwl 0x20(%rsp,%r11,2),%ebx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:232
+    3d86:	or     %ebx,%r10d
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:229
+    3d89:	inc    %r11
+    3d8c:	cmp    $0x10,%r11
+    3d90:	je     3a30 <reed_muller_decode+0x30>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:231
+    3d96:	cmp    %r11,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:232
+    3d99:	je     3d80 <reed_muller_decode+0x380>
+    3d9b:	xor    %ebx,%ebx
+    3d9d:	jmp    3d86 <reed_muller_decode+0x386>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:286
+    3d9f:	lea    -0x20(%rbp),%rsp
+    3da3:	pop    %rbx
+    3da4:	pop    %r12
+    3da6:	pop    %r14
+----- around objdump line 3600
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:231
+    3d96:	cmp    %r11,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:232
+    3d99:	je     3d80 <reed_muller_decode+0x380>
+    3d9b:	xor    %ebx,%ebx
+    3d9d:	jmp    3d86 <reed_muller_decode+0x386>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:286
+    3d9f:	lea    -0x20(%rbp),%rsp
+    3da3:	pop    %rbx
+    3da4:	pop    %r12
+    3da6:	pop    %r14
+    3da8:	pop    %r15
+    3daa:	pop    %rbp
+    3dab:	vzeroupper
+    3dae:	ret
+    3daf:	nop
+
+0000000000003db0 <vect_generate_random_support1>:
+vect_generate_random_support1():

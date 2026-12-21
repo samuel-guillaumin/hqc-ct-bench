@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="760" height="360" fill="white"/>
+<text x="10" y="22" font-size="15" font-weight="bold">Finding B: conditional jumps in lane_select vs. LLVM pass index (-opt-bisect-limit)</text>
+<text x="10" y="40" fill="#444">1 = loop test only; 2 = loop test + secret-dependent branch. Marker = "X86 cmov Conversion" pass.</text>
+<line x1="60" y1="300" x2="740" y2="300" stroke="black"/><line x1="60" y1="300" x2="60" y2="50" stroke="black"/>
+<text x="52" y="304.0" text-anchor="end">0</text><line x1="60" y1="300.0" x2="740" y2="300.0" stroke="#eee"/>
+<text x="52" y="229.0" text-anchor="end">1</text><line x1="60" y1="225.0" x2="740" y2="225.0" stroke="#eee"/>
+<text x="52" y="154.0" text-anchor="end">2</text><line x1="60" y1="150.0" x2="740" y2="150.0" stroke="#eee"/>
+<text x="60.0" y="316" text-anchor="middle">0</text>
+<text x="146.62420382165607" y="316" text-anchor="middle">20</text>
+<text x="233.2484076433121" y="316" text-anchor="middle">40</text>
+<text x="319.87261146496814" y="316" text-anchor="middle">60</text>
+<text x="406.4968152866242" y="316" text-anchor="middle">80</text>
+<text x="493.1210191082803" y="316" text-anchor="middle">100</text>
+<text x="579.7452229299363" y="316" text-anchor="middle">120</text>
+<text x="666.3694267515923" y="316" text-anchor="middle">140</text>
+<text x="410.0" y="334" text-anchor="middle">pass index N (passes 1..N run)</text>
+<path d="M60.0,225.0 L523.4,225.0 L523.4,150.0 L644.7,150.0" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="523.4" cy="150.0" r="4" fill="#1f77b4"/>
+<rect x="75" y="82" width="12" height="3" fill="#1f77b4"/><text x="92" y="87">clang-18 -O1 (cmov conversion = pass 107)</text>
+<path d="M60.0,222.0 L527.8,222.0 L527.8,147.0 L649.0,147.0" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<circle cx="527.8" cy="147.0" r="4" fill="#ff7f0e"/>
+<rect x="75" y="98" width="12" height="3" fill="#ff7f0e"/><text x="92" y="103">clang-20 -O1 (cmov conversion = pass 108)</text>
+<path d="M60.0,219.0 L592.7,219.0 L592.7,144.0 L714.0,144.0" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="592.7" cy="144.0" r="4" fill="#2ca02c"/>
+<rect x="75" y="114" width="12" height="3" fill="#2ca02c"/><text x="92" y="119">clang-18 -Oz (cmov conversion = pass 123)</text>
+<path d="M60.0,216.0 L597.1,216.0 L597.1,141.0 L718.3,141.0" fill="none" stroke="#9467bd" stroke-width="2"/>
+<circle cx="597.1" cy="141.0" r="4" fill="#9467bd"/>
+<rect x="75" y="130" width="12" height="3" fill="#9467bd"/><text x="92" y="135">clang-20 -Oz (cmov conversion = pass 124)</text>
+</svg>

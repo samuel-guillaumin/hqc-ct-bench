@@ -1,0 +1,54 @@
+Excerpt of the HQC v5.1 specification, section 5 (Performance Analysis: platform and compiler flags).
+Source: docs/sources/hqc_specifications_v5.1.pdf (not redistributed), text extracted with pypdf. Full text not redistributed.
+Lines 1822-1871 of the full extraction:
+
+5     Performance Analysis
+This section provides performance measurements of our HQC.KEM implementations.
+
+Benchmark platform. Benchmarks were performed on a machine running Ubuntu 22.04.2
+LTS with 32 GB of memory and an Intel® Core™ i7-11850H CPU @ 2.50GHz. For all
+experiments, Hyper-Threading and Turbo Boost features were disabled. Implementations
+were compiled using gcc (version 15.2.0). For each parameter set, the results have been
+obtained by computing the mean over 1000 random instances. In order to minimize any
+bias from background tasks running on the benchmark platform, each instance have been
+repeated 100 times and averaged.
+
+Constant time. The optimized implementation has been implemented in constant time
+hence it is expected that it does not leak any sensitive data whenever compiled on the afore-
+mentioned benchmark platform with the compiler and compiler flags mentioned hereafter.
+
+5.1    Reference implementation
+The performances of our reference implementation on the aforementioned benchmark plat-
+form are given in Table 10. The reference implementation is written in C and have been
+compiled using the flags -O3 -std=c99 -funroll-all-loops -pedantic -Wall -Wextra.
+
+
+                       Instance     KeyGen         Encaps     Decaps
+                       HQC-1          5 010        10 014     20 280
+                       HQC-3         15 156        30 288     60 915
+                       HQC-5         37 468        74 080    148 929
+
+      Table 10: Performances (in kiloCycles) of the reference implementation of HQC
+
+
+
+
+5.2    Optimized implementation
+The performances of our optimized implementation on the aforementioned benchmark plat-
+form are given in Table 11. Our optimized implementation leverages AVX2 instructions and
+have been compiled using the flags -O3 -std=c99 -funroll-all-loops -mavx -mavx2 -
+mpclmul -pedantic -Wall -Wextra.
+
+
+
+
+                                              45
+                        Instance        KeyGen          Encaps         Decaps
+                         HQC-1             75             152            375
+                         HQC-3             175            349            812
+                         HQC-5             355            712           1 624
+
+      Table 11: Performance (in kiloCycles) of the optimized implementation of HQC
+
+
+

@@ -1,0 +1,45 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-15-spec/harness
+fbe5384f883ecfca2d2128022c13f00b455b443c94d35cdc55565b7bc4c77e82  /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-15-spec/harness
+# build: build: /home/user/opt/gcc-15.2.0/bin/gcc-15 -O3 -funroll-all-loops -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/ho...
+# compiler: compiler: gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+# excerpt: vector.c:93
+----- around objdump line 7532
+  406cb9:	vzeroupper
+  406cbc:	call   402450 <xof_get_bytes>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:93 (discriminator 1)
+  406cc1:	and    $0xffff,%r14d
+  406cc8:	je     40712e <vect_generate_random_support1+0x4de>
+  406cce:	vpcmpeqd %ymm2,%ymm2,%ymm2
+  406cd2:	xor    %r12d,%r12d
+  406cd5:	mov    $0xc9,%r15d
+  406cdb:	xor    %edi,%edi
+  406cdd:	vpcmpeqd %xmm3,%xmm3,%xmm3
+  406ce1:	vpsrld $0x1f,%ymm2,%ymm8
+  406ce6:	cs nopw 0x0(%rax,%rax,1)
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:94
+  406cf0:	cmp    %r15,%rdi
+  406cf3:	jae    407140 <vect_generate_random_support1+0x4f0>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:100
+  406cf9:	lea    0x1(%rdi),%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:101
+  406cfd:	lea    0x2(%rdi),%rsi
+----- around objdump line 7940
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:114
+  407122:	add    %r8,%r12
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:93 (discriminator 1)
+  407125:	cmp    %r14,%r12
+  407128:	jb     406cf0 <vect_generate_random_support1+0xa0>
+  40712e:	vzeroupper
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:116
+  407131:	lea    -0x28(%rbp),%rsp
+  407135:	pop    %rbx
+  407136:	pop    %r12
+  407138:	pop    %r13
+  40713a:	pop    %r14
+  40713c:	pop    %r15
+  40713e:	pop    %rbp
+  40713f:	ret
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:95
+  407140:	mov    %r14,%rax
+  407143:	vmovdqa %ymm8,(%rsp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:96

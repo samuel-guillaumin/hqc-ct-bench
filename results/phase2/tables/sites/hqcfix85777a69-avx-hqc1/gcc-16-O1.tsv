@@ -1,0 +1,5 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+S	branch	keccak_inc_squeeze	fips202.c:491	keygen	keygen	4	keccak_inc_squeeze < shake256_inc_squeeze < xof_get_bytes < vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal
+S	branch	vect_generate_random_support1	vector.c:108	decaps,keygen	decrypt,keygen	18273	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal < hqc_kem_keygen < main
+S	branch	vect_generate_random_support1	vector.c:93	decaps,keygen	decrypt,keygen	537	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal < hqc_kem_keygen < main
+S	memidx	vect_generate_random_support1	vector.c:113	decaps,keygen	decrypt,keygen	529	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < __wrap_hqc_pke_keygen < hqc_kem_keygen_internal < hqc_kem_keygen < main

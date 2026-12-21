@@ -1,0 +1,12 @@
+date (UTC): 2026-12-04T22:50:32Z
+host compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+configure: /home/user/hqc_build/gcc-src/gcc-15.2.0/configure --prefix=/home/user/opt/gcc-15.2.0 --enable-languages=c,c++ --disable-multilib --program-suffix=-15 --with-pkgversion=hqc-bench-from-gnu-source
+build+install seconds: 2224
+finished (UTC): 2026-12-04T23:27:41Z
+gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 15.2.0 (hqc-bench-from-gnu-source) 
+bootstrap compare:
+Comparing stages 2 and 3
+Comparison successful.

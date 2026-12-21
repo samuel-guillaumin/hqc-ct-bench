@@ -1,0 +1,185 @@
+date (UTC): 2026-12-21T00:25:50Z
+compiler: gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+flags: -std=c99 -O3 -funroll-all-loops -mavx -mavx2 -mpclmul (spec v5.1)
+jcc on lines 185-189 (default): 3
+
+## GIMPLE dumps: number of 'if (' within 4 lines after a ptestz256 call (changes only)
+  base.c.006t.original : 0
+  base.c.054t.local-pure-const1 : 1
+  base.c.055t.modref1 : 0
+## RTL dumps: number of conditional jump_insn (if_then_else) (changes only)
+  base.c.271r.expand : 35
+  base.c.274r.jump : 70
+  base.c.275r.subreg1 : 35
+  base.c.277r.cse1 : 70
+  base.c.278r.fwprop1 : 37
+  base.c.280r.pre : 39
+  base.c.283r.cprop2 : 37
+  base.c.285r.cse_local : 35
+  base.c.286r.ce1 : 74
+  base.c.288r.reginfo : 37
+  base.c.290r.loop2_init : 74
+  base.c.291r.loop2_invariant : 75
+  base.c.294r.loop2_done : 74
+  base.c.296r.web : 37
+  base.c.299r.cse2 : 74
+  base.c.300r.dse1 : 37
+  base.c.306r.combine : 36
+  base.c.310r.ce2 : 70
+  base.c.311r.jump_after_combine : 36
+  base.c.331r.ree : 39
+  base.c.332r.cmpelim : 36
+  base.c.340r.ce3 : 101
+  base.c.341r.rnreg : 35
+  base.c.345r.bbro : 70
+  base.c.346r.split3 : 35
+  base.c.352r.alignments : 70
+  base.c.353r.vartrack : 37
+  base.c.354r.mach : 28
+
+## GIMPLE of the group selection just before and after forwprop2 (first unrolled iteration: lines after the 1st ptestz256 whose result feeds message)
+### base.c.116t.phiprop2
+  _1171 = __builtin_ia32_ptestz256 (_1170, _1170);
+  step_mask_1172 = _1171 + -1;
+  # DEBUG step_mask => step_mask_1172
+  _1173 = step_mask_1172 & 32;
+  _1186 = __builtin_ia32_ptestz256 (_1185, _1185);
+  step_mask_1187 = _1186 + -1;
+  # DEBUG step_mask => step_mask_1187
+  _1188 = step_mask_1187 & 16;
+  _1201 = __builtin_ia32_ptestz256 (_1200, _1200);
+  step_mask_1202 = _1201 + -1;
+  # DEBUG step_mask => step_mask_1202
+  _1203 = step_mask_1202 & 8;
+  _1216 = __builtin_ia32_ptestz256 (_1215, _1215);
+  step_mask_1217 = _1216 + -1;
+  # DEBUG step_mask => step_mask_1217
+  _1218 = step_mask_1217 & 4;
+  _1231 = __builtin_ia32_ptestz256 (_1230, _1230);
+  step_mask_1232 = _1231 + -1;
+  # DEBUG step_mask => step_mask_1232
+  _1233 = step_mask_1232 & 2;
+  _1246 = __builtin_ia32_ptestz256 (_1245, _1245);
+  step_mask_1247 = _1246 + -1;
+  # DEBUG step_mask => step_mask_1247
+  _1248 = step_mask_1247 & 1;
+  # DEBUG message => 112
+  # DEBUG message => 112
+  _1015 = __builtin_ia32_ptestz256 (_1014, _1014);
+  # DEBUG message_mask => _1018
+  # DEBUG message => 112
+  # DEBUG message => 112
+  _1034 = __builtin_ia32_ptestz256 (_1033, _1033);
+  # DEBUG message_mask => _1037
+  _1973 = _1972 ^ 112;
+  message_1044 = (size_t) _1973;
+  # DEBUG message => message_1044
+  # DEBUG message => message_1044
+  _1053 = __builtin_ia32_ptestz256 (_1052, _1052);
+  # DEBUG message_mask => _1056
+  _1974 = _1972 ^ 32;
+  _1062 = _1057 & _1061;
+  message_1063 = message_1044 ^ _1062;
+  # DEBUG message => message_1063
+  # DEBUG message => message_1063
+  _1072 = __builtin_ia32_ptestz256 (_1071, _1071);
+  # DEBUG message_mask => _1075
+  _1080 = message_1063 ^ 64;
+  _1081 = _1076 & _1080;
+  message_1082 = message_1063 ^ _1081;
+  # DEBUG message => message_1082
+  # DEBUG message => message_1082
+  _1091 = __builtin_ia32_ptestz256 (_1090, _1090);
+  # DEBUG message_mask => _1094
+  _1099 = message_1082 ^ 48;
+  _1100 = _1095 & _1099;
+  message_1101 = message_1082 ^ _1100;
+  # DEBUG message => message_1101
+  # DEBUG message => message_1101
+  _1110 = __builtin_ia32_ptestz256 (_1109, _1109);
+  # DEBUG message_mask => _1113
+  _1118 = message_1101 ^ 32;
+  _1119 = _1114 & _1118;
+  message_1120 = message_1101 ^ _1119;
+  # DEBUG message => message_1120
+  # DEBUG message => message_1120
+### base.c.117t.forwprop2
+  _1171 = __builtin_ia32_ptestz256 (_1170, _1170);
+  step_mask_1172 = _1171 + -1;
+  # DEBUG step_mask => step_mask_1172
+  _1173 = step_mask_1172 & 32;
+  _1186 = __builtin_ia32_ptestz256 (_1185, _1185);
+  step_mask_1187 = _1186 + -1;
+  # DEBUG step_mask => step_mask_1187
+  _1188 = step_mask_1187 & 16;
+  _1201 = __builtin_ia32_ptestz256 (_1200, _1200);
+  step_mask_1202 = _1201 + -1;
+  # DEBUG step_mask => step_mask_1202
+  _1203 = step_mask_1202 & 8;
+  _1216 = __builtin_ia32_ptestz256 (_1215, _1215);
+  step_mask_1217 = _1216 + -1;
+  # DEBUG step_mask => step_mask_1217
+  _1218 = step_mask_1217 & 4;
+  _1231 = __builtin_ia32_ptestz256 (_1230, _1230);
+  step_mask_1232 = _1231 + -1;
+  # DEBUG step_mask => step_mask_1232
+  _1233 = step_mask_1232 & 2;
+  _1246 = __builtin_ia32_ptestz256 (_1245, _1245);
+  step_mask_1247 = _1246 + -1;
+  # DEBUG step_mask => step_mask_1247
+  _1248 = step_mask_1247 & 1;
+  # DEBUG message => 112
+  # DEBUG message => 112
+  _1015 = __builtin_ia32_ptestz256 (_1014, _1014);
+  # DEBUG message_mask => _1018
+  # DEBUG message => 112
+  # DEBUG message => 112
+  _1034 = __builtin_ia32_ptestz256 (_1033, _1033);
+  # DEBUG message_mask => _1037
+  _1973 = _1972 ^ 112;
+  # DEBUG message => D#8
+  # DEBUG message => D#8
+  _1053 = __builtin_ia32_ptestz256 (_1052, _1052);
+  # DEBUG message_mask => -_1055
+  _1974 = _1972 ^ 32;
+  _2358 = _232 ^ _1973;
+  # DEBUG message => D#9
+  # DEBUG message => D#9
+  _1072 = __builtin_ia32_ptestz256 (_1071, _1071);
+  # DEBUG message_mask => -D#16
+  # DEBUG message => D#10
+  # DEBUG message => D#10
+  _1091 = __builtin_ia32_ptestz256 (_1090, _1090);
+  # DEBUG message_mask => -D#15
+  # DEBUG message => D#11
+  # DEBUG message => D#11
+  _1110 = __builtin_ia32_ptestz256 (_1109, _1109);
+  # DEBUG message_mask => -D#14
+  # DEBUG message => D#12
+  # DEBUG message => D#12
+
+## Candidate passes disabled one at a time (jcc on lines 185-189)
+  -fdisable-tree-phiopt1 : 3
+  -fdisable-tree-phiopt2 : 3
+  -fdisable-tree-phiopt3 : 3
+  -fdisable-tree-phiopt4 : 3
+  -fdisable-tree-ifcombine : 3
+  -fdisable-tree-ifcvt : 3
+  -fdisable-tree-isel : build error (cc1: note: disable pass tree-isel for functions in the range of [0, 4294967295]
+during RTL pass: expand
+In file included)
+  -fdisable-tree-forwprop1 : 3
+  -fdisable-tree-forwprop2 : 0
+  -fdisable-tree-forwprop3 : 3
+  -fdisable-tree-forwprop4 : 3
+  -fdisable-tree-vrp1 : 3
+  -fdisable-tree-vrp2 : 3
+  -fdisable-tree-dom2 : 3
+  -fdisable-tree-dom3 : 3
+  -fdisable-tree-threadfull1 : 3
+  -fdisable-tree-threadfull2 : 3
+  -fdisable-tree-cunroll : 3
+  -fdisable-tree-cunrolli : 0
+  -fdisable-rtl-ce1 : 3
+  -fdisable-rtl-ce2 : 4
+  -fdisable-rtl-ce3 : 3

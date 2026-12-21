@@ -1,0 +1,35 @@
+date (UTC): 2026-12-20T23:38:05Z
+source: /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c  sha256=d2cf96861973f6d4feee55eba80acf662c17f7c6526e4d3eccc6a4ab5888d9b5
+group-lines=188-190  row-lines=226-228  lane-lines=234-236
+clang-18  O0    jcc@group=0 jcc@row=0 jcc@lane=0 text=3677  -O0 -mavx -mavx2 -mbmi -mpclmul
+clang-18  O1    jcc@group=0 jcc@row=0 jcc@lane=0 text=1530  -O1 -mavx -mavx2 -mbmi -mpclmul
+clang-18  O2    jcc@group=0 jcc@row=0 jcc@lane=0 text=3823  -O2 -mavx -mavx2 -mbmi -mpclmul
+clang-18  O3    jcc@group=0 jcc@row=0 jcc@lane=0 text=3446  -O3 -mavx -mavx2 -mbmi -mpclmul
+clang-18  Os    jcc@group=0 jcc@row=0 jcc@lane=0 text=1331  -Os -mavx -mavx2 -mbmi -mpclmul
+clang-18  Oz    jcc@group=0 jcc@row=0 jcc@lane=0 text=1023  -Oz -mavx -mavx2 -mbmi -mpclmul
+clang-18  spec  jcc@group=0 jcc@row=0 jcc@lane=0 text=3465  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+clang-20  O0    jcc@group=0 jcc@row=0 jcc@lane=0 text=3562  -O0 -mavx -mavx2 -mbmi -mpclmul
+clang-20  O1    jcc@group=0 jcc@row=0 jcc@lane=0 text=1530  -O1 -mavx -mavx2 -mbmi -mpclmul
+clang-20  O2    jcc@group=0 jcc@row=0 jcc@lane=0 text=3936  -O2 -mavx -mavx2 -mbmi -mpclmul
+clang-20  O3    jcc@group=0 jcc@row=0 jcc@lane=0 text=3295  -O3 -mavx -mavx2 -mbmi -mpclmul
+clang-20  Os    jcc@group=0 jcc@row=0 jcc@lane=0 text=1285  -Os -mavx -mavx2 -mbmi -mpclmul
+clang-20  Oz    jcc@group=0 jcc@row=0 jcc@lane=0 text=1023  -Oz -mavx -mavx2 -mbmi -mpclmul
+clang-20  spec  jcc@group=0 jcc@row=0 jcc@lane=0 text=3291  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+gcc-15    O0    jcc@group=0 jcc@row=0 jcc@lane=0 text=3499  -O0 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    O1    jcc@group=0 jcc@row=0 jcc@lane=0 text=1608  -O1 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    O2    jcc@group=0 jcc@row=0 jcc@lane=0 text=1615  -O2 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    O3    jcc@group=0 jcc@row=0 jcc@lane=0 text=8180  -O3 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    Os    jcc@group=0 jcc@row=0 jcc@lane=0 text=969  -Os -mavx -mavx2 -mbmi -mpclmul
+gcc-15    spec  jcc@group=0 jcc@row=0 jcc@lane=0 text=8353  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+gcc-16    O0    jcc@group=0 jcc@row=0 jcc@lane=0 text=3499  -O0 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    O1    jcc@group=0 jcc@row=0 jcc@lane=0 text=1544  -O1 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    O2    jcc@group=0 jcc@row=0 jcc@lane=0 text=1675  -O2 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    O3    jcc@group=0 jcc@row=0 jcc@lane=0 text=8130  -O3 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    Os    jcc@group=0 jcc@row=0 jcc@lane=0 text=960  -Os -mavx -mavx2 -mbmi -mpclmul
+gcc-16    spec  jcc@group=0 jcc@row=0 jcc@lane=0 text=8292  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+gcc-13    O0    jcc@group=0 jcc@row=0 jcc@lane=0 text=3315  -O0 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    O1    jcc@group=0 jcc@row=0 jcc@lane=0 text=1426  -O1 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    O2    jcc@group=0 jcc@row=0 jcc@lane=0 text=1493  -O2 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    O3    jcc@group=0 jcc@row=0 jcc@lane=0 text=15715  -O3 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    Os    jcc@group=0 jcc@row=0 jcc@lane=0 text=1035  -Os -mavx -mavx2 -mbmi -mpclmul
+gcc-13    spec  jcc@group=0 jcc@row=0 jcc@lane=0 text=15965  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul

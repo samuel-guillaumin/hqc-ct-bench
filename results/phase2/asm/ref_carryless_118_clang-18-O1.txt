@@ -1,0 +1,105 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/clang-18-O1/harness
+9189c8e6d6a1e64924684d903fc92b38325c6eea87d5621b22ecad2b66783cb5  /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/clang-18-O1/harness
+# build: build: clang-18 -O1 -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include  -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/lib/fips202 -o /home/user/hqc_build/bin2/hqcv5.1-ref-h...
+# compiler: compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# excerpt: gf.c:118
+----- around objdump line 1623
+    2688:	nopl   0x0(%rax,%rax,1)
+    2690:	movzwl 0x8(%rsp,%rax,2),%ecx
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    2695:	xor    %ecx,%edi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:116
+    2697:	inc    %rax
+    269a:	cmp    $0x4,%rax
+    269e:	je     26aa <gf_generate+0x9a>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    26a0:	cmp    $0x3,%rax
+    26a4:	je     2690 <gf_generate+0x80>
+    26a6:	xor    %ecx,%ecx
+    26a8:	jmp    2695 <gf_generate+0x85>
+    26aa:	mov    $0x2,%eax
+    26af:	xor    %esi,%esi
+    26b1:	jmp    26e3 <gf_generate+0xd3>
+    26b3:	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:132
+    26c0:	movzwl %r9w,%r8d
+----- around objdump line 1629
+    269a:	cmp    $0x4,%rax
+    269e:	je     26aa <gf_generate+0x9a>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    26a0:	cmp    $0x3,%rax
+    26a4:	je     2690 <gf_generate+0x80>
+    26a6:	xor    %ecx,%ecx
+    26a8:	jmp    2695 <gf_generate+0x85>
+    26aa:	mov    $0x2,%eax
+    26af:	xor    %esi,%esi
+    26b1:	jmp    26e3 <gf_generate+0xd3>
+    26b3:	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:132
+    26c0:	movzwl %r9w,%r8d
+    26c4:	mov    %r8d,%r9d
+    26c7:	mov    %eax,%ecx
+    26c9:	shl    %cl,%r9d
+    26cc:	xor    %r9d,%edi
+    26cf:	mov    $0x8,%cl
+    26d1:	sub    %al,%cl
+----- around objdump line 1750
+    27c6:	cs nopw 0x0(%rax,%rax,1)
+    27d0:	movzwl -0x8(%rsp,%rcx,2),%edx
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    27d5:	xor    %edx,%r8d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:116
+    27d8:	inc    %rcx
+    27db:	cmp    $0x4,%rcx
+    27df:	je     27ea <gf_mul+0x5a>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    27e1:	cmp    %rcx,%rax
+    27e4:	je     27d0 <gf_mul+0x40>
+    27e6:	xor    %edx,%edx
+    27e8:	jmp    27d5 <gf_mul+0x45>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:114
+    27ea:	movzbl %dil,%edi
+    27ee:	mov    $0x2,%edx
+    27f3:	xor    %eax,%eax
+    27f5:	jmp    2823 <gf_mul+0x93>
+    27f7:	nopw   0x0(%rax,%rax,1)
+----- around objdump line 1756
+    27db:	cmp    $0x4,%rcx
+    27df:	je     27ea <gf_mul+0x5a>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    27e1:	cmp    %rcx,%rax
+    27e4:	je     27d0 <gf_mul+0x40>
+    27e6:	xor    %edx,%edx
+    27e8:	jmp    27d5 <gf_mul+0x45>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:114
+    27ea:	movzbl %dil,%edi
+    27ee:	mov    $0x2,%edx
+    27f3:	xor    %eax,%eax
+    27f5:	jmp    2823 <gf_mul+0x93>
+    27f7:	nopw   0x0(%rax,%rax,1)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:132
+    2800:	movzwl %r10w,%r9d
+    2804:	mov    %r9d,%r10d
+    2807:	mov    %edx,%ecx
+    2809:	shl    %cl,%r10d
+    280c:	xor    %r10d,%r8d
+----- around objdump line 1885
+    2917:	nopw   0x0(%rax,%rax,1)
+    2920:	movzwl -0x8(%rsp,%rcx,2),%r9d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    2926:	xor    %r9d,%r8d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:116
+    2929:	inc    %rcx
+    292c:	cmp    $0x4,%rcx
+    2930:	je     293c <gf_carryless_mul+0x5c>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:118
+    2932:	cmp    %rcx,%rax
+    2935:	je     2920 <gf_carryless_mul+0x40>
+    2937:	xor    %r9d,%r9d
+    293a:	jmp    2926 <gf_carryless_mul+0x46>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/gf.c:114
+    293c:	movzbl %sil,%r9d
+    2940:	mov    $0x2,%eax
+    2945:	xor    %esi,%esi
+    2947:	jmp    2973 <gf_carryless_mul+0x93>
+    2949:	nopl   0x0(%rax)

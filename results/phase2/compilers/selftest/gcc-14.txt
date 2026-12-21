@@ -1,0 +1,4 @@
+compiler: gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+build: gcc-14 -O2 -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -o /home/user/hqc_build/selftest2/varlat_selftest_gcc-14 /mnt/c/Users/user/Desktop/hqc_crypto/tools/selftest/varlat_selftest.c
+div instructions in do_div: 1
+result: div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes

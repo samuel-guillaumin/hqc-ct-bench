@@ -1,0 +1,105 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/clang-20-O2/harness
+752277c5d030561268bcb446e4339709884cfea6c883db93980a71d3707ddb4f  /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/clang-20-O2/harness
+# build: build: clang-20 -O2 -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include  -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/lib/fips202 -o /home/user/hqc_build/bin2/hqcv5.1-ref-h...
+# compiler: compiler: Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+# excerpt: vector.c:156
+----- around objdump line 6944
+    6dc4:	pshufd $0xb1,%xmm5,%xmm4
+    6dc9:	pand   %xmm5,%xmm4
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    6dcd:	pand   0x130(%rsp,%rdi,2),%xmm6
+    6dd6:	pand   0x140(%rsp,%rdi,2),%xmm4
+    6ddf:	por    %xmm6,%xmm1
+    6de3:	por    %xmm4,%xmm2
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:152
+    6de7:	add    $0x10,%rdi
+    6deb:	cmp    %rdi,%rdx
+    6dee:	jne    6da0 <vect_write_support_to_vector+0x1a0>
+    6df0:	por    %xmm1,%xmm2
+    6df4:	pshufd $0xee,%xmm2,%xmm1
+    6df9:	por    %xmm2,%xmm1
+    6dfd:	movq   %xmm1,%rdi
+    6e02:	mov    %rcx,%r8
+    6e05:	cmp    %eax,%ecx
+    6e07:	jne    6e27 <vect_write_support_to_vector+0x227>
+    6e09:	jmp    6d52 <vect_write_support_to_vector+0x152>
+----- around objdump line 6963
+    6e0e:	xchg   %ax,%ax
+    6e10:	mov    0x130(%rsp,%r8,8),%r9
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    6e18:	or     %r9,%rdi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:152
+    6e1b:	inc    %r8
+    6e1e:	cmp    %r8,%rax
+    6e21:	je     6d52 <vect_write_support_to_vector+0x152>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:153
+    6e27:	mov    (%rsp,%r8,4),%r9d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:154
+    6e2b:	cmp    %r9,%rsi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    6e2e:	je     6e10 <vect_write_support_to_vector+0x210>
+    6e30:	xor    %r9d,%r9d
+    6e33:	jmp    6e18 <vect_write_support_to_vector+0x218>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:160
+    6e35:	add    $0x390,%rsp
+    6e3c:	pop    %rbx
+----- around objdump line 6973
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:154
+    6e2b:	cmp    %r9,%rsi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    6e2e:	je     6e10 <vect_write_support_to_vector+0x210>
+    6e30:	xor    %r9d,%r9d
+    6e33:	jmp    6e18 <vect_write_support_to_vector+0x218>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:160
+    6e35:	add    $0x390,%rsp
+    6e3c:	pop    %rbx
+    6e3d:	pop    %r14
+    6e3f:	pop    %r15
+    6e41:	ret
+    6e42:	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+
+0000000000006e50 <vect_sample_fixed_weight1>:
+vect_sample_fixed_weight1():
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:177
+    6e50:	push   %rbp
+    6e51:	push   %r15
+----- around objdump line 7249
+    71fb:	pshufd $0xb1,%xmm5,%xmm4
+    7200:	pand   %xmm5,%xmm4
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    7204:	pand   0x260(%rsp,%rsi,2),%xmm6
+    720d:	pand   0x270(%rsp,%rsi,2),%xmm4
+    7216:	por    %xmm6,%xmm1
+    721a:	por    %xmm4,%xmm2
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:152
+    721e:	add    $0x10,%rsi
+    7222:	cmp    %rsi,%rcx
+    7225:	jne    71d0 <vect_sample_fixed_weight1+0x380>
+    7227:	por    %xmm1,%xmm2
+    722b:	pshufd $0xee,%xmm2,%xmm1
+    7230:	por    %xmm2,%xmm1
+    7234:	movq   %xmm1,%rsi
+    7239:	mov    %rax,%rdi
+    723c:	cmp    %r13d,%eax
+    723f:	jne    7267 <vect_sample_fixed_weight1+0x417>
+    7241:	jmp    7182 <vect_sample_fixed_weight1+0x332>
+----- around objdump line 7268
+    7246:	cs nopw 0x0(%rax,%rax,1)
+    7250:	mov    0x260(%rsp,%rdi,8),%r8
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    7258:	or     %r8,%rsi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:152
+    725b:	inc    %rdi
+    725e:	cmp    %rdi,%r13
+    7261:	je     7182 <vect_sample_fixed_weight1+0x332>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:153
+    7267:	mov    0x130(%rsp,%rdi,4),%r8d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:154
+    726f:	cmp    %r8,%rdx
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:156
+    7272:	je     7250 <vect_sample_fixed_weight1+0x400>
+    7274:	xor    %r8d,%r8d
+    7277:	jmp    7258 <vect_sample_fixed_weight1+0x408>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/vector.c:181
+    7279:	add    $0x4c8,%rsp
+    7280:	pop    %rbx

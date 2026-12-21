@@ -1,0 +1,26 @@
+date (UTC): 2026-12-20T23:37:06Z
+cpu:  AMD Ryzen 7 5700X 8-Core Processor
+kernel: Linux DESKTOP-ISTOQPA 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+compiler: clang-20
+  Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+  Target: x86_64-pc-linux-gnu
+  Thread model: posix
+  InstalledDir: /usr/lib/llvm-20/bin
+valgrind: /home/user/opt/valgrind-3.22.0-varlat/bin/valgrind (valgrind-3.22.0) + KyberSlash varlat patch 20240730
+source dir: /home/user/hqc_build/src/hqc-v5.1.0
+source commit: 06567ccbad10580d78dd7863b15d23f41076d57f (tag v5.1.0)
+reed_muller.c sha256: 15332a0ac37adfead08a08c68b1b77a2612507e1f6f2e2564e872d121713f374
+target: hqcv5.1-avx-hqc1  optset: Oz  extra defs: none
+build: clang-20 -Oz -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mbmi -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/lib/fips202 -o /home/user/hqc_build/bin3/hqcv5.1-avx-hqc1/clang-20-Oz/harness /mnt/c/Users/user/Desktop/hqc_crypto/tools/harness/ct_kem_harness.c /home/user/hqc_build/src/hqc-v5.1.0/src/common/code.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/common/crypto_memset.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-kem.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/common/symmetric.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/gf.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/hqc-1/reed_solomon.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1/gf2x.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc.c
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/parsing.c /home/user/hqc_build/src/hqc-v5.1.0/lib/fips202/fips202.c -Wl,--wrap=hash_i -Wl,--wrap=hqc_pke_keygen
+d5229d7d24bcbf4d6e0d655b20b134d7e1b46732a023f99ae09d0c68ebe90d66  /home/user/hqc_build/bin3/hqcv5.1-avx-hqc1/clang-20-Oz/harness
+seconds: build=5 valgrind=3

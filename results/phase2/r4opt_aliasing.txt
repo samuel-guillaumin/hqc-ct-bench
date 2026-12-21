@@ -1,0 +1,18 @@
+﻿r4opt-2023-04-30-O2                       0/20 match
+r4opt-2023-04-30-O2-nsa                  20/20 match
+r4opt-2023-04-30-Os                       0/20 match
+r4opt-2023-04-30-Os-nsa                  20/20 match
+r4opt-2023-04-30-O3                      20/20 match
+r4opt-2023-04-30-O3-nsa                  20/20 match
+/home/user/hqc_build/src/r4-2023-04-30-opt-hqc128/src/reed_muller.c:245:38: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/r4-2023-04-30-opt-hqc128/src/reed_muller.c:266:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/r4-2023-04-30-opt-hqc128/src/reed_muller.c:293:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+r4opt-2024-02-23-O2                       0/20 match
+r4opt-2024-02-23-O2-nsa                  20/20 match
+r4opt-2024-02-23-Os                       0/20 match
+r4opt-2024-02-23-Os-nsa                  20/20 match
+r4opt-2024-02-23-O3                      20/20 match
+r4opt-2024-02-23-O3-nsa                  20/20 match
+/home/user/hqc_build/src/r4-2024-02-23-opt-hqc128/src/reed_muller.c:245:38: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/r4-2024-02-23-opt-hqc128/src/reed_muller.c:266:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]
+/home/user/hqc_build/src/r4-2024-02-23-opt-hqc128/src/reed_muller.c:293:5: warning: dereferencing type-punned pointer might break strict-aliasing rules [-Wstrict-aliasing]

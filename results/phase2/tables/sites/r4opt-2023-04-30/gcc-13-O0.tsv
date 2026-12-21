@@ -1,0 +1,2 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+D	varlat	vect_set_random_fixed_weight	vector.c:51	decaps,encaps,keygen	encrypt,keygen,sk-parse	1071	vect_set_random_fixed_weight < hqc_pke_keygen < crypto_kem_keypair < main

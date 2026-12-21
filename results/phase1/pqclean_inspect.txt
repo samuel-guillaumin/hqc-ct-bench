@@ -1,0 +1,92 @@
+### origin/HEAD
+0586a824fc0d49df0b6b6e9179d8d15d06d0974f 2026-08-04T08:48:51+02:00 Merge pull request #614 from PQClean/readme-retirement-alternatives
+### 2cc6471
+FOUND 2cc64716044832eea747234ddbffc06746ab815d
+commit 2cc64716044832eea747234ddbffc06746ab815d
+Merge: c23f6bf8 07633bdf
+Author:     Thom Wiggers <<email redacted>>
+AuthorDate: Mon Apr 14 13:45:34 2025 +0200
+Commit:     GitHub <<email redacted>>
+CommitDate: Mon Apr 14 13:45:34 2025 +0200
+
+    Merge pull request #592 from tniessen/remove-defines
+    
+    Replace macros in ML-DSA-87 clean/avx2 API and add regression test
+in branches: origin/HEAD->origin/master origin/master 
+### hqc dirs at 2cc6471
+crypto_kem/hqc-128
+crypto_kem/hqc-192
+crypto_kem/hqc-256
+### hqc-128 files at 2cc6471
+crypto_kem/hqc-128/META.yml
+crypto_kem/hqc-128/clean/LICENSE
+crypto_kem/hqc-128/clean/Makefile
+crypto_kem/hqc-128/clean/Makefile.Microsoft_nmake
+crypto_kem/hqc-128/clean/api.h
+crypto_kem/hqc-128/clean/code.c
+crypto_kem/hqc-128/clean/code.h
+crypto_kem/hqc-128/clean/domains.h
+crypto_kem/hqc-128/clean/fft.c
+crypto_kem/hqc-128/clean/fft.h
+crypto_kem/hqc-128/clean/gf.c
+crypto_kem/hqc-128/clean/gf.h
+crypto_kem/hqc-128/clean/gf2x.c
+crypto_kem/hqc-128/clean/gf2x.h
+crypto_kem/hqc-128/clean/hqc.c
+crypto_kem/hqc-128/clean/hqc.h
+crypto_kem/hqc-128/clean/kem.c
+crypto_kem/hqc-128/clean/parameters.h
+crypto_kem/hqc-128/clean/parsing.c
+crypto_kem/hqc-128/clean/parsing.h
+crypto_kem/hqc-128/clean/reed_muller.c
+crypto_kem/hqc-128/clean/reed_muller.h
+crypto_kem/hqc-128/clean/reed_solomon.c
+crypto_kem/hqc-128/clean/reed_solomon.h
+crypto_kem/hqc-128/clean/shake_ds.c
+crypto_kem/hqc-128/clean/shake_ds.h
+crypto_kem/hqc-128/clean/shake_prng.c
+crypto_kem/hqc-128/clean/shake_prng.h
+crypto_kem/hqc-128/clean/vector.c
+crypto_kem/hqc-128/clean/vector.h
+### history touching crypto_kem/hqc-* (all commits, oldest last)
+99630892b15a1d7af18e057a933b31a8d0ece242 2024-12-10T09:57:40-05:00 Spencer Wilson | Fix decapsulation bug in HQC
+0657749a785db30e7f49e9435452cb042edb1852 2023-10-16T15:43:07+02:00 Spencer Wilson | Update HQC to 2023-04-30 submission (#512)
+52e1b5c94bc4cfa5487434ecb08ee50d59af9c0c 2020-10-25T22:18:26-04:00 John M. Schanck | HQC: update from upstream
+16cf67bee55de2239c27721fb60a692d86151984 2020-10-25T22:18:26-04:00 John M. Schanck | hqc: pclmul to pclmulqdq
+4f44dc7e342cd5053510bd118db214f2bfbf545b 2020-10-25T22:18:23-04:00 John M. Schanck | hqc: Add -Wshadow and fix shadowing warnings
+40d5b64fd00673eb0fcb612c867747098694aa7a 2020-10-05T12:55:34-04:00 John M. Schanck | HQC: updated packaging script. should resolve #327
+3a589a130126a78add4d35b743d11f78b63348e6 2020-10-01T17:27:44+00:00 mergify[bot] | Merge branch 'master' into fix-test_symbol_namespace
+1302bbbffb939792bbafa11dbe67a69368e52795 2020-10-01T09:21:50+02:00 Thom Wiggers | Fix flags specified in HQC meta files
+325750f3960687d0e9c0b310646f15db903d90f8 2020-10-01T09:17:54+02:00 Thom Wiggers | Namespace global variable in HQC
+0dee1d6aa64907daa2970e70a5f3b1ef90b33693 2020-09-15T11:54:11-04:00 John M. Schanck | readability changes
+5807a5400c5ad14641eef397713f1bb666e3f1df 2020-09-14T17:47:08-04:00 John M. Schanck | trying to satisfy ms again
+601e78e0a120db0b3256d97b72d2954cb824ba8d 2020-09-14T17:36:52-04:00 John M. Schanck | ms compiler
+43498b628dcb1cbfbd83c01c0e3c0d8156f9bb11 2020-09-14T17:11:08-04:00 John M. Schanck | typo and unary negation
+7fb5b0e9a47dcff6bd222664f19f67d3f6063b7d 2020-09-14T17:02:28-04:00 John M. Schanck | Revert "ms compiler changes for fft.c"
+15330871bfa4bfe8aec5d5d2b26dc5775888a5cf 2020-09-14T16:44:09-04:00 John M. Schanck | uniform vect_compare implementations
+6499f188554e61704dd947918c49d1cdeaee461b 2020-09-14T13:19:20-04:00 John M. Schanck | negative return code
+99bed07f6476d0243b3981051c087ad5249c5c43 2020-09-14T13:04:38-04:00 John M. Schanck | ms compiler changes for fft.c
+721610cca77e3312426f667e8627ea7123e06e25 2020-09-14T12:53:28-04:00 John M. Schanck | simplify clean/repetition.c and satisfy test_boolean
+470c2662f90f1f0035e90475c96147eb924dc5a7 2020-09-14T11:27:56-04:00 John M. Schanck | Fix non-constant time FO test
+d4008c7f1e54676ad3f0ed9f95c82985f649951d 2020-09-13T14:44:34-04:00 John M. Schanck | uint8_t api for encode/decode in optimized rmrs
+4da9f0b087107df1bbf4b720ae14b269b7edb552 2020-09-13T12:23:25-04:00 John M. Schanck | more endianness fixes
+d9e093c1addf770136fa9bea8566fd7b7f2c58e8 2020-09-12T20:15:07-04:00 John M. Schanck | satisfy MS compiler
+0ff7886b08c7c4b2c92257c62ad58f033dabfc51 2020-09-11T17:02:19-04:00 John M. Schanck | narrowing warnings
+906b3ca175053626c82f5b2b57229a9fca72101f 2020-09-11T13:36:03-04:00 John M. Schanck | more endianness fixes
+e95daec1dd90ecbe40b0d4c69514cbc420b9023b 2020-09-11T12:47:03-04:00 John M. Schanck | remove unused function
+4aab2dcb2364a09f0e982a9e2cf95de28da3e287 2020-09-11T12:38:08-04:00 John M. Schanck | Rename log and exp to gf_log and gf_exp
+04f7375c3228bf4f595005146475924e06139335 2020-09-10T19:30:03-04:00 John M. Schanck | Some MS compiler fixes
+cc7eae7ce7b29105f3f404ff02172fd353f34115 2020-09-10T17:15:55-04:00 John M. Schanck | typo and more endianness fixes
+de4e3b49abf5dd6c3f340dfc9441e9628f4440c4 2020-09-10T17:02:22-04:00 John M. Schanck | remove spaces before semicolons
+2a261a3f3612035044b9e29d4e026d1d8e4fda55 2020-09-10T16:27:12-04:00 John M. Schanck | Fix endianness issues
+1309009b592cbac0df4871716c9a9959c8dc89ea 2020-09-10T16:26:03-04:00 John M. Schanck | compiler warnings
+23238dbed506037679201f161888900ed25dc15d 2020-09-10T10:26:30-04:00 John M. Schanck | Initialize arrays in fft.c and fix a few compiler warnings
+859522e1c4559fce38fc1eedf7fd79a7615ecb92 2020-09-09T17:20:11-04:00 John M. Schanck | Fix left shift overflow for MASK_N2
+b3a651aebec136eb16614d12bd14025ef3b8dc30 2020-09-09T16:52:51-04:00 John M. Schanck | Remove BITMASK macro
+57282fe962a00eb72b8d99cbbf31e84c1c254ff5 2020-09-08T10:23:00-04:00 John M. Schanck | Fix an avx2/gf2x.c buffer overflow
+9113313eab5a86f506d208b299f9382cce9f9a23 2020-09-07T17:39:21-04:00 John M. Schanck | Replace avx2 'reduce' in gf2x
+c2083e13d7d6618138e3229111f6e20b85d3c3a2 2020-09-07T16:10:13-04:00 John M. Schanck | New HQC and HQC-RMRS from upstream
+### hqc dirs at origin/HEAD
+crypto_kem/hqc-128
+crypto_kem/hqc-192
+crypto_kem/hqc-256

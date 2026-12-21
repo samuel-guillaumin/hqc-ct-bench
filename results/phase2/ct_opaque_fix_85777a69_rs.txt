@@ -1,0 +1,77 @@
+﻿commit 85777a6933af6884a89e9dae318de55997d59784
+Author: Loïc Bidoux <<email redacted>>
+Date:   Mon Nov 9 20:40:16 2026 +0400
+
+    Fix defects in RM find_peaks
+
+diff --git a/src/ref/reed_solomon.c b/src/ref/reed_solomon.c
+index 050e77e..966c554 100644
+--- a/src/ref/reed_solomon.c
++++ b/src/ref/reed_solomon.c
+@@ -8,6 +8,7 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include "crypto_memset.h"
++#include "ct_opaque.h"
+ #include "gf.h"
+ #include "parameters.h"
+ #ifdef VERBOSE
+@@ -15,23 +16,6 @@
+ #include <stdio.h>
+ #endif
+ 
+-/**
+- * @brief Compiler helpers for constant-time routines.
+- *
+- * On GCC/Clang, CT_OPAQUE(x) makes the value of x opaque to the optimizer: the
+- * compiler can no longer make assumptions about it, without actually reading or
+- * writing it each time it is referenced. Other compilers fall back to volatile.
+- * This only constrains the optimizer; it is not a memory fence.
+- */
+-
+-#if defined(__GNUC__) || defined(__clang__)
+-#define CT_VOLATILE
+-#define CT_OPAQUE(var) __asm__("" : "+r"(var) : /* no inputs */)
+-#else
+-#define CT_VOLATILE volatile
+-#define CT_OPAQUE(var)
+-#endif
+-
+ static inline uint16_t mod(uint16_t i, uint16_t modulus);
+ static inline uint16_t make_nonzero_mask(uint16_t x);
+ static inline uint8_t is_zero(uint8_t x);
+diff --git a/src/x86_64/avx256/hqc-1/reed_solomon.c b/src/x86_64/avx256/hqc-1/reed_solomon.c
+index 5c1cefb..efbd2ec 100644
+--- a/src/x86_64/avx256/hqc-1/reed_solomon.c
++++ b/src/x86_64/avx256/hqc-1/reed_solomon.c
+@@ -8,6 +8,7 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include "crypto_memset.h"
++#include "ct_opaque.h"
+ #include "gf.h"
+ #include "parameters.h"
+ #ifdef VERBOSE
+@@ -15,22 +16,6 @@
+ #include <stdio.h>
+ #endif
+ 
+-/**
+- * @brief Compiler helpers for constant-time routines.
+- *
+- * On GCC/Clang, CT_OPAQUE(x) makes the value of x opaque to the optimizer: the
+- * compiler can no longer make assumptions about it, without actually reading or
+- * writing it each time it is referenced. Other compilers fall back to volatile.
+- * This only constrains the optimizer; it is not a memory fence.
+- */
+-#if defined(__GNUC__) || defined(__clang__)
+-#define CT_VOLATILE
+-#define CT_OPAQUE(var) __asm__("" : "+r"(var) : /* no inputs */)
+-#else
+-#define CT_VOLATILE volatile
+-#define CT_OPAQUE(var)
+-#endif
+-
+ /**
+  * @def GF_LANES
+  * @brief Number of GF(2^8) values per AVX2 vector: 16 lanes of 16 bits.

@@ -1,0 +1,45 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/gcc-14-Os/harness
+6f051ac3b14652dfc1f7e418bf31d28e17d56ae3c0ca2f4c0c421e48885cd4c0  /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/gcc-14-Os/harness
+# build: build: gcc-14 -Os -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include  -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/lib/fips202 -o /home/user/hqc_build/bin2/hqcv5.1-ref-hqc...
+# compiler: compiler: gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+# excerpt: reed_muller.c:155
+----- around objdump line 3260
+    32f9:	cmovs  %r11d,%edx
+    32fd:	or     %edx,%eax
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:155
+    32ff:	cmp    %esi,%eax
+    3301:	jle    3309 <find_peaks+0x40>
+    3303:	mov    %ecx,%r9d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:155 (discriminator 1)
+    3306:	mov    %r8d,%r10d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:157
+    3309:	cmp    %eax,%esi
+    330b:	cmovl  %eax,%esi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:150 (discriminator 1)
+    330e:	inc    %rcx
+    3311:	cmp    $0x80,%rcx
+    3318:	jne    32d7 <find_peaks+0xe>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:160
+    331a:	xor    %eax,%eax
+    331c:	test   %r10d,%r10d
+    331f:	setg   %al
+----- around objdump line 3264
+    3301:	jle    3309 <find_peaks+0x40>
+    3303:	mov    %ecx,%r9d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:155 (discriminator 1)
+    3306:	mov    %r8d,%r10d
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:157
+    3309:	cmp    %eax,%esi
+    330b:	cmovl  %eax,%esi
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:150 (discriminator 1)
+    330e:	inc    %rcx
+    3311:	cmp    $0x80,%rcx
+    3318:	jne    32d7 <find_peaks+0xe>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:160
+    331a:	xor    %eax,%eax
+    331c:	test   %r10d,%r10d
+    331f:	setg   %al
+    3322:	shl    $0x7,%eax
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:160 (discriminator 4)
+    3325:	or     %r9d,%eax
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:162

@@ -1,0 +1,26 @@
+date (UTC): 2026-12-20T23:46:34Z
+cpu:  AMD Ryzen 7 5700X 8-Core Processor
+kernel: Linux DESKTOP-ISTOQPA 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+compiler: clang-20
+  Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+  Target: x86_64-pc-linux-gnu
+  Thread model: posix
+  InstalledDir: /usr/lib/llvm-20/bin
+valgrind: /home/user/opt/valgrind-3.22.0-varlat/bin/valgrind (valgrind-3.22.0) + KyberSlash varlat patch 20240730
+source dir: /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque
+source commit: 0b97cb0c70eed06fe1763eeb9b9ef301574b9e8f (v5.1.1) + results/phase3/lane_ct_opaque.patch
+reed_muller.c sha256: d2cf96861973f6d4feee55eba80acf662c17f7c6526e4d3eccc6a4ab5888d9b5
+target: hqcv511lane-avx-hqc5  optset: Oz  extra defs: none
+build: clang-20 -Oz -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mbmi -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/common -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/common/hqc-5 -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/common -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/common/hqc-5 -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256 -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/hqc-5 -I/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/lib/fips202 -o /home/user/hqc_build/bin3/hqcv511lane-avx-hqc5/clang-20-Oz/harness /mnt/c/Users/user/Desktop/hqc_crypto/tools/harness/ct_kem_harness.c /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/common/code.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/common/crypto_memset.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/common/hqc-kem.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/common/symmetric.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/gf.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/hqc-5/reed_solomon.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/common/hqc-5/gf2x.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/common/hqc.c
+/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/common/parsing.c /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/lib/fips202/fips202.c -Wl,--wrap=hash_i -Wl,--wrap=hqc_pke_keygen
+b44124cce3790c9b13366df37eb0142d086bd6c0bb589ddbfe4dd17b73bd65ca  /home/user/hqc_build/bin3/hqcv511lane-avx-hqc5/clang-20-Oz/harness
+seconds: build=5 valgrind=3

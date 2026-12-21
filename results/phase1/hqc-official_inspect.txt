@@ -1,0 +1,64 @@
+### remote
+origin	https://gitlab.com/pqc-hqc/hqc.git (fetch)
+origin	https://gitlab.com/pqc-hqc/hqc.git (push)
+### branches
+  origin/4-make-portable-implementation-compatible-with-macos  1197d4ac1f7a102af5992bce593731bfdf17b485 Make HQC compile on arm processor
+  origin/50-improve-rs-decoding-performances                   06567ccbad10580d78dd7863b15d23f41076d57f Release v5.1.0
+  origin/56-fix-defects-in-rm-find_peaks                       85777a6933af6884a89e9dae318de55997d59784 Fix defects in RM find_peaks
+  origin/57-add-support-for-xkcp-based-fips-202-implementation 06567ccbad10580d78dd7863b15d23f41076d57f Release v5.1.0
+  origin/HEAD                                                  -> origin/main
+  origin/main                                                  06567ccbad10580d78dd7863b15d23f41076d57f Release v5.1.0
+  origin/next-release                                          06567ccbad10580d78dd7863b15d23f41076d57f Release v5.1.0
+### tags (name -> commit, date)
+v5.0.0 f46e54222ffb76706678a9ec8a43cd2188a12ab176483fcbe3817e65d79a3620fde701e903539c76 2025-08-26T10:43:54+04:00
+v5.1.0 06567ccbad10580d78dd7863b15d23f41076d57fbd3ed177e883aa04ba2db6b029599d662f88ca6f 2026-10-26T18:12:59+04:00
+### full log (all refs)
+85777a6933af6884a89e9dae318de55997d59784 2026-11-09T20:43:46+04:00 Loïc Bidoux | Fix defects in RM find_peaks
+06567ccbad10580d78dd7863b15d23f41076d57f 2026-10-26T16:22:52+04:00 Loïc Bidoux | Release v5.1.0
+5bcef6f811aeb597896e41c39e4a14f3c1e6dcc4 2026-10-26T16:18:21+04:00 Loïc Bidoux | Update README (security goals, contributing)
+938bfe14682cb9e4240b3ed6543c719731d1d32c 2026-10-26T16:18:21+04:00 Slim Bettaieb | Improve RS decoding performance
+1e943cc767e95452a359b6d2bc6a8ddc5b484d34 2026-10-26T16:18:21+04:00 Slim Bettaieb | Remove -flto from compilation flags
+5900d9129909e572fb713f1c43bf17909b6de49f 2026-10-26T16:18:21+04:00 Slim Bettaieb | Update RM(1,7) generator matrix
+46c4dd1219910918f4f7a1b37dab8dcfeef1657d 2026-10-26T16:18:21+04:00 Slim Bettaieb | Update XOF domain separator
+b1dc633fd18162ed2a30e3a9d933453e6e031263 2026-10-26T16:18:21+04:00 Slim Bettaieb | Update w, w_r, w_e parameters
+df88ba62935787d356829cc9376e367868cea2d9 2026-10-26T16:18:21+04:00 Slim Bettaieb | Switch to compressed format for dk_kem
+d63f22eadca907e4b3db68641d4481060c1eae25 2026-10-26T16:18:20+04:00 Slim Bettaieb | Update HQC-KEM API
+6268ea3ad3bd7224a19408a89945dd96655c795f 2026-10-26T16:18:20+04:00 Loïc Bidoux | Add script to update the KAT folder
+6d66bb7113cea284e15ed4de6bfd79c651d9187e 2026-10-26T16:18:20+04:00 Slim Bettaieb | Update polynomial used in GF(2^8)
+cefbc8c245d7bccfc6f04a014a3b9fb2afc19adf 2026-10-26T16:18:20+04:00 Slim Bettaieb | Update sampling
+13a20cae039fa7c802fa4cf1eb34a1886e5e87e4 2026-10-26T16:18:20+04:00 Slim Bettaieb | Add NTL-based unit tests for vect_mul
+1197d4ac1f7a102af5992bce593731bfdf17b485 2026-09-26T19:53:53+04:00 Sara Zafar Jafarzadeh | Make HQC compile on arm processor
+f46e54222ffb76706678a9ec8a43cd2188a12ab1 2025-08-22T17:05:37+04:00 Slim Bettaieb | Release v5.0.0
+801771d46a897cd8a52cc161e34db975e63232eb 2025-08-22T12:29:57+04:00 lbidoux | Initial commit
+### cited hashes
+f46e5422: FOUND f46e54222ffb76706678a9ec8a43cd2188a12ab1 2025-08-22T17:05:37+04:00 | Release v5.0.0
+   tags: v5.0.0 
+   in branches: origin/4-make-portable-implementation-compatible-with-macos origin/50-improve-rs-decoding-performances origin/56-fix-defects-in-rm-find_peaks origin/57-add-support-for-xkcp-based-fips-202-implementation origin/HEAD->origin/main origin/main origin/next-release 
+161cd4fd: NOT FOUND
+296425bd: NOT FOUND
+06567cc: FOUND 06567ccbad10580d78dd7863b15d23f41076d57f 2026-10-26T16:22:52+04:00 | Release v5.1.0
+   tags: v5.1.0 
+   in branches: origin/50-improve-rs-decoding-performances origin/56-fix-defects-in-rm-find_peaks origin/57-add-support-for-xkcp-based-fips-202-implementation origin/HEAD->origin/main origin/main origin/next-release 
+### top-level tree at HEAD
+.clang-format
+.gitignore
+.gitlab-ci.yml
+CHANGELOG
+CMakeLists.txt
+LICENSE
+README.md
+kats
+lib
+packaging
+src
+tests
+tools
+### CHANGELOG candidates
+CHANGELOG
+README.md
+packaging/README.md
+packaging/utils/CHANGELOG.md
+packaging/utils/README
+packaging/utils/README_ref
+packaging/utils/README_x86_64
+tools/README.md

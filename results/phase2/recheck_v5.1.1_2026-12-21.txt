@@ -1,0 +1,34 @@
+﻿date (UTC): 2026-12-20T23:04:12Z
+source: /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c  group-line=188 (+2)  lane-line=234 (+1)
+clang-18  O0    jcc@group=0 jcc@lane=0  -O0 -mavx -mavx2 -mbmi -mpclmul
+clang-18  O1    jcc@group=0 jcc@lane=1  -O1 -mavx -mavx2 -mbmi -mpclmul
+clang-18  O2    jcc@group=0 jcc@lane=0  -O2 -mavx -mavx2 -mbmi -mpclmul
+clang-18  O3    jcc@group=0 jcc@lane=0  -O3 -mavx -mavx2 -mbmi -mpclmul
+clang-18  Os    jcc@group=0 jcc@lane=0  -Os -mavx -mavx2 -mbmi -mpclmul
+clang-18  Oz    jcc@group=0 jcc@lane=1  -Oz -mavx -mavx2 -mbmi -mpclmul
+clang-18  spec  jcc@group=0 jcc@lane=0  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+clang-20  O0    jcc@group=0 jcc@lane=0  -O0 -mavx -mavx2 -mbmi -mpclmul
+clang-20  O1    jcc@group=0 jcc@lane=1  -O1 -mavx -mavx2 -mbmi -mpclmul
+clang-20  O2    jcc@group=0 jcc@lane=0  -O2 -mavx -mavx2 -mbmi -mpclmul
+clang-20  O3    jcc@group=0 jcc@lane=0  -O3 -mavx -mavx2 -mbmi -mpclmul
+clang-20  Os    jcc@group=0 jcc@lane=0  -Os -mavx -mavx2 -mbmi -mpclmul
+clang-20  Oz    jcc@group=0 jcc@lane=1  -Oz -mavx -mavx2 -mbmi -mpclmul
+clang-20  spec  jcc@group=0 jcc@lane=0  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+gcc-15    O0    jcc@group=0 jcc@lane=0  -O0 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    O1    jcc@group=0 jcc@lane=0  -O1 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    O2    jcc@group=0 jcc@lane=0  -O2 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    O3    jcc@group=0 jcc@lane=0  -O3 -mavx -mavx2 -mbmi -mpclmul
+gcc-15    Os    jcc@group=0 jcc@lane=0  -Os -mavx -mavx2 -mbmi -mpclmul
+gcc-15    spec  jcc@group=0 jcc@lane=0  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+gcc-16    O0    jcc@group=0 jcc@lane=0  -O0 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    O1    jcc@group=0 jcc@lane=0  -O1 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    O2    jcc@group=0 jcc@lane=0  -O2 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    O3    jcc@group=0 jcc@lane=0  -O3 -mavx -mavx2 -mbmi -mpclmul
+gcc-16    Os    jcc@group=0 jcc@lane=0  -Os -mavx -mavx2 -mbmi -mpclmul
+gcc-16    spec  jcc@group=0 jcc@lane=0  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul
+gcc-13    O0    jcc@group=0 jcc@lane=0  -O0 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    O1    jcc@group=0 jcc@lane=0  -O1 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    O2    jcc@group=0 jcc@lane=0  -O2 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    O3    jcc@group=0 jcc@lane=0  -O3 -mavx -mavx2 -mbmi -mpclmul
+gcc-13    Os    jcc@group=0 jcc@lane=0  -Os -mavx -mavx2 -mbmi -mpclmul
+gcc-13    spec  jcc@group=0 jcc@lane=0  -O3 -funroll-all-loops -mavx -mavx2 -mpclmul

@@ -1,0 +1,105 @@
+# binary: /home/user/hqc_build/bin2/hqcfix85777a69-avx-hqc1/gcc-15-spec/harness
+5af501b8de10a6ec751ca2a476eb695939a3395e6099ece327827206d7b817e6  /home/user/hqc_build/bin2/hqcfix85777a69-avx-hqc1/gcc-15-spec/harness
+# build: build: /home/user/opt/gcc-15.2.0/bin/gcc-15 -O3 -funroll-all-loops -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-fix-85777a69/src/common -I/home/user/hqc_build/src/hqc-fix-85777a69/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/common -I/home/user/hqc_build/src/hqc-fix-85777a69/src/x...
+# compiler: compiler: gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+# excerpt: reed_muller.c:190
+----- around objdump line 7018
+  4067f9:	xor    %r9d,%r9d
+  4067fc:	neg    %ebx
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  4067fe:	and    $0x10,%ebx
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  406801:	vptest %ymm15,%ymm15
+  406806:	mov    %ebx,%r10d
+_mm256_cmpgt_epi16():
+/home/user/opt/gcc-15.2.0/lib/gcc/x86_64-pc-linux-gnu/15.2.0/include/avx2intrin.h:268
+  406809:	vpcmpgtw %ymm0,%ymm8,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  40680d:	setne  %r9b
+  406811:	xor    $0x20,%r10d
+  406815:	xor    %r11d,%r11d
+  406818:	neg    %r9d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  40681b:	and    %r9d,%r10d
+  40681e:	xor    %ebx,%r10d
+----- around objdump line 7032
+  406815:	xor    %r11d,%r11d
+  406818:	neg    %r9d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  40681b:	and    %r9d,%r10d
+  40681e:	xor    %ebx,%r10d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  406821:	vptest %ymm15,%ymm15
+  406826:	mov    %r10d,%r12d
+_mm256_cmpgt_epi16():
+/home/user/opt/gcc-15.2.0/lib/gcc/x86_64-pc-linux-gnu/15.2.0/include/avx2intrin.h:268
+  406829:	vpcmpgtw %ymm0,%ymm9,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  40682d:	setne  %r11b
+  406831:	xor    $0x30,%r12d
+  406835:	xor    %r13d,%r13d
+  406838:	neg    %r11d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  40683b:	and    %r11d,%r12d
+----- around objdump line 7047
+  406835:	xor    %r13d,%r13d
+  406838:	neg    %r11d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  40683b:	and    %r11d,%r12d
+  40683e:	xor    %r10d,%r12d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  406841:	vptest %ymm15,%ymm15
+  406846:	mov    %r12d,%ecx
+_mm256_cmpgt_epi16():
+/home/user/opt/gcc-15.2.0/lib/gcc/x86_64-pc-linux-gnu/15.2.0/include/avx2intrin.h:268
+  406849:	vpcmpgtw %ymm0,%ymm11,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  40684d:	setne  %r13b
+  406851:	xor    $0x40,%ecx
+  406854:	xor    $0x70,%r12d
+  406858:	xor    %eax,%eax
+  40685a:	neg    %r13d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+----- around objdump line 7063
+  406858:	xor    %eax,%eax
+  40685a:	neg    %r13d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  40685d:	and    %r13d,%ecx
+  406860:	xor    %r12d,%ecx
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  406863:	vptest %ymm15,%ymm15
+  406868:	mov    %ecx,%edx
+_mm256_cmpgt_epi16():
+/home/user/opt/gcc-15.2.0/lib/gcc/x86_64-pc-linux-gnu/15.2.0/include/avx2intrin.h:268
+  40686a:	vpcmpgtw %ymm0,%ymm12,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  40686e:	setne  %al
+  406871:	xor    $0x20,%edx
+  406874:	xor    %ebx,%ebx
+  406876:	neg    %eax
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  406878:	and    %eax,%edx
+----- around objdump line 7078
+  406874:	xor    %ebx,%ebx
+  406876:	neg    %eax
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  406878:	and    %eax,%edx
+  40687a:	xor    %ecx,%edx
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  40687c:	vptest %ymm15,%ymm15
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  406881:	mov    %edx,%r9d
+_mm256_cmpgt_epi16():
+/home/user/opt/gcc-15.2.0/lib/gcc/x86_64-pc-linux-gnu/15.2.0/include/avx2intrin.h:268
+  406884:	vpcmpgtw %ymm0,%ymm6,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  406888:	setne  %bl
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:190
+  40688b:	xor    $0x10,%r9d
+/home/user/hqc_build/src/hqc-fix-85777a69/src/x86_64/avx256/reed_muller.c:188 (discriminator 1)
+  40688f:	xor    %r11d,%r11d

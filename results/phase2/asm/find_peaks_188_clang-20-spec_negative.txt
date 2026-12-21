@@ -1,0 +1,105 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/clang-20-spec/harness
+5b44be9470ea2ad59d1804b2c02ac981b83555977642f2f7f1a6363b73ec9d40  /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/clang-20-spec/harness
+# build: build: clang-20 -O3 -funroll-all-loops -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5...
+# compiler: compiler: Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)
+# excerpt: reed_muller.c:188
+----- around objdump line 4699
+    4cd0:	vptest %ymm7,%ymm7
+    4cd5:	sete   %cl
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4cd8:	shl    $0x4,%ecx
+    4cdb:	or     $0x60,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4cdf:	vpcmpgtw %ymm1,%ymm9,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4ce3:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4ce8:	mov    $0x50,%eax
+    4ced:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4cf1:	vpcmpgtw %ymm1,%ymm6,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4cf5:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4cfa:	mov    $0x40,%eax
+    4cff:	cmovne %rax,%rcx
+----- around objdump line 4706
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4ce3:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4ce8:	mov    $0x50,%eax
+    4ced:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4cf1:	vpcmpgtw %ymm1,%ymm6,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4cf5:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4cfa:	mov    $0x40,%eax
+    4cff:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d03:	vpcmpgtw %ymm1,%ymm5,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d07:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d0c:	mov    $0x30,%eax
+    4d11:	cmovne %rax,%rcx
+----- around objdump line 4713
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4cf5:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4cfa:	mov    $0x40,%eax
+    4cff:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d03:	vpcmpgtw %ymm1,%ymm5,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d07:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d0c:	mov    $0x30,%eax
+    4d11:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d15:	vpcmpgtw %ymm1,%ymm4,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d19:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d1e:	mov    $0x20,%eax
+    4d23:	cmovne %rax,%rcx
+----- around objdump line 4720
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d07:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d0c:	mov    $0x30,%eax
+    4d11:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d15:	vpcmpgtw %ymm1,%ymm4,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d19:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d1e:	mov    $0x20,%eax
+    4d23:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d27:	vpcmpgtw %ymm1,%ymm3,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d2b:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d30:	cmovne %r13,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+----- around objdump line 4727
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d19:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d1e:	mov    $0x20,%eax
+    4d23:	cmovne %rax,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d27:	vpcmpgtw %ymm1,%ymm3,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d2b:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d30:	cmovne %r13,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d34:	xor    %edx,%edx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:186
+    4d36:	vpcmpgtw %ymm1,%ymm2,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:187
+    4d3a:	vptest %ymm7,%ymm7
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+    4d3f:	mov    $0x0,%eax

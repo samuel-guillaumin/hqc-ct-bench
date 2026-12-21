@@ -1,0 +1,3 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+E	branch	single_bit_mask	vector.c:33	decaps,encaps	encrypt	1408	single_bit_mask < PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight < PQCLEAN_HQC128_CLEAN_hqc_pke_encrypt < PQCLEAN_HQC128_CLEAN_crypto_kem_enc < main
+K	branch	single_bit_mask	vector.c:33	decaps,keygen	keygen,sk-parse	1088	single_bit_mask < PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight < PQCLEAN_HQC128_CLEAN_hqc_pke_keygen < PQCLEAN_HQC128_CLEAN_crypto_kem_keypair < main

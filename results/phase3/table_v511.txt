@@ -1,0 +1,23 @@
+target                   config           B_lane     B_count    row+group  other_decaps                       decaps: ss match | taint(ct,ss,sk)
+none_alerts                                                                                                   
+hqcv5.1-avx-hqc1         clang-20-Oz      reed_muller.c:232  736        0          vect_generate_random_support1,     match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-18-O1      reed_muller.c:235  736        0          vect_generate_random_support1,     match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-18-Oz      reed_muller.c:235  736        0          vect_generate_random_support1,     match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-18-spec    none       0          0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-20-O1      reed_muller.c:235  736        0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-20-O2      none       0          0          vect_generate_random_support1,     match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-20-O3      none       0          0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-20-Oz      reed_muller.c:235  736        0          vect_generate_random_support1,     match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc1       clang-20-spec    none       0          0          vect_generate_random_support1,     match=1 | 4417/32,32  0
+hqcv5.1.1-avx-hqc3       clang-18-O1      reed_muller.c:235  896        0          vect_generate_random_support1,     match=1 | 8962/32,32  0
+hqcv5.1.1-avx-hqc3       clang-18-Oz      reed_muller.c:235  896        0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 8962/32,32  0
+hqcv5.1.1-avx-hqc3       clang-18-spec    none       0          0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 8962/32,32  0
+hqcv5.1.1-avx-hqc3       clang-20-O1      reed_muller.c:235  896        0          vect_generate_random_support1,     match=1 | 8962/32,32  0
+hqcv5.1.1-avx-hqc3       clang-20-Oz      reed_muller.c:235  896        0          vect_generate_random_support1,     match=1 | 8962/32,32  0
+hqcv5.1.1-avx-hqc3       clang-20-spec    none       0          0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 8962/32,32  0
+hqcv5.1.1-avx-hqc5       clang-18-O1      reed_muller.c:235  1440       0          vect_generate_random_support1,     match=1 | 14405/32,32  0
+hqcv5.1.1-avx-hqc5       clang-18-Oz      reed_muller.c:235  1440       0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 14405/32,32  0
+hqcv5.1.1-avx-hqc5       clang-18-spec    none       0          0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 14405/32,32  0
+hqcv5.1.1-avx-hqc5       clang-20-O1      reed_muller.c:235  1440       0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 14405/32,32  0
+hqcv5.1.1-avx-hqc5       clang-20-Oz      reed_muller.c:235  1440       0          vect_generate_random_support1,     match=1 | 14405/32,32  0
+hqcv5.1.1-avx-hqc5       clang-20-spec    none       0          0          keccak_inc_squeeze,vect_generate_random_support1, match=1 | 14405/32,32  0

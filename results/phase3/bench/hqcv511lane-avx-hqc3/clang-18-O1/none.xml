@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<valgrindoutput>
+
+<protocolversion>4</protocolversion>
+<protocoltool>memcheck</protocoltool>
+
+<preamble>
+  <line>Memcheck, a memory error detector</line>
+  <line>Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.</line>
+  <line>Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info</line>
+  <line>Command: /home/user/hqc_build/bin3/hqcv511lane-avx-hqc3/clang-18-O1/harness none</line>
+</preamble>
+
+<pid>1457</pid>
+<ppid>1324</ppid>
+<tool>memcheck</tool>
+
+<args>
+  <vargv>
+    <exe>/home/user/opt/valgrind-3.22.0-varlat/bin/valgrind</exe>
+    <arg>--tool=memcheck</arg>
+    <arg>--track-origins=yes</arg>
+    <arg>--num-callers=40</arg>
+    <arg>--error-limit=no</arg>
+    <arg>--xml=yes</arg>
+    <arg>--xml-file=/mnt/c/Users/user/Desktop/hqc_crypto/results/phase3/bench/hqcv511lane-avx-hqc3/clang-18-O1/none.xml</arg>
+    <arg>--log-file=/mnt/c/Users/user/Desktop/hqc_crypto/results/phase3/bench/hqcv511lane-avx-hqc3/clang-18-O1/none.log</arg>
+  </vargv>
+  <argv>
+    <exe>/home/user/hqc_build/bin3/hqcv511lane-avx-hqc3/clang-18-O1/harness</exe>
+    <arg>none</arg>
+  </argv>
+</args>
+
+<status>
+  <state>RUNNING</state>
+  <time>00:00:00:00.126 </time>
+</status>
+
+
+<status>
+  <state>FINISHED</state>
+  <time>00:00:00:00.588 </time>
+</status>
+
+<errorcounts>
+</errorcounts>
+
+<suppcounts>
+</suppcounts>
+
+</valgrindoutput>
+

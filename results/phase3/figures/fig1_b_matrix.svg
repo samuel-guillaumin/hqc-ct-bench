@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="344" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+<rect width="830" height="344" fill="white"/>
+<text x="10" y="24" font-size="15" font-weight="bold">Finding B: Valgrind alerts at reed_muller.c:235 (decaps)</text>
+<text x="10" y="44" font-size="12" fill="#444">number = alerts per decapsulation (16 x n1); "0" = no alert; source: results/phase3/table.txt</text>
+<text x="205.0" y="62" text-anchor="middle" font-size="12">clang-18-O1</text>
+<text x="315.0" y="62" text-anchor="middle" font-size="12">clang-18-Oz</text>
+<text x="425.0" y="62" text-anchor="middle" font-size="12">clang-18-spec</text>
+<text x="535.0" y="62" text-anchor="middle" font-size="12">clang-20-O1</text>
+<text x="645.0" y="62" text-anchor="middle" font-size="12">clang-20-Oz</text>
+<text x="755.0" y="62" text-anchor="middle" font-size="12">clang-20-spec</text>
+<text x="142" y="91.0" text-anchor="end">v5.1.1 hqc-1</text>
+<rect x="152" y="72" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="205.0" y="91.0" text-anchor="middle" fill="white" font-weight="bold">736</text>
+<rect x="262" y="72" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="315.0" y="91.0" text-anchor="middle" fill="white" font-weight="bold">736</text>
+<rect x="372" y="72" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="425.0" y="91.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="482" y="72" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="535.0" y="91.0" text-anchor="middle" fill="white" font-weight="bold">736</text>
+<rect x="592" y="72" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="645.0" y="91.0" text-anchor="middle" fill="white" font-weight="bold">736</text>
+<rect x="702" y="72" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="755.0" y="91.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<text x="142" y="125.0" text-anchor="end">v5.1.1 hqc-3</text>
+<rect x="152" y="106" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="205.0" y="125.0" text-anchor="middle" fill="white" font-weight="bold">896</text>
+<rect x="262" y="106" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="315.0" y="125.0" text-anchor="middle" fill="white" font-weight="bold">896</text>
+<rect x="372" y="106" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="425.0" y="125.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="482" y="106" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="535.0" y="125.0" text-anchor="middle" fill="white" font-weight="bold">896</text>
+<rect x="592" y="106" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="645.0" y="125.0" text-anchor="middle" fill="white" font-weight="bold">896</text>
+<rect x="702" y="106" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="755.0" y="125.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<text x="142" y="159.0" text-anchor="end">v5.1.1 hqc-5</text>
+<rect x="152" y="140" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="205.0" y="159.0" text-anchor="middle" fill="white" font-weight="bold">1440</text>
+<rect x="262" y="140" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="315.0" y="159.0" text-anchor="middle" fill="white" font-weight="bold">1440</text>
+<rect x="372" y="140" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="425.0" y="159.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="482" y="140" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="535.0" y="159.0" text-anchor="middle" fill="white" font-weight="bold">1440</text>
+<rect x="592" y="140" width="106" height="30" fill="#d9534f" rx="3"/>
+<text x="645.0" y="159.0" text-anchor="middle" fill="white" font-weight="bold">1440</text>
+<rect x="702" y="140" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="755.0" y="159.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<text x="142" y="193.0" text-anchor="end">patched hqc-1</text>
+<rect x="152" y="174" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="205.0" y="193.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="262" y="174" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="315.0" y="193.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="372" y="174" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="425.0" y="193.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="482" y="174" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="535.0" y="193.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="592" y="174" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="645.0" y="193.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="702" y="174" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="755.0" y="193.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<text x="142" y="227.0" text-anchor="end">patched hqc-3</text>
+<rect x="152" y="208" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="205.0" y="227.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="262" y="208" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="315.0" y="227.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="372" y="208" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="425.0" y="227.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="482" y="208" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="535.0" y="227.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="592" y="208" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="645.0" y="227.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="702" y="208" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="755.0" y="227.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<text x="142" y="261.0" text-anchor="end">patched hqc-5</text>
+<rect x="152" y="242" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="205.0" y="261.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="262" y="242" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="315.0" y="261.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="372" y="242" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="425.0" y="261.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="482" y="242" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="535.0" y="261.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="592" y="242" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="645.0" y="261.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="702" y="242" width="106" height="30" fill="#5cb85c" rx="3"/>
+<text x="755.0" y="261.0" text-anchor="middle" fill="white" font-weight="bold">0</text>
+<rect x="10" y="287" width="14" height="14" fill="#d9534f"/><text x="30" y="299">secret-dependent branch reported</text>
+<rect x="300" y="287" width="14" height="14" fill="#5cb85c"/><text x="320" y="299">no alert (taint reaches outputs: positive control OK)</text>
+</svg>

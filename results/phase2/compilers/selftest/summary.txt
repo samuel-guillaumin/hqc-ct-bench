@@ -1,0 +1,6 @@
+gcc-13    div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes
+gcc-14    div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes
+clang-18  div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes
+clang-20  div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes
+gcc-15    div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes
+gcc-16    div:exit=1(Variable-latency instruction operand) public:exit=0(none) branch:exit=1(Conditional jump or move)  div_in_asm=1  as_expected=yes

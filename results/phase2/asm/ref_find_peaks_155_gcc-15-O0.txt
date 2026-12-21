@@ -1,0 +1,45 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/gcc-15-O0/harness
+f8a7ad661e560a3aba9753431453fdffd0d3a557b4e27043971d70f6fa30caf5  /home/user/hqc_build/bin2/hqcv5.1-ref-hqc1/gcc-15-O0/harness
+# build: build: /home/user/opt/gcc-15.2.0/bin/gcc-15 -O0 -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include  -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref -I/home/user/hqc_build/src/hqc-v5.1.0/src/ref/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/lib/fips202 -o /home/user...
+# compiler: compiler: gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+# excerpt: reed_muller.c:155
+----- around objdump line 3819
+  404315:	or     %edx,%eax
+  404317:	mov    %eax,-0x1c(%rbp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:155
+  40431a:	mov    -0x1c(%rbp),%eax
+  40431d:	cmp    -0x4(%rbp),%eax
+  404320:	jle    404328 <find_peaks+0x6e>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:155 (discriminator 1)
+  404322:	mov    -0x14(%rbp),%eax
+  404325:	mov    %eax,-0x8(%rbp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:156
+  404328:	mov    -0x1c(%rbp),%eax
+  40432b:	cmp    -0x4(%rbp),%eax
+  40432e:	jle    404336 <find_peaks+0x7c>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:156 (discriminator 1)
+  404330:	mov    -0x10(%rbp),%eax
+  404333:	mov    %eax,-0xc(%rbp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:157
+  404336:	mov    -0x4(%rbp),%edx
+  404339:	mov    -0x1c(%rbp),%eax
+----- around objdump line 3823
+  40431d:	cmp    -0x4(%rbp),%eax
+  404320:	jle    404328 <find_peaks+0x6e>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:155 (discriminator 1)
+  404322:	mov    -0x14(%rbp),%eax
+  404325:	mov    %eax,-0x8(%rbp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:156
+  404328:	mov    -0x1c(%rbp),%eax
+  40432b:	cmp    -0x4(%rbp),%eax
+  40432e:	jle    404336 <find_peaks+0x7c>
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:156 (discriminator 1)
+  404330:	mov    -0x10(%rbp),%eax
+  404333:	mov    %eax,-0xc(%rbp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:157
+  404336:	mov    -0x4(%rbp),%edx
+  404339:	mov    -0x1c(%rbp),%eax
+  40433c:	cmp    %eax,%edx
+  40433e:	cmovge %edx,%eax
+  404341:	mov    %eax,-0x4(%rbp)
+/home/user/hqc_build/src/hqc-v5.1.0/src/ref/reed_muller.c:150 (discriminator 2)

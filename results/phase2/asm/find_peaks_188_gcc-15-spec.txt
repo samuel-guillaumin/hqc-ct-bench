@@ -1,0 +1,105 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-15-spec/harness
+fbe5384f883ecfca2d2128022c13f00b455b443c94d35cdc55565b7bc4c77e82  /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-15-spec/harness
+# build: build: /home/user/opt/gcc-15.2.0/bin/gcc-15 -O3 -funroll-all-loops -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/ho...
+# compiler: compiler: gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+# excerpt: reed_muller.c:188
+----- around objdump line 6077
+  405897:	push   %r14
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  405899:	mov    $0x10,%r14d
+reed_muller_decode():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:271
+  40589f:	push   %r13
+  4058a1:	mov    %rdi,%r13
+  4058a4:	push   %r12
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  4058a6:	xor    %r12d,%r12d
+reed_muller_decode():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:271
+  4058a9:	push   %rbx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:275
+  4058aa:	xor    %ebx,%ebx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:271
+  4058ac:	and    $0xffffffffffffffe0,%rsp
+----- around objdump line 6085
+  4058a4:	push   %r12
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  4058a6:	xor    %r12d,%r12d
+reed_muller_decode():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:271
+  4058a9:	push   %rbx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:275
+  4058aa:	xor    %ebx,%ebx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:271
+  4058ac:	and    $0xffffffffffffffe0,%rsp
+  4058b0:	sub    $0x388,%rsp
+expand_and_sum():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:87
+  4058b7:	vmovdqa %xmm5,0x178(%rsp)
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:234
+  4058c0:	vpbroadcastq 0x10aff(%rip),%ymm1        # 4163c8 <gf_exp+0x2c8>
+  4058c9:	vmovdqa %ymm1,-0x78(%rsp)
+----- around objdump line 6103
+  4058c9:	vmovdqa %ymm1,-0x78(%rsp)
+  4058cf:	jmp    405c93 <reed_muller_decode+0x413>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  4058d4:	mov    $0x20,%r10d
+_mm256_cmpgt_epi16():
+/home/user/opt/gcc-15.2.0/lib/gcc/x86_64-pc-linux-gnu/15.2.0/include/avx2intrin.h:268
+  4058da:	vpcmpgtw %ymm0,%ymm5,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  4058de:	test   %r9d,%r9d
+  4058e1:	mov    %r12,%rdx
+  4058e4:	cmove  %r14d,%r10d
+  4058e8:	vptest %ymm15,%ymm15
+  4058ed:	movslq %r10d,%rcx
+  4058f0:	cmovne %rcx,%rdx
+  4058f4:	xor    %rdx,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:191
+  4058f7:	mov    %rcx,%rsi
+  4058fa:	shr    $0x4,%rsi
+----- around objdump line 6109
+  4058da:	vpcmpgtw %ymm0,%ymm5,%ymm15
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  4058de:	test   %r9d,%r9d
+  4058e1:	mov    %r12,%rdx
+  4058e4:	cmove  %r14d,%r10d
+  4058e8:	vptest %ymm15,%ymm15
+  4058ed:	movslq %r10d,%rcx
+  4058f0:	cmovne %rcx,%rdx
+  4058f4:	xor    %rdx,%rcx
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:191
+  4058f7:	mov    %rcx,%rsi
+  4058fa:	shr    $0x4,%rsi
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:200
+  4058fe:	mov    %esi,%eax
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:196
+  405900:	lea    -0x1(%rsi),%edx
+  405903:	lea    -0x5(%rsi),%r8d
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:200
+----- around objdump line 7466
+  406bf2:	sete   %r9b
+find_peaks():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/reed_muller.c:188
+  406bf6:	test   %ecx,%ecx
+  406bf8:	je     4058d4 <reed_muller_decode+0x54>
+  406bfe:	mov    $0x30,%r10d
+  406c04:	test   %r8d,%r8d
+  406c07:	je     4058da <reed_muller_decode+0x5a>
+  406c0d:	mov    $0x40,%r10d
+  406c13:	test   %edi,%edi
+  406c15:	je     4058da <reed_muller_decode+0x5a>
+  406c1b:	xor    $0x1,%eax
+  406c1e:	mov    $0x20,%r15d
+  406c24:	mov    %eax,%r10d
+  406c27:	shl    $0x4,%r10d
+  406c2b:	test   %esi,%esi
+  406c2d:	cmove  %r15d,%r10d
+  406c31:	xor    $0x70,%r10d
+  406c35:	jmp    4058da <reed_muller_decode+0x5a>

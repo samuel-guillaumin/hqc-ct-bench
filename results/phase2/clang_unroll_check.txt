@@ -1,0 +1,11 @@
+== clang-18: diagnostics for -funroll-all-loops
+clang-18: warning: optimization flag '-funroll-all-loops' is not supported [-Wignored-optimization-argument]
+clang-18 ref: -O3 vs -O3 -funroll-all-loops: identical .text in 12 objects, different in 0
+clang-18 avx: -O3 vs -O3 -funroll-all-loops: identical .text in 12 objects, different in 0
+== clang-20: diagnostics for -funroll-all-loops
+clang-20: warning: optimization flag '-funroll-all-loops' is not supported [-Wignored-optimization-argument]
+clang-20 ref: -O3 vs -O3 -funroll-all-loops: identical .text in 12 objects, different in 0
+clang-20 avx: -O3 vs -O3 -funroll-all-loops: identical .text in 12 objects, different in 0
+== gcc-13: diagnostics for -funroll-all-loops
+gcc-13 ref: -O3 vs -O3 -funroll-all-loops: identical .text in 2 objects, different in 10
+gcc-13 avx: -O3 vs -O3 -funroll-all-loops: identical .text in 2 objects, different in 10

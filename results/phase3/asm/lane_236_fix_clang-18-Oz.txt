@@ -1,0 +1,32 @@
+# v5.1.1 + lane_ct_opaque.patch, clang-18 -Oz (B removed)
+# object: /home/user/hqc_build/repro_phase3/v511lane/clang-18-Oz.o (cece5689feb63f9b)
+# objdump -d -l -M intel --no-show-raw-insn, instructions attributed to reed_muller.c:231-239 (find_peaks, static, inlined into its caller)
+0000000000000000 <encode>:
+0000000000000074 <expand_and_sum>:
+0000000000000107 <reed_muller_encode>:
+0000000000000163 <reed_muller_decode>:
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:232
+ 3a8:	vmovdqu YMMWORD PTR [rsp+0x20],ymm0
+ 3ae:	mov    edx,eax
+ 3b0:	and    edx,0xf
+ 3b3:	xor    esi,esi
+ 3b5:	xor    ecx,ecx
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:233
+ 3b7:	cmp    rsi,0x10
+ 3bb:	je     3d4 <reed_muller_decode+0x271>
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:234
+ 3bd:	xor    edi,edi
+ 3bf:	cmp    rdx,rsi
+ 3c2:	sete   dil
+ 3c6:	neg    edi
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:236
+ 3c8:	and    di,WORD PTR [rsp+rsi*2+0x20]
+ 3cd:	or     ecx,edi
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:233
+ 3cf:	inc    rsi
+ 3d2:	jmp    3b7 <reed_muller_decode+0x254>
+ 3d4:	not    ecx
+ 3d6:	shr    ecx,0x8
+ 3d9:	and    ecx,0x80
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:238
+ 3df:	or     eax,ecx

@@ -1,0 +1,105 @@
+# binary: /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-15-spec/harness
+fbe5384f883ecfca2d2128022c13f00b455b443c94d35cdc55565b7bc4c77e82  /home/user/hqc_build/bin2/hqcv5.1-avx-hqc1/gcc-15-spec/harness
+# build: build: /home/user/opt/gcc-15.2.0/bin/gcc-15 -O3 -funroll-all-loops -g -std=c99 -I/home/user/opt/valgrind-3.22.0-varlat/include -mavx -mavx2 -mpclmul -DTARGET_HQC_V51  -I/home/user/hqc_build/src/hqc-v5.1.0/src/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/common/hqc-1 -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common -I/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/common/hqc-1 -I/ho...
+# compiler: compiler: gcc-15 (hqc-bench-from-gnu-source) 15.2.0
+# excerpt: vector.c:108
+----- around objdump line 7592
+  406d5e:	sub    %ecx,%esi
+vect_generate_random_support1():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 1)
+  406d60:	test   %r12,%r12
+  406d63:	je     40711d <vect_generate_random_support1+0x4cd>
+  406d69:	sub    %r9d,%edx
+  406d6c:	lea    -0x1(%r12),%r9
+  406d71:	add    %ecx,%edx
+  406d73:	cmp    $0x6,%r9
+  406d77:	jbe    407181 <vect_generate_random_support1+0x531>
+  406d7d:	mov    %r12,%r10
+  406d80:	vmovd  %edx,%xmm4
+  406d84:	vmovd  %esi,%xmm5
+  406d88:	mov    %r13,%rax
+  406d8b:	shr    $0x3,%r10
+  406d8f:	vpbroadcastd %xmm4,%ymm7
+  406d94:	vpbroadcastd %xmm5,%ymm9
+  406d99:	shl    $0x5,%r10
+  406d9d:	vpxor  %xmm0,%xmm0,%xmm0
+----- around objdump line 7716
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109 (discriminator 1)
+  406ee9:	vpor   %ymm6,%ymm0,%ymm0
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 1)
+  406eed:	cmp    %r11,%rax
+  406ef0:	je     407014 <vect_generate_random_support1+0x3c4>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109
+  406ef6:	vmovdqu (%rax),%ymm4
+  406efa:	vmovdqu 0x20(%rax),%ymm14
+  406eff:	add    $0x100,%rax
+is_equal():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:34
+  406f05:	vpsubd %ymm4,%ymm9,%ymm1
+  406f09:	vpaddd %ymm4,%ymm7,%ymm5
+  406f0d:	vpor   %ymm5,%ymm1,%ymm10
+  406f11:	vpsubd %ymm14,%ymm9,%ymm15
+  406f16:	vpaddd %ymm14,%ymm7,%ymm2
+vect_generate_random_support1():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109
+  406f1b:	vmovdqu -0xc0(%rax),%ymm5
+----- around objdump line 7833
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109 (discriminator 1)
+  407006:	vpor   %ymm13,%ymm1,%ymm0
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 1)
+  40700b:	cmp    %r11,%rax
+  40700e:	jne    406ef6 <vect_generate_random_support1+0x2a6>
+  407014:	vextracti128 $0x1,%ymm0,%xmm7
+  40701a:	vpor   %xmm0,%xmm7,%xmm9
+  40701e:	vpsrldq $0x8,%xmm9,%xmm14
+  407024:	vpor   %xmm14,%xmm9,%xmm15
+  407029:	vpsrldq $0x4,%xmm15,%xmm2
+  40702f:	vpor   %xmm2,%xmm15,%xmm4
+  407033:	vmovd  %xmm4,%eax
+  407037:	test   $0x7,%r12b
+  40703b:	je     407117 <vect_generate_random_support1+0x4c7>
+  407041:	mov    %r12,%rcx
+  407044:	vmovdqa %xmm9,%xmm6
+  407048:	and    $0xfffffffffffffff8,%rcx
+  40704c:	mov    %r12,%r9
+  40704f:	sub    %rcx,%r9
+----- around objdump line 7886
+  4070c0:	sub    %r10d,%r11d
+vect_generate_random_support1():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 3)
+  4070c3:	lea    0x1(%rcx),%r10
+is_equal():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:34
+  4070c7:	or     %r11d,%r9d
+  4070ca:	shr    $0x1f,%r9d
+  4070ce:	xor    $0x1,%r9d
+vect_generate_random_support1():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109 (discriminator 1)
+  4070d2:	or     %r9d,%eax
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 1)
+  4070d5:	cmp    %r12,%r10
+  4070d8:	jae    407117 <vect_generate_random_support1+0x4c7>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109
+  4070da:	mov    0x4(%r13,%rcx,4),%r11d
+is_equal():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:34
+----- around objdump line 7896
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109 (discriminator 1)
+  4070d2:	or     %r9d,%eax
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 1)
+  4070d5:	cmp    %r12,%r10
+  4070d8:	jae    407117 <vect_generate_random_support1+0x4c7>
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:109
+  4070da:	mov    0x4(%r13,%rcx,4),%r11d
+is_equal():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:34
+  4070df:	mov    %esi,%r9d
+vect_generate_random_support1():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:108 (discriminator 3)
+  4070e2:	lea    0x2(%rcx),%r10
+is_equal():
+/home/user/hqc_build/src/hqc-v5.1.0/src/x86_64/avx256/vector.c:34
+  4070e6:	sub    %r11d,%r9d
+  4070e9:	add    %edx,%r11d
+  4070ec:	or     %r11d,%r9d
+  4070ef:	shr    $0x1f,%r9d

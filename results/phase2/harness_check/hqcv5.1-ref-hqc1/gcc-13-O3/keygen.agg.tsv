@@ -1,0 +1,5 @@
+class	function	file:line	total_count	contexts
+branch	vect_generate_random_support1	vector.c:80	136	keygen
+branch	vect_generate_random_support1	vector.c:88	1648	keygen
+memidx	vect_generate_random_support1	vector.c:89	192	keygen
+memidx	vect_generate_random_support1	vector.c:93	134	keygen

@@ -1,0 +1,2 @@
+taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0
+mode=keygen dec_ret=0 shared_secrets_match=1

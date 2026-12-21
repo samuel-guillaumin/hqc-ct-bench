@@ -1,0 +1,6 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+E	branch	PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight	vector.c:108	decaps,encaps	encrypt	6094	PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight < PQCLEAN_HQC128_CLEAN_hqc_pke_encrypt < PQCLEAN_HQC128_CLEAN_crypto_kem_enc < main
+K	branch	PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight	vector.c:108	decaps,keygen	keygen,sk-parse	4709	PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight < PQCLEAN_HQC128_CLEAN_hqc_pke_keygen < PQCLEAN_HQC128_CLEAN_crypto_kem_keypair < main
+M	branch	base_mul	gf2x.c:64	decaps,encaps,keygen	other	13306950	base_mul < karatsuba < karatsuba < karatsuba < karatsuba < karatsuba < karatsuba < karatsuba
+R	branch	compute_elp	reed_solomon.c:132	decaps	decrypt	435	compute_elp < PQCLEAN_HQC128_CLEAN_reed_solomon_decode < PQCLEAN_HQC128_CLEAN_code_decode < PQCLEAN_HQC128_CLEAN_hqc_pke_decrypt < PQCLEAN_HQC128_CLEAN_crypto_kem_dec < main
+R	branch	compute_z_poly	reed_solomon.c:184	decaps	decrypt	1	compute_z_poly < PQCLEAN_HQC128_CLEAN_reed_solomon_decode < PQCLEAN_HQC128_CLEAN_code_decode < PQCLEAN_HQC128_CLEAN_hqc_pke_decrypt < PQCLEAN_HQC128_CLEAN_crypto_kem_dec < main

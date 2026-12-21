@@ -1,0 +1,83 @@
+=== gcc-15.2.0 (https://ftp.gnu.org/gnu/gcc/gcc-15.2.0/)
+size: 101056276 (expected 101056276)
+sha256: 438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e
+sha512: 89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de
+sha512 expected (gcc.gnu.org sha512.sum read 2026-12-04): 89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de
+sha512.sum served by ftp.gnu.org:
+(no sha512.sum on ftp.gnu.org)
+size and sha512: OK
+signature issuer keyid: 3AB00996FC26A641
+issuer matches allowed fingerprint: 7F74F97C103468EE5D750B583AB00996FC26A641
+gpg: /home/user/hqc_build/gnupg-gcc/trustdb.gpg: trustdb created
+gpg: key 6EEB81F8981C74C7: public key "Richard Guenther <<email redacted>>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+pub   dsa1024 2001-06-26 [SC]
+      1397 5A70 E63C 361C 73AE  69EF 6EEB 81F8 981C 74C7
+uid           [ unknown] Richard Guenther <<email redacted>>
+uid           [ unknown] Richard Guenther (Work) <<email redacted>>
+uid           [ unknown] Richard Guenther <<email redacted>>
+uid           [ unknown] Richard Guenther (GCC) <<email redacted>>
+sub   rsa2048 2005-09-13 [S]
+sub   rsa2048 2005-09-13 [E]
+sub   elg1024 2001-06-26 [ER]
+
+[GNUPG:] NEWSIG
+gpg: Signature made Fri Aug  8 09:26:24 2025 CEST
+gpg:                using RSA key 7F74F97C103468EE5D750B583AB00996FC26A641
+[GNUPG:] KEY_CONSIDERED 13975A70E63C361C73AE69EF6EEB81F8981C74C7 0
+[GNUPG:] SIG_ID iV1OTOZY0XX75PqoNWYciVDWA0c 2025-08-08 1754637984
+[GNUPG:] GOODSIG 3AB00996FC26A641 Richard Guenther <<email redacted>>
+gpg: Good signature from "Richard Guenther <<email redacted>>" [unknown]
+gpg:                 aka "Richard Guenther (Work) <<email redacted>>" [unknown]
+gpg:                 aka "Richard Guenther <<email redacted>>" [unknown]
+gpg:                 aka "Richard Guenther (GCC) <<email redacted>>" [unknown]
+[GNUPG:] VALIDSIG 7F74F97C103468EE5D750B583AB00996FC26A641 2025-08-08 1754637984 0 4 0 1 8 00 13975A70E63C361C73AE69EF6EEB81F8981C74C7
+[GNUPG:] KEY_CONSIDERED 13975A70E63C361C73AE69EF6EEB81F8981C74C7 0
+[GNUPG:] TRUST_UNDEFINED 0 pgp
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 1397 5A70 E63C 361C 73AE  69EF 6EEB 81F8 981C 74C7
+     Subkey fingerprint: 7F74 F97C 1034 68EE 5D75  0B58 3AB0 0996 FC26 A641
+GPG: GOOD signature
+=== gcc-16.2.0 (https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/)
+size: 107200820 (expected 107200820)
+sha256: e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e
+sha512: c51c30ca7422d0cbecf504b2e0f33c3aca31e0f90a76b65217f465163fa6fa17b3f5de39e145c47e5bab90ac0ce7fff3b03c8d553ae36e01faaea5a50f8648d1
+sha512 expected (gcc.gnu.org sha512.sum read 2026-12-04): c51c30ca7422d0cbecf504b2e0f33c3aca31e0f90a76b65217f465163fa6fa17b3f5de39e145c47e5bab90ac0ce7fff3b03c8d553ae36e01faaea5a50f8648d1
+sha512.sum served by ftp.gnu.org:
+(no sha512.sum on ftp.gnu.org)
+size and sha512: OK
+signature issuer keyid: 3AB00996FC26A641
+issuer matches allowed fingerprint: 7F74F97C103468EE5D750B583AB00996FC26A641
+gpg: key 6EEB81F8981C74C7: "Richard Guenther <<email redacted>>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+pub   dsa1024 2001-06-26 [SC]
+      1397 5A70 E63C 361C 73AE  69EF 6EEB 81F8 981C 74C7
+uid           [ unknown] Richard Guenther <<email redacted>>
+uid           [ unknown] Richard Guenther (Work) <<email redacted>>
+uid           [ unknown] Richard Guenther <<email redacted>>
+uid           [ unknown] Richard Guenther (GCC) <<email redacted>>
+sub   rsa2048 2005-09-13 [S]
+sub   rsa2048 2005-09-13 [E]
+sub   elg1024 2001-06-26 [ER]
+
+[GNUPG:] NEWSIG
+gpg: Signature made Fri Aug  7 10:29:12 2026 CEST
+gpg:                using RSA key 7F74F97C103468EE5D750B583AB00996FC26A641
+[GNUPG:] KEY_CONSIDERED 13975A70E63C361C73AE69EF6EEB81F8981C74C7 0
+[GNUPG:] SIG_ID ZuroWwPb1ITZkCS+Ojthij0X1fU 2026-08-07 1786091352
+[GNUPG:] GOODSIG 3AB00996FC26A641 Richard Guenther <<email redacted>>
+gpg: Good signature from "Richard Guenther <<email redacted>>" [unknown]
+gpg:                 aka "Richard Guenther (Work) <<email redacted>>" [unknown]
+gpg:                 aka "Richard Guenther <<email redacted>>" [unknown]
+gpg:                 aka "Richard Guenther (GCC) <<email redacted>>" [unknown]
+[GNUPG:] VALIDSIG 7F74F97C103468EE5D750B583AB00996FC26A641 2026-08-07 1786091352 0 4 0 1 8 00 13975A70E63C361C73AE69EF6EEB81F8981C74C7
+[GNUPG:] KEY_CONSIDERED 13975A70E63C361C73AE69EF6EEB81F8981C74C7 0
+[GNUPG:] TRUST_UNDEFINED 0 pgp
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 1397 5A70 E63C 361C 73AE  69EF 6EEB 81F8 981C 74C7
+     Subkey fingerprint: 7F74 F97C 1034 68EE 5D75  0B58 3AB0 0996 FC26 A641
+GPG: GOOD signature

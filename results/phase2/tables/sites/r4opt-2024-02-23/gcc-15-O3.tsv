@@ -1,0 +1,2 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+R	branch	find_peaks	reed_muller.c:202	decaps	decrypt	83	find_peaks < reed_muller_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main

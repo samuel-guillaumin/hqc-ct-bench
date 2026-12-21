@@ -1,0 +1,81 @@
+### log origin/HEAD 2023-06..2024-12
+10b478fc3cc4ff6215eb0b6a11bd758bf0929cbd 2024-08-22T01:25:26+02:00 Peter Schwabe | Merge branch 'standard'
+d5b791c0c601b543233daccbae2845c6197a9e77 2024-08-21T15:48:08+02:00 Peter Schwabe | Removed leftover code that did not do anything
+3c874cddd5fdaf4a7bd13f7e2e4d98a2a1eb8dc4 2024-08-17T23:45:35+02:00 Peter Schwabe | Added domain separation to key generation as introduced in final FIPS 203
+8cf2f4d26d80c03e9835b5855496c86f1b19102c 2024-08-17T16:14:30+02:00 Peter Schwabe | Merge pull request #81 from cyberstormdotmu/main
+ef099e69b084a2d643b2da2c9aa7802fdd1335a9 2024-07-30T11:44:29+04:00 Loganaden Velvindron | Add support for NetBSD getrandom interface.
+ce492cd3d56bfca61bd941b6a73da3764e799aae 2024-07-18T14:23:25+02:00 Peter Schwabe | Simplified gen_matrix for XOF_BLOCKBYTES%3 == 0 (as is the case for SHAKE128). This addresses issue 74.
+d1321ce5ac0b53f583eb47a040dc3625ee8e7e37 2024-06-03T09:05:50+02:00 Peter Schwabe | Added comment description for cmov_int16
+441c0519a07e8b86c8d079954a6b10bd31d29efc 2024-06-03T09:05:02+02:00 Peter Schwabe | Added comment description of cmov_int16
+9b8d30698a3e7449aeb34e62339d4176f11e3c6c 2024-06-03T09:00:59+02:00 Peter Schwabe | Fixed secret-dependent branch in poly_frommsg introduced by recent versions of clang with some flags (Thanks to Antoon Purnal for pointing this out!)
+0264efacf18dd665d2066f21df3a3290b52ba240 2024-06-03T08:50:32+02:00 Peter Schwabe | Fixed secret-dependent branch in poly_frommsg introduced by recent versions of clang with some flags (Thanks to Antoon Purnal for pointing this out!)
+b628ba78711bc28327dc7d2d5c074a00f061884e 2023-12-30T06:37:32+01:00 Peter Schwabe | Replaced .gitignore symlink by actual file
+e387a5eb50967de21de5fb609d7a82a38b781c59 2023-12-30T06:37:32+01:00 Peter Schwabe | changed from main() to main(void) in avx2/test_speed
+272125f6acc8e8b6850fd68ceb901a660ff48196 2023-12-30T06:37:10+01:00 Peter Schwabe | Removed "/KYBER_Q" in poly_compress and polyvec_compress; thanks to Prasanna Ravi and Matthias Kannwischer for pointing out that a DIV instruction could turn into a plaintext-checking oracle
+11d00ff1f20cfca1f72d819e5a45165c1e0a2816 2023-12-30T06:31:21+01:00 Peter Schwabe | Removed more "/KYBER_Q" from the source code, if compiled to DIV, they might be turned into a plaintext-checking oracle (thanks to Prasanna Ravi and Matthias Kannwischer for reporting!)
+dda29cc63af721981ee2c831cf00822e69be3220 2023-12-01T13:33:48+01:00 Peter Schwabe | Updated poly_tomsg to prevent a compiler from using DIV. Thanks to Goutam Tamvada, Karthikeyan Bhargavan, and Franziskus Kiefer @Cryspen for pointing this out
+bc8e640727b5178eb1c65867d6ba6599b3ad88e5 2023-12-01T10:41:48+01:00 Peter Schwabe | Rewrote computation in poly_tomsg to avoid DIV instructions from being issued. Thanks to Goutam Tamvada, Karthikeyan Bhargavan, and Franziskus Kiefer @Cryspen for pointing this out.
+4ecce06d584a4e7cecc42f141aadae39b8431b06 2023-07-26T11:16:24+02:00 Peter Schwabe | Removed some more 90s code
+4b24c9c3f9f0135d42c11ec27e95a5211e6e2c2a 2023-06-09T09:40:47+02:00 Peter Schwabe | Removed "hash of shame"; see mail from Quynh Dang to pqc-forum on May 30, 2023
+### grep -i slash/division/tomsg/compress in all messages
+e0d1c6ff6c465df32d8ef7792da3ed2879afcf5e 2023-12-30T11:24:35-08:00 John Schanck | Merge pull request #69 from jschanck/deterministic_api
+aaf13efcfeaf7c09cc7a16d27aac4ec8c43b69a2 2023-12-30T11:18:49-08:00 Peter Schwabe | Removed "/KYBER_Q" in poly_compress and polyvec_compress; thanks to Prasanna Ravi and Matthias Kannwischer for pointing out that a DIV instruction could turn into a plaintext-checking oracle
+272125f6acc8e8b6850fd68ceb901a660ff48196 2023-12-30T06:37:10+01:00 Peter Schwabe | Removed "/KYBER_Q" in poly_compress and polyvec_compress; thanks to Prasanna Ravi and Matthias Kannwischer for pointing out that a DIV instruction could turn into a plaintext-checking oracle
+a63d796893108e638e6210a3c3f51f97113648e0 2023-12-19T10:24:48-08:00 John Schanck | Merge pull request #68 from jschanck/deterministic_api
+e9e07eb0cafc935a3c75bef4a1a46c52b778d27a 2023-12-17T13:21:34-08:00 Peter Schwabe | Updated poly_tomsg to prevent a compiler from using DIV. Thanks to Goutam Tamvada, Karthikeyan Bhargavan, and Franziskus Kiefer @Cryspen for pointing this out
+dda29cc63af721981ee2c831cf00822e69be3220 2023-12-01T13:33:48+01:00 Peter Schwabe | Updated poly_tomsg to prevent a compiler from using DIV. Thanks to Goutam Tamvada, Karthikeyan Bhargavan, and Franziskus Kiefer @Cryspen for pointing this out
+bc8e640727b5178eb1c65867d6ba6599b3ad88e5 2023-12-01T10:41:48+01:00 Peter Schwabe | Rewrote computation in poly_tomsg to avoid DIV instructions from being issued. Thanks to Goutam Tamvada, Karthikeyan Bhargavan, and Franziskus Kiefer @Cryspen for pointing this out.
+21d22a1ca8afd6f188dcf6e553f6dd4a757cc7a0 2023-09-18T15:55:04+02:00 Peter Schwabe | Increased compression for higher (non-negligible failure probability)
+8e390f7152cf66f27cb39f164a3b2a8256bf863c 2020-11-24T17:09:22+01:00 Gregor Seiler | clean-up of avx2 code, union with __m256i instead of __attribute__ for alignment, don't load full vectors in poly_decompress, vpblendvb in cmov (checked that compiler output is constant time)
+6c414e54fea8e8c87da4baaf46c801f9bff37240 2020-09-28T13:43:44+02:00 Gregor Seiler | vectorized polyvec_decompress for d = 11
+6b2addc11e5a66c91611e2ef68aa575add73d88b 2020-09-28T10:41:24+02:00 Gregor Seiler | vectorized polyvec_decompress for d = 10
+308dd3dfd8dc8c292272838b41ad7f308ee2b9d1 2020-09-27T21:08:24+02:00 Gregor Seiler | vectorized poly(vec)_(de)compress
+fc8652db1a62750552246ef8be3f6cd23c0b8b89 2019-04-01T08:17:55+02:00 Peter Schwabe | Removed FIXME comment; division by constant should be just fine.
+c624f21c29630bf68f3a049930324985e007012b 2019-03-16T13:57:02+01:00 Gregor Seiler | vectorized cbd + poly_tomsg
+288a50ef608f908e25b186f422bec5e1fbe32a31 2019-03-15T16:46:40+01:00 Gregor Seiler | slightly faster poly_compress
+60d072ae40f3eedd8c4307cf984259d58c5110a5 2019-02-27T12:39:53+01:00 Peter Schwabe | Ciphertext compression now working
+3de820e0ae8ac4eb5404eec9d5b1ca0ba2201986 2019-02-27T10:53:44+01:00 Peter Schwabe | Compression of polynomials for rq2 in {3,4,5} working
+aebe83d2920c0b3aa530727ee4ec80a44f506f0f 2019-02-27T09:20:27+01:00 Peter Schwabe | Started implementing ciphertext compression
+78a2f392def8e326605b2bd08ce027ccb07f5717 2019-02-21T18:53:29+01:00 Peter Schwabe | Fixed bug; works now (still without ciphertext compression)
+### parent of bc8e640 (first KyberSlash fix) = 4ecce06d584a4e7cecc42f141aadae39b8431b06
+2023-07-26T11:16:24+02:00 Peter Schwabe | Removed some more 90s code
+### '/ KYBER_Q' style divisions in ref/ at parent
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:29:      u += (u >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:30:      t[j] = ((((uint16_t)u << 4) + KYBER_Q/2)/KYBER_Q) & 15;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:44:      u += (u >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:45:      t[j] = ((((uint32_t)u << 5) + KYBER_Q/2)/KYBER_Q) & 31;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:76:    r->coeffs[2*i+0] = (((uint16_t)(a[0] & 15)*KYBER_Q) + 8) >> 4;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:77:    r->coeffs[2*i+1] = (((uint16_t)(a[0] >> 4)*KYBER_Q) + 8) >> 4;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:95:      r->coeffs[8*i+j] = ((uint32_t)(t[j] & 31)*KYBER_Q + 16) >> 5;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:119:    t0 += ((int16_t)t0 >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:121:    t1 += ((int16_t)t1 >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:167:      r->coeffs[8*i+j] = mask & ((KYBER_Q+1)/2);
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:189:      t += ((int16_t)t >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:190:      t  = (((t << 1) + KYBER_Q/2)/KYBER_Q) & 1;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/poly.c:293:  const int16_t f = (1ULL << 32) % KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/polyvec.c:25:        t[k] += ((int16_t)t[k] >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/polyvec.c:26:        t[k]  = ((((uint32_t)t[k] << 11) + KYBER_Q/2)/KYBER_Q) & 0x7ff;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/polyvec.c:49:        t[k] += ((int16_t)t[k] >> 15) & KYBER_Q;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/polyvec.c:50:        t[k]  = ((((uint32_t)t[k] << 10) + KYBER_Q/2)/ KYBER_Q) & 0x3ff;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/polyvec.c:95:        r->vec[i].coeffs[8*j+k] = ((uint32_t)(t[k] & 0x7FF)*KYBER_Q + 1024) >> 11;
+4ecce06d584a4e7cecc42f141aadae39b8431b06:ref/polyvec.c:109:        r->vec[i].coeffs[4*j+k] = ((uint32_t)(t[k] & 0x3FF)*KYBER_Q + 512) >> 10;
+### same after both fixes (272125f)
+272125f:ref/poly.c:30:      u += (u >> 15) & KYBER_Q;
+272125f:ref/poly.c:31:/*    t[j] = ((((uint16_t)u << 4) + KYBER_Q/2)/KYBER_Q) & 15; */
+272125f:ref/poly.c:50:      u += (u >> 15) & KYBER_Q;
+272125f:ref/poly.c:51:/*      t[j] = ((((uint32_t)u << 5) + KYBER_Q/2)/KYBER_Q) & 31; */
+272125f:ref/poly.c:87:    r->coeffs[2*i+0] = (((uint16_t)(a[0] & 15)*KYBER_Q) + 8) >> 4;
+272125f:ref/poly.c:88:    r->coeffs[2*i+1] = (((uint16_t)(a[0] >> 4)*KYBER_Q) + 8) >> 4;
+272125f:ref/poly.c:106:      r->coeffs[8*i+j] = ((uint32_t)(t[j] & 31)*KYBER_Q + 16) >> 5;
+272125f:ref/poly.c:130:    t0 += ((int16_t)t0 >> 15) & KYBER_Q;
+272125f:ref/poly.c:132:    t1 += ((int16_t)t1 >> 15) & KYBER_Q;
+272125f:ref/poly.c:178:      r->coeffs[8*i+j] = mask & ((KYBER_Q+1)/2);
+272125f:ref/poly.c:200:      // t += ((int16_t)t >> 15) & KYBER_Q;
+272125f:ref/poly.c:201:      // t  = (((t << 1) + KYBER_Q/2)/KYBER_Q) & 1;
+272125f:ref/poly.c:309:  const int16_t f = (1ULL << 32) % KYBER_Q;
+272125f:ref/polyvec.c:26:        t[k] += ((int16_t)t[k] >> 15) & KYBER_Q;
+272125f:ref/polyvec.c:27:/*      t[k]  = ((((uint32_t)t[k] << 11) + KYBER_Q/2)/KYBER_Q) & 0x7ff; */
+272125f:ref/polyvec.c:56:        t[k] += ((int16_t)t[k] >> 15) & KYBER_Q;
+272125f:ref/polyvec.c:57:/*      t[k]  = ((((uint32_t)t[k] << 10) + KYBER_Q/2)/ KYBER_Q) & 0x3ff; */
+272125f:ref/polyvec.c:108:        r->vec[i].coeffs[8*j+k] = ((uint32_t)(t[k] & 0x7FF)*KYBER_Q + 1024) >> 11;
+272125f:ref/polyvec.c:122:        r->vec[i].coeffs[4*j+k] = ((uint32_t)(t[k] & 0x3FF)*KYBER_Q + 512) >> 10;

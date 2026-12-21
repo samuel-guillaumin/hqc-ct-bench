@@ -1,0 +1,2 @@
+taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0
+mode=encaps dec_ret=0 shared_secrets_match=1

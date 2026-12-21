@@ -1,0 +1,31 @@
+# v5.1.1 + lane_ct_opaque.patch, clang-20 -O1 (B removed)
+# object: /home/user/hqc_build/repro_phase3/v511lane/clang-20-O1.o (51548fbd0c438676)
+# objdump -d -l -M intel --no-show-raw-insn, instructions attributed to reed_muller.c:231-239 (find_peaks, static, inlined into its caller)
+0000000000000000 <encode>:
+0000000000000080 <expand_and_sum>:
+0000000000000140 <reed_muller_encode>:
+0000000000000230 <reed_muller_decode>:
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:232
+ 592:	vmovdqu YMMWORD PTR [rsp+0x20],ymm0
+ 598:	mov    r10d,r9d
+ 59b:	and    r10d,0xf
+ 59f:	xor    r11d,r11d
+ 5a2:	xor    ecx,ecx
+ 5a4:	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:234
+ 5b0:	xor    ebx,ebx
+ 5b2:	cmp    r10,r11
+ 5b5:	sete   bl
+ 5b8:	neg    ebx
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:236
+ 5ba:	and    bx,WORD PTR [rsp+r11*2+0x20]
+ 5c0:	or     ecx,ebx
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:233
+ 5c2:	inc    r11
+ 5c5:	cmp    r11,0x10
+ 5c9:	jne    5b0 <reed_muller_decode+0x380>
+find_peaks(): /home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/reed_muller.c:238
+ 5cb:	not    ecx
+ 5cd:	shr    ecx,0x8
+ 5d0:	and    ecx,0x80
+ 5d6:	or     r9d,ecx

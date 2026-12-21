@@ -1,0 +1,78 @@
+### hqc-submission_2021-06-06.zip : vector.c lines with '%' or reduce/barrett
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:52:         v[i] = v[i] % PARAM_N;
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:89:         int32_t pos = tmp[i] % 64;
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:181:         if (size_o % 64) {
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:182:             val = 64 - (size_o % 64);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:208:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:214:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:220:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Reference_Implementation/hqc-128/src/vector.c:226:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:59:         random_data = random_data % PARAM_N;
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:189:         if (size_o % 64) {
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:190:             val = 64 - (size_o % 64);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:216:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:222:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:228:             printf("%02x", tmp[i]);
+hqc-submission_2021-06-06.zip!/nist-release-2021-06-06/Optimized_Implementation/hqc-128/src/vector.c:234:             printf("%02x", tmp[i]);
+### hqc-submission_2023-04-30.zip : vector.c lines with '%' or reduce/barrett
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:54:         support[i] = support[i] % PARAM_N;
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:172:         if (size_o % 64) {
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:173:             val = 64 - (size_o % 64);
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:199:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:205:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:211:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c:217:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:51:         tmp[i] = i + rand_u32[i] % (PARAM_N - i);
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:181:         if (size_o % 64) {
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:182:             val = 64 - (size_o % 64);
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:208:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:214:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:220:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c:226:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:49:         support[i] = i + rand_u32[i] % (PARAM_N - i);
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:171:         if (size_o % 64) {
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:172:             val = 64 - (size_o % 64);
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:198:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:204:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:210:             printf("%02x", tmp[i]);
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp:216:             printf("%02x", tmp[i]);
+### hqc-submission_2024-02-23.zip : vector.c lines with '%' or reduce/barrett
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:54:         support[i] = support[i] % PARAM_N;
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:172:         if (size_o % 64) {
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:173:             val = 64 - (size_o % 64);
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:199:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:205:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:211:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Additional_Implementation/hqc-128/src/vector.c:217:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:54:         support[i] = support[i] % PARAM_N;
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:172:         if (size_o % 64) {
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:173:             val = 64 - (size_o % 64);
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:199:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:205:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:211:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Hardware_Implementation/ref_value/hqc-128/src/vector.c:217:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:18: static inline uint16_t barrett_reduce(uint32_t a, uint16_t i);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:27:  * @return an integer equal to a % (PARAM_N - i)
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:29: static inline uint16_t barrett_reduce(uint32_t a, uint16_t i) {
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:33:     t *= (PARAM_N - i);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:72:         tmp[i] = i + barrett_reduce(rand_u32[i], i);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:202:         if (size_o % 64) {
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:203:             val = 64 - (size_o % 64);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:229:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:235:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:241:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Optimized_Implementation/hqc-128/src/vector.c:247:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:49:         support[i] = i + rand_u32[i] % (PARAM_N - i);
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:171:         if (size_o % 64) {
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:172:             val = 64 - (size_o % 64);
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:198:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:204:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:210:             printf("%02x", tmp[i]);
+hqc-submission_2024-02-23.zip!/Reference_Implementation/hqc-128/src/vector.cpp:216:             printf("%02x", tmp[i]);
+### directory layout of hqc-submission_2023-04-30.zip (vector.c and Makefiles)
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/src/vector.c	7051	2023-04-30
+hqc-submission_2023-04-30.zip!/Additional_Implementation/hqc-128/Makefile	1737	2023-04-30
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/src/vector.c	6971	2023-04-30
+hqc-submission_2023-04-30.zip!/Optimized_Implementation/hqc-128/Makefile	1765	2023-04-30
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/src/vector.cpp	6549	2023-04-30
+hqc-submission_2023-04-30.zip!/Reference_Implementation/hqc-128/Makefile	1772	2023-04-30

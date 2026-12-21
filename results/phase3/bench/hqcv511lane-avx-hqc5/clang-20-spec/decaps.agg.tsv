@@ -1,0 +1,10 @@
+class	function	file:line	total_count	contexts
+branch	keccak_inc_squeeze	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/lib/fips202/fips202.c:491	28	decrypt,keygen
+branch	keccak_inc_squeeze	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/lib/fips202/fips202.c:501	3	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:106	4722	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:91	401	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:92	2	keygen
+memidx	keccak_inc_squeeze	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/lib/fips202/fips202.c:494	9	keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:106	326	decrypt,keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:107	1278	decrypt,keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/work/hqc-v5.1.1-lane-opaque/src/x86_64/avx256/vector.c:111	398	decrypt,keygen

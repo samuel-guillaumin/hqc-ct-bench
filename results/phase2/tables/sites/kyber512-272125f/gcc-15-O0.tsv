@@ -1,0 +1,3 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+O	branch	rej_uniform	indcpa.c:138	keygen	keygen	635	rej_uniform < pqcrystals_kyber512_ref_gen_matrix < pqcrystals_kyber512_ref_indcpa_keypair < pqcrystals_kyber512_ref_keypair < main
+O	branch	rej_uniform	indcpa.c:140	keygen	keygen	633	rej_uniform < pqcrystals_kyber512_ref_gen_matrix < pqcrystals_kyber512_ref_indcpa_keypair < pqcrystals_kyber512_ref_keypair < main

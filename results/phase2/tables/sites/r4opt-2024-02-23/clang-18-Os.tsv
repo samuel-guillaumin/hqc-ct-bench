@@ -1,0 +1,3 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+C	branch	crypto_kem_dec	kem.c:153	decaps	other	1	crypto_kem_dec < main
+C	memidx	crypto_kem_dec	kem.c:153	decaps	other	1	crypto_kem_dec < main

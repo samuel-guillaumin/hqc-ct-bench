@@ -1,0 +1,33 @@
+# HQC v5.1.1 upstream, clang-20 -O1 (B present)
+# object: /home/user/hqc_build/repro_phase3/v511/clang-20-O1.o (84278d6029f75b5f)
+# objdump -d -l -M intel --no-show-raw-insn, instructions attributed to reed_muller.c:231-238 (find_peaks, static, inlined into its caller)
+0000000000000000 <encode>:
+0000000000000080 <expand_and_sum>:
+0000000000000140 <reed_muller_encode>:
+0000000000000230 <reed_muller_decode>:
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:237
+ 260:	not    ecx
+ 262:	shr    ecx,0x8
+ 265:	and    ecx,0x80
+ 26b:	or     r9d,ecx
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:232
+ 5a2:	vmovdqu YMMWORD PTR [rsp+0x20],ymm0
+ 5a8:	mov    r10d,r9d
+ 5ab:	and    r10d,0xf
+ 5af:	xor    r11d,r11d
+ 5b2:	xor    ecx,ecx
+ 5b4:	jmp    5d5 <reed_muller_decode+0x3a5>
+ 5b6:	cs nop WORD PTR [rax+rax*1+0x0]
+ 5c0:	movzx  ebx,WORD PTR [rsp+r11*2+0x20]
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235
+ 5c6:	or     ecx,ebx
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:233
+ 5c8:	inc    r11
+ 5cb:	cmp    r11,0x10
+ 5cf:	je     260 <reed_muller_decode+0x30>
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:234
+ 5d5:	cmp    r10,r11
+reed_muller_decode(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235
+ 5d8:	je     5c0 <reed_muller_decode+0x390>
+ 5da:	xor    ebx,ebx
+ 5dc:	jmp    5c6 <reed_muller_decode+0x396>

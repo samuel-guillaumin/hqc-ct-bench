@@ -1,0 +1,234 @@
+# 2026-12-20T23:37:06Z hqcv5.1-avx-hqc1 clang-20 Oz
+hqcv5.1-avx-hqc1         clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1-avx-hqc1         clang-20  Oz     keygen  branch=5   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1-avx-hqc1         clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1-avx-hqc1         clang-20  Oz     decaps  branch=7   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1-avx-hqc1 clang-20 Oz
+# 2026-12-20T23:37:14Z hqcv5.1.1-avx-hqc1 clang-20 O2
+hqcv5.1.1-avx-hqc1       clang-20  O2     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O2     keygen  branch=18  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O2     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O2     decaps  branch=27  memidx=12  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-20 O2
+# 2026-12-20T23:37:23Z hqcv5.1.1-avx-hqc1 clang-20 O3
+hqcv5.1.1-avx-hqc1       clang-20  O3     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O3     keygen  branch=18  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O3     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O3     decaps  branch=34  memidx=13  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-20 O3
+# 2026-12-20T23:37:33Z hqcv5.1.1-avx-hqc1 clang-18 O1
+hqcv5.1.1-avx-hqc1       clang-18  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  O1     keygen  branch=9   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  O1     decaps  branch=10  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-18 O1
+# 2026-12-20T23:37:40Z hqcv5.1.1-avx-hqc1 clang-18 Oz
+hqcv5.1.1-avx-hqc1       clang-18  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  Oz     keygen  branch=6   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  Oz     decaps  branch=7   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-18 Oz
+# 2026-12-20T23:37:47Z hqcv5.1.1-avx-hqc1 clang-18 spec
+hqcv5.1.1-avx-hqc1       clang-18  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  spec   keygen  branch=10  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-18  spec   decaps  branch=18  memidx=6   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-18 spec
+# 2026-12-20T23:37:56Z hqcv5.1.1-avx-hqc1 clang-20 O1
+hqcv5.1.1-avx-hqc1       clang-20  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O1     keygen  branch=6   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  O1     decaps  branch=17  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-20 O1
+# 2026-12-20T23:38:04Z hqcv5.1.1-avx-hqc1 clang-20 Oz
+hqcv5.1.1-avx-hqc1       clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  Oz     decaps  branch=7   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-20 Oz
+# 2026-12-20T23:38:13Z hqcv5.1.1-avx-hqc1 clang-20 spec
+hqcv5.1.1-avx-hqc1       clang-20  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  spec   keygen  branch=18  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc1       clang-20  spec   decaps  branch=27  memidx=12  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc1 clang-20 spec
+# 2026-12-20T23:38:23Z hqcv5.1.1-avx-hqc3 clang-18 O1
+hqcv5.1.1-avx-hqc3       clang-18  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  O1     keygen  branch=6   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  O1     decaps  branch=10  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc3 clang-18 O1
+# 2026-12-20T23:38:30Z hqcv5.1.1-avx-hqc3 clang-18 Oz
+hqcv5.1.1-avx-hqc3       clang-18  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  Oz     decaps  branch=8   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc3 clang-18 Oz
+# 2026-12-20T23:38:37Z hqcv5.1.1-avx-hqc3 clang-18 spec
+hqcv5.1.1-avx-hqc3       clang-18  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  spec   keygen  branch=10  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-18  spec   decaps  branch=20  memidx=7   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc3 clang-18 spec
+# 2026-12-20T23:38:46Z hqcv5.1.1-avx-hqc3 clang-20 O1
+hqcv5.1.1-avx-hqc3       clang-20  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  O1     keygen  branch=9   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  O1     decaps  branch=10  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc3 clang-20 O1
+# 2026-12-20T23:38:54Z hqcv5.1.1-avx-hqc3 clang-20 Oz
+hqcv5.1.1-avx-hqc3       clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  Oz     keygen  branch=5   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  Oz     decaps  branch=7   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc3 clang-20 Oz
+# 2026-12-20T23:39:03Z hqcv5.1.1-avx-hqc3 clang-20 spec
+hqcv5.1.1-avx-hqc3       clang-20  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  spec   keygen  branch=18  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc3       clang-20  spec   decaps  branch=37  memidx=13  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc3 clang-20 spec
+# 2026-12-20T23:39:11Z hqcv5.1.1-avx-hqc5 clang-18 O1
+hqcv5.1.1-avx-hqc5       clang-18  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  O1     keygen  branch=9   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  O1     decaps  branch=10  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc5 clang-18 O1
+# 2026-12-20T23:39:20Z hqcv5.1.1-avx-hqc5 clang-18 Oz
+hqcv5.1.1-avx-hqc5       clang-18  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  Oz     decaps  branch=8   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc5 clang-18 Oz
+# 2026-12-20T23:39:26Z hqcv5.1.1-avx-hqc5 clang-18 spec
+hqcv5.1.1-avx-hqc5       clang-18  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  spec   keygen  branch=10  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-18  spec   decaps  branch=18  memidx=6   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc5 clang-18 spec
+# 2026-12-20T23:39:35Z hqcv5.1.1-avx-hqc5 clang-20 O1
+hqcv5.1.1-avx-hqc5       clang-20  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  O1     keygen  branch=10  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  O1     decaps  branch=14  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc5 clang-20 O1
+# 2026-12-20T23:39:43Z hqcv5.1.1-avx-hqc5 clang-20 Oz
+hqcv5.1.1-avx-hqc5       clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  Oz     decaps  branch=7   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc5 clang-20 Oz
+# 2026-12-20T23:39:52Z hqcv5.1.1-avx-hqc5 clang-20 spec
+hqcv5.1.1-avx-hqc5       clang-20  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  spec   keygen  branch=22  memidx=9   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv5.1.1-avx-hqc5       clang-20  spec   decaps  branch=34  memidx=13  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv5.1.1-avx-hqc5 clang-20 spec
+# 2026-12-20T23:44:38Z hqcv511lane-avx-hqc1 clang-18 O1
+hqcv511lane-avx-hqc1     clang-18  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  O1     keygen  branch=10  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  O1     decaps  branch=9   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc1 clang-18 O1
+# 2026-12-20T23:44:46Z hqcv511lane-avx-hqc1 clang-18 Oz
+hqcv511lane-avx-hqc1     clang-18  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  Oz     decaps  branch=9   memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc1 clang-18 Oz
+# 2026-12-20T23:44:53Z hqcv511lane-avx-hqc1 clang-18 spec
+hqcv511lane-avx-hqc1     clang-18  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  spec   keygen  branch=10  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-18  spec   decaps  branch=15  memidx=6   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc1 clang-18 spec
+# 2026-12-20T23:45:01Z hqcv511lane-avx-hqc1 clang-20 O1
+hqcv511lane-avx-hqc1     clang-20  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  O1     keygen  branch=6   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  O1     decaps  branch=9   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc1 clang-20 O1
+# 2026-12-20T23:45:09Z hqcv511lane-avx-hqc1 clang-20 Oz
+hqcv511lane-avx-hqc1     clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  Oz     decaps  branch=6   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc1 clang-20 Oz
+# 2026-12-20T23:45:15Z hqcv511lane-avx-hqc1 clang-20 spec
+hqcv511lane-avx-hqc1     clang-20  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  spec   keygen  branch=18  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=4417 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc1     clang-20  spec   decaps  branch=27  memidx=12  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc1 clang-20 spec
+# 2026-12-20T23:45:23Z hqcv511lane-avx-hqc3 clang-18 O1
+hqcv511lane-avx-hqc3     clang-18  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  O1     keygen  branch=9   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  O1     decaps  branch=13  memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc3 clang-18 O1
+# 2026-12-20T23:45:29Z hqcv511lane-avx-hqc3 clang-18 Oz
+hqcv511lane-avx-hqc3     clang-18  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  Oz     keygen  branch=5   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  Oz     decaps  branch=6   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc3 clang-18 Oz
+# 2026-12-20T23:45:35Z hqcv511lane-avx-hqc3 clang-18 spec
+hqcv511lane-avx-hqc3     clang-18  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  spec   keygen  branch=17  memidx=5   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-18  spec   decaps  branch=15  memidx=6   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc3 clang-18 spec
+# 2026-12-20T23:45:44Z hqcv511lane-avx-hqc3 clang-20 O1
+hqcv511lane-avx-hqc3     clang-20  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  O1     keygen  branch=6   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  O1     decaps  branch=9   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc3 clang-20 O1
+# 2026-12-20T23:45:51Z hqcv511lane-avx-hqc3 clang-20 Oz
+hqcv511lane-avx-hqc3     clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  Oz     keygen  branch=7   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  Oz     decaps  branch=6   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc3 clang-20 Oz
+# 2026-12-20T23:45:58Z hqcv511lane-avx-hqc3 clang-20 spec
+hqcv511lane-avx-hqc3     clang-20  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  spec   keygen  branch=18  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=8962 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc3     clang-20  spec   decaps  branch=36  memidx=13  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc3 clang-20 spec
+# 2026-12-20T23:46:06Z hqcv511lane-avx-hqc5 clang-18 O1
+hqcv511lane-avx-hqc5     clang-18  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  O1     keygen  branch=6   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  O1     decaps  branch=9   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc5 clang-18 O1
+# 2026-12-20T23:46:12Z hqcv511lane-avx-hqc5 clang-18 Oz
+hqcv511lane-avx-hqc5     clang-18  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  Oz     keygen  branch=5   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  Oz     decaps  branch=6   memidx=3   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc5 clang-18 Oz
+# 2026-12-20T23:46:20Z hqcv511lane-avx-hqc5 clang-18 spec
+hqcv511lane-avx-hqc5     clang-18  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  spec   keygen  branch=10  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-18  spec   decaps  branch=15  memidx=6   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc5 clang-18 spec
+# 2026-12-20T23:46:27Z hqcv511lane-avx-hqc5 clang-20 O1
+hqcv511lane-avx-hqc5     clang-20  O1     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  O1     keygen  branch=6   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  O1     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  O1     decaps  branch=16  memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc5 clang-20 O1
+# 2026-12-20T23:46:34Z hqcv511lane-avx-hqc5 clang-20 Oz
+hqcv511lane-avx-hqc5     clang-20  Oz     none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  Oz     keygen  branch=4   memidx=2   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  Oz     encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  Oz     decaps  branch=9   memidx=4   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc5 clang-20 Oz
+# 2026-12-20T23:46:42Z hqcv511lane-avx-hqc5 clang-20 spec
+hqcv511lane-avx-hqc5     clang-20  spec   none    branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=0 mode=none dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  spec   keygen  branch=21  memidx=8   varlat=0   other=0    taint_reached: pk=0 sk=32 ct=0 ss_enc=0 ss_dec=0 mode=keygen dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  spec   encaps  branch=0   memidx=0   varlat=0   other=0    taint_reached: pk=0 sk=0 ct=14405 ss_enc=32 ss_dec=0 mode=encaps dec_ret=0 shared_secrets_match=1 
+hqcv511lane-avx-hqc5     clang-20  spec   decaps  branch=38  memidx=13  varlat=0   other=0    taint_reached: pk=0 sk=0 ct=0 ss_enc=0 ss_dec=32 mode=decaps dec_ret=0 shared_secrets_match=1 
+# rc=0 hqcv511lane-avx-hqc5 clang-20 spec

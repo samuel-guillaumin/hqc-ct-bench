@@ -1,0 +1,13 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+E	branch	vect_write_support_to_vector	vector.c:153	decaps,encaps	encrypt	5540	vect_write_support_to_vector < vect_sample_fixed_weight2 < hqc_pke_encrypt < crypto_kem_enc < main
+E	memidx	vect_write_support_to_vector	vector.c:141	decaps,encaps	encrypt	496	vect_write_support_to_vector < vect_sample_fixed_weight2 < hqc_pke_encrypt < crypto_kem_enc < main
+K	branch	vect_write_support_to_vector	vector.c:153	decaps,keygen	decrypt,keygen	4155	vect_write_support_to_vector < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+K	memidx	vect_write_support_to_vector	vector.c:141	decaps,keygen	decrypt,keygen	408	vect_write_support_to_vector < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+R	branch	compute_error_values	reed_solomon.c:0	decaps	decrypt	92	compute_error_values < reed_solomon_decode < code_decode < hqc_pke_decrypt < crypto_kem_dec < main
+S	branch	vect_generate_random_support1	vector.c:70	decaps,keygen	decrypt,keygen	195	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	branch	vect_generate_random_support1	vector.c:81	decaps,keygen	decrypt,keygen	198	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	branch	vect_generate_random_support1	vector.c:86	decaps,keygen	decrypt,keygen	1950	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:79	decaps,keygen	decrypt,keygen	192	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:83	decaps,keygen	decrypt,keygen	192	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:86	decaps,keygen	decrypt,keygen	252	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main
+S	memidx	vect_generate_random_support1	vector.c:87	decaps,keygen	decrypt,keygen	339	vect_generate_random_support1 < vect_sample_fixed_weight1 < hqc_pke_keygen < crypto_kem_keypair < main

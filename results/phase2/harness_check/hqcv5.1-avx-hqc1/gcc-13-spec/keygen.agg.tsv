@@ -1,0 +1,7 @@
+class	function	file:line	total_count	contexts
+branch	is_equal	vector.c:34	550	keygen
+branch	vect_generate_random_support1	vector.c:108	846	keygen
+branch	vect_generate_random_support1	vector.c:93	134	keygen
+memidx	is_equal	vector.c:34	56	keygen
+memidx	vect_generate_random_support1	vector.c:109	186	keygen
+memidx	vect_generate_random_support1	vector.c:113	132	keygen

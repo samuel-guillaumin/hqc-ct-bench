@@ -1,0 +1,4 @@
+category	class	function	file:line	phases	contexts	count	chain_sample
+C	branch	crypto_kem_dec	kem.c:153	decaps,encaps	other	2	crypto_kem_dec < main
+C	memidx	crypto_kem_dec	kem.c:153	decaps,encaps	other	2	crypto_kem_dec < main
+D	varlat	vect_set_random_fixed_weight	vector.c:51	decaps,encaps,keygen	encrypt,keygen,sk-parse	1296	vect_set_random_fixed_weight < hqc_pke_keygen < crypto_kem_keypair < main

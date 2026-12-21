@@ -1,0 +1,8 @@
+class	function	file:line	total_count	contexts
+branch	find_peaks	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235	736	decrypt
+branch	keccak_inc_squeeze	/home/user/hqc_build/src/hqc-v5.1.1/lib/fips202/fips202.c:491	77	decrypt,keygen
+branch	keccak_inc_squeeze	/home/user/hqc_build/src/hqc-v5.1.1/lib/fips202/fips202.c:501	2	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:106	6929	decrypt,keygen
+branch	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:91	203	decrypt,keygen
+memidx	keccak_inc_squeeze	/home/user/hqc_build/src/hqc-v5.1.1/lib/fips202/fips202.c:494	68	keygen
+memidx	vect_generate_random_support1	/home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/vector.c:111	200	decrypt,keygen

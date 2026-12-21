@@ -1,0 +1,32 @@
+# HQC v5.1.1 upstream, clang-18 -Oz (B present)
+# object: /home/user/hqc_build/repro_phase3/v511/clang-18-Oz.o (c79f465deec3c0f3)
+# objdump -d -l -M intel --no-show-raw-insn, instructions attributed to reed_muller.c:231-238 (find_peaks, static, inlined into its caller)
+0000000000000000 <encode>:
+0000000000000074 <expand_and_sum>:
+0000000000000107 <reed_muller_encode>:
+0000000000000163 <reed_muller_decode>:
+find_peaks(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:232
+ 3a8:	vmovdqu YMMWORD PTR [rsp+0x20],ymm0
+ 3ae:	mov    edx,eax
+ 3b0:	and    edx,0xf
+ 3b3:	xor    esi,esi
+ 3b5:	xor    ecx,ecx
+find_peaks(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:233
+ 3b7:	cmp    rsi,0x10
+ 3bb:	je     3d2 <reed_muller_decode+0x26f>
+find_peaks(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:234
+ 3bd:	cmp    rdx,rsi
+find_peaks(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:235
+ 3c0:	jne    3c9 <reed_muller_decode+0x266>
+ 3c2:	movzx  edi,WORD PTR [rsp+rsi*2+0x20]
+ 3c7:	jmp    3cb <reed_muller_decode+0x268>
+ 3c9:	xor    edi,edi
+ 3cb:	or     ecx,edi
+find_peaks(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:233
+ 3cd:	inc    rsi
+ 3d0:	jmp    3b7 <reed_muller_decode+0x254>
+ 3d2:	not    ecx
+ 3d4:	shr    ecx,0x8
+ 3d7:	and    ecx,0x80
+find_peaks(): /home/user/hqc_build/src/hqc-v5.1.1/src/x86_64/avx256/reed_muller.c:237
+ 3dd:	or     eax,ecx

@@ -1,0 +1,22 @@
+﻿gpg: /home/user/.gnupg/trustdb.gpg: trustdb created
+gpg: key 1AA44BE649DE760A: public key "Mark Wielaard <<email redacted>>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+gpg: Signature made Tue Oct 31 18:38:40 2023 CET
+gpg:                using RSA key 12768A96795990107A0D2FDFFC57E3CCACD99A78
+gpg: Good signature from "Mark Wielaard <<email redacted>>" [unknown]
+gpg:                 aka "Mark Wielaard <<email redacted>>" [unknown]
+gpg:                 aka "Mark Wielaard <<email redacted>>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: EC3C FE88 F6CA 0788 774F  5C1D 1AA4 4BE6 49DE 760A
+     Subkey fingerprint: 1276 8A96 7959 9010 7A0D  2FDF FC57 E3CC ACD9 9A78
+pub   rsa4096 2019-01-19 [C]
+      EC3C FE88 F6CA 0788 774F  5C1D 1AA4 4BE6 49DE 760A
+uid           [ unknown] Mark Wielaard <<email redacted>>
+uid           [ unknown] Mark Wielaard <<email redacted>>
+uid           [ unknown] Mark Wielaard <<email redacted>>
+sub   rsa2048 2019-01-20 [A]
+sub   rsa2048 2019-01-20 [S]
+sub   rsa2048 2019-01-20 [E]
+
